@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff4d5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pehchaan">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4d5e'/%3E%3Cpath d='M6 22c8-6 18-6 26 0 8-6 18-6 26 0 0 14-6 24-14 24-6 0-9-6-12-6s-6 6-12 6C12 46 6 36 6 22z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Pehchaan demo</title>
+<meta name="claude:search" content="A clickable demo of an anonymous dating game app called Pehchaan. A player picks a nickname and avatar, gets matched with a stranger, plays This-or-That and a Romantic Q&amp;A game, types chat messages, can ask the match on a date, and unlocks the other person's profile step by step, with a photo shown only if both agree. Bright coral and teal phone-style screens with a report and block button. Similar to anonymous chat and icebreaker dating apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ee,#170c0f);--card:light-dark(#ffffff,#26161b);--ink:light-dark(#22141a,#fbeef0);--mut:light-dark(#7a6168,#c3a7ae);--co:#ff4d5e;--te:light-dark(#0f6e6e,#3cc4b8);--ye:#ffc93c;--line:light-dark(#f1d9d2,#3a242b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--co);color:#fff;padding:22px 16px 26px}
+header .in{max-width:520px;margin:auto;display:flex;align-items:center;gap:14px}
+header h1{font-size:40px}
+header p{margin:4px 0 0;opacity:.95}
+.mask{width:58px;height:58px;flex:none}
+.demo{font-size:13px;text-align:center;color:var(--mut);margin:10px 16px 0}
+main{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+.scr{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;min-height:420px;display:flex;flex-direction:column;gap:14px}
+.scr h2{font-size:30px}
+.btn{background:var(--co);color:#fff;font-weight:800;padding:12px 18px;width:100%}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:10px 14px}
+input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:8px 14px;border-radius:999px;min-height:44px}
+.chip.on{background:var(--te);border-color:var(--te);color:#fff}
+.av{font-size:30px;width:60px;height:60px;border-radius:18px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center}
+.av.on{border-color:var(--co);background:color-mix(in srgb,var(--co) 15%,var(--bg))}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+label.ck input{width:22px;height:22px;flex:none;accent-color:var(--co);margin-top:2px}
+.small{font-size:13px;color:var(--mut)}
+.pulse{width:150px;height:150px;margin:20px auto;border-radius:50%;background:var(--co);display:grid;place-items:center;font-size:60px;animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{transform:scale(.88);box-shadow:0 0 0 24px color-mix(in srgb,var(--co) 20%,transparent)}}
+.pair{display:flex;align-items:center;justify-content:center;gap:16px;font-size:44px}
+.meter{background:var(--bg);border-radius:999px;height:14px;overflow:hidden;border:2px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--te);transition:width .5s}
+.unl{display:grid;gap:6px}
+.unl div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.unl div.ok{background:color-mix(in srgb,var(--te) 18%,var(--bg))}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tot button{background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:18px 8px;font-weight:800;font-size:17px}
+.tot button.me{border-color:var(--co)}
+.tot button.her{box-shadow:inset 0 -5px 0 var(--te)}
+.chat{flex:1;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding:4px}
+.m{max-width:80%;padding:9px 13px;border-radius:16px;font-size:15px}
+.m.a{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
+.m.b{background:var(--co);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m.s{align-self:center;background:transparent;color:var(--mut);font-size:13px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rep{background:transparent;color:var(--co);font-weight:800;border:2px solid var(--co);padding:6px 12px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;place-items:center;padding:16px;z-index:5}
+.modal.on{display:grid}
+.modal .scr{min-height:0;max-width:420px;width:100%}
+.photo{width:170px;height:170px;margin:auto;border-radius:28px;background:linear-gradient(160deg,var(--ye),var(--co));display:grid;place-items:center;font-size:90px;transition:filter 1s}
+.blur{filter:blur(14px)}
+.how{margin-top:26px}
+.how h3{font-size:24px;margin-bottom:10px}
+.steps{display:grid;gap:8px}
+.steps div{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.steps b{font-family:"Baloo 2";font-size:26px;color:var(--co);width:26px;flex:none}
+.bar{display:flex;gap:8px}
+.bar input{flex:1}
+.bar button{background:var(--co);color:#fff;font-weight:800;padding:0 16px}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:12px 14px;text-align:start;font-weight:600}
+.opts button.me{border-color:var(--co)}
+.opts button.her{box-shadow:inset 5px 0 0 var(--te)}
+.rq{font-family:"Baloo 2";font-size:24px;line-height:1.15}
+.date{background:color-mix(in srgb,var(--co) 14%,var(--card));border:2px solid var(--co);border-radius:18px;padding:14px}
+.date h3{font-size:22px;margin-bottom:4px}
+.date ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.acts .btn{font-size:15px;padding:10px}
+.te{background:var(--te)}
+.ppl{display:grid;gap:8px}
+.pp{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--bg)}
+.pp .av{width:48px;height:48px;font-size:24px;flex:none}
+.pi{flex:1;display:grid}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e}
+.sm{width:auto;min-width:96px;font-size:14px;padding:8px 12px}
+.live{display:grid;gap:8px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--te) 12%,var(--card));border:2px solid var(--te)}
+.inv{display:grid;gap:8px;padding:14px;border-radius:18px;border:2px dashed var(--line)}
+</style>
+<header><div class="in">
+<svg class="mask" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 22c8-6 18-6 26 0 8-6 18-6 26 0 0 14-6 24-14 24-6 0-9-6-12-6s-6 6-12 6C12 46 6 36 6 22z" fill="#fff"/><ellipse cx="20" cy="28" rx="6" ry="4" fill="#ff4d5e"/><ellipse cx="44" cy="28" rx="6" ry="4" fill="#ff4d5e"/></svg>
+<div><h1>Pehchaan</h1><p>Talk first. Face later.</p></div>
+</div></header>
+<p class="demo">Test version. Demo players are sample data; Live players are real people using the app now.</p>
+<main><div id="app"></div>
+
+<section class="how">
+<h3>How the game works</h3>
+<div class="steps">
+<div><b>1</b>Join with a nickname and avatar. No real name or photo.</div>
+<div><b>2</b>Get a random match, then play a quick game together.</div>
+<div><b>3</b>Every game and message earns points. Points unlock the profile step by step.</div>
+<div><b>4</b>Romantic Q&amp;A shows how well you click.</div>
+<div><b>5</b>Photos only appear when both players say "Yes".</div>
+<div><b>6</b>At 120 points, ask your match on a date.</div>
+<div><b>7</b>See who is online right now (live), add friends and chat in real time.</div>
+<div><b>8</b>Report and Block on every screen. 18+ only.</div>
+</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<div class="modal" id="mod"><div class="scr" id="modin"></div></div>
+
+<script>
+{
+const AV=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🐧'];
+const INT=['Music','Cricket','Movies','Travel','Food','Gaming','Books','Fitness'];
+const PEOPLE=[
+ {nick:'Moonlight_22',av:'🦉',ints:['Music','Travel','Food'],age:'24',city:'Pune'},
+ {nick:'RainyDay',av:'🐼',ints:['Books','Movies'],age:'22',city:'Delhi'},
+ {nick:'CricketKing7',av:'🦁',ints:['Cricket','Fitness'],age:'27',city:'Mumbai'},
+ {nick:'StarGazer',av:'🐙',ints:['Music','Gaming'],age:'25',city:'Jaipur'},
+ {nick:'ChaiLover',av:'🐧',ints:['Food','Travel'],age:'23',city:'Kolkata'},
+ {nick:'DreamCatcher',av:'🐯',ints:['Movies','Books'],age:'26',city:'Bengaluru'}
+];
+let PARTNER=PEOPLE[0];
+const Q=[['Tea','Coffee'],['Mountains','Beach'],['Movie at home','Cinema'],['Early bird','Night owl'],['Biryani','Pizza']];
+const HER=[0,0,1,1,0];
+const RQ=[
+ ['What is your idea of a perfect first date?',['A long walk and deep talk','Candlelight dinner','Something fun, like bowling','A road trip to nowhere'],0],
+ ['How do you show love?',['Kind words','Small surprises and gifts','Spending quality time','Doing things to help'],2],
+ ['Do you believe in love at first sight?',['Yes, totally!','No, love grows slowly','Maybe at second sight 😄'],1],
+ ['What makes you fall for someone?',['Their smile','Their sense of humour','How kind they are','Their mind'],1],
+ ['Sunset or a sky full of stars?',['Sunset','Stars'],1],
+ ['What is the most romantic song mood?',['Slow and soft','Old classics','Happy dance songs'],1],
+ ['What would you do on a rainy date?',['Chai and pakode together','Dance in the rain','Cosy movie inside'],0],
+];
+const BOT={
+ hi:['Hey you! 👋 How is your day going?','Hii! Nice to meet you 😊'],
+ love:['Aww, that is sweet 🙈','You are making me smile right now 😊'],
+ date:['A date sounds lovely! Use the date button and I will say yes 😉','Only if you plan something nice 😄'],
+ q:['Hmm, good question! I would say music and travel 🎶✈️','I love long drives and old songs. You?'],
+ any:['Haha, I like the way you think 😄','Tell me more!','Really? That is interesting 🙂','You are fun to talk to 😊']
+};
+const LEV=[['Interests',20],['Age and city',50],['Photo (both must agree)',80],['Date request',120]];
+const fresh=()=>({st:'join',nick:'',av:'',ints:[],age:false,q:0,picks:[],rq:0,rpicks:[],pts:0,msgs:[],photo:false,date:null,rqDone:false,pid:0,fr:{},back:'matched',copied:false,lp:null});
+let S=fresh();
+let room=null,me=null,livePeers=[],LIVE={},LMSG={},nudge='';
+const liveOthers=()=>livePeers.filter(p=>p.kind==='viewer'&&!p.sameTab&&p.presence&&typeof p.presence.nick==='string');
+const pname=p=>String(p.presence.nick).slice(0,16),pav=p=>AV.includes(p.presence.av)?p.presence.av:'🙂';
+const $=i=>document.getElementById(i),app=$('app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const lv=(n,p)=>S.pts<p?p+' pts':n==='Interests'?PARTNER.ints.join(', '):n==='Age and city'?PARTNER.age+', '+PARTNER.city:n.startsWith('Photo')?(S.photo?'Unlocked':'Ready'):(S.date?'Date planned 💘':'Ready');
+const meter=()=>`<div class="meter"><i style="width:${Math.min(S.pts/120*100,100)}%"></i></div>
+<div class="unl">${LEV.map(([n,p])=>`<div class="${S.pts>=p?'ok':''}"><span>${S.pts>=p?'🔓':'🔒'} ${n}</span><span>${esc(lv(n,p))}</span></div>`).join('')}</div>`;
+const topbar=()=>`<div class="top"><div><b>${PARTNER.av} ${PARTNER.nick}</b><div class="small">${S.pts} points</div></div><button class="rep" data-a="report">Report / Block</button></div>`;
+const dateCard=d=>`<div class="date"><h3>💘 Date planned!</h3><div><b>${esc(d.type)}</b> · ${esc(d.when)}</div><ul><li>Meet only in a busy public place.</li><li>Tell a friend where you are going.</li><li>Never send money or share bank details.</li><li>Leave anytime you feel unsafe.</li></ul></div>`;
+
+function render(){
+ const v={
+ join:()=>`<h2>Create your secret identity</h2>
+  <input type="text" id="nick" placeholder="Nickname, e.g. Storm_99" maxlength="16" value="${esc(S.nick)}">
+  <div><div class="small">Pick an avatar</div><div class="row">${AV.map(a=>`<button class="av ${S.av===a?'on':''}" data-av="${a}" aria-label="avatar ${a}">${a}</button>`).join('')}</div></div>
+  <div><div class="small">What do you like? (pick 2–3)</div><div class="row">${INT.map(t=>`<button class="chip ${S.ints.includes(t)?'on':''}" data-int="${t}">${t}</button>`).join('')}</div></div>
+  <label class="ck"><input type="checkbox" id="age" ${S.age?'checked':''}> I'm 18 or older. (The real app will verify age.)</label>
+  <button class="btn" data-a="find" ${S.nick.trim().length>=3&&S.av&&S.age?'':'disabled'}>Find a match</button>`,
+ find:()=>`<h2>Finding your match…</h2><div class="pulse">${esc(S.av)}</div><p class="small" style="text-align:center">Looking for people who share your interests</p>`,
+ matched:()=>`<h2>It's a match!</h2><div class="pair"><span>${esc(S.av)}</span><span style="font-size:28px">❤️</span><span>${PARTNER.av}</span></div>
+  <p style="text-align:center"><b>${esc(S.nick)}</b> and <b>${PARTNER.nick}</b><br><span class="small">Neither of you can see the other's face</span></p>
+  ${meter()}<button class="btn" data-a="game">Start game: This or That</button><button class="ghost" data-a="online">👥 See who is online</button>`,
+ game:()=>{const [x,y]=Q[S.q],me=S.picks[S.q];return `${topbar()}<h2>This or That</h2><p class="small">Question ${S.q+1} of ${Q.length}. Same answer = +10 points</p>
+  <div class="tot">${[x,y].map((t,i)=>`<button data-pick="${i}" class="${me===i?'me':''} ${me!=null&&HER[S.q]===i?'her':''}" ${me!=null?'disabled':''}>${t}</button>`).join('')}</div>
+  ${me!=null?`<p style="text-align:center;font-weight:800">${me===HER[S.q]?'✨ Same choice! +10':'Different choice, no problem! +3'}</p><button class="btn" data-a="next">${S.q<Q.length-1?'Next question':'Start chatting'}</button>`:''}
+  ${meter()}`},
+ rq:()=>{const [q,o,h]=RQ[S.rq],me=S.rpicks[S.rq];return `${topbar()}<h2>Romantic Q&amp;A 💕</h2><p class="small">Question ${S.rq+1} of ${RQ.length}. Same answer = +15 points</p>
+  <div class="rq">${esc(q)}</div>
+  <div class="opts">${o.map((t,i)=>`<button data-rp="${i}" class="${me===i?'me':''} ${me!=null&&h===i?'her':''}" ${me!=null?'disabled':''}>${esc(t)}${me!=null&&h===i?' <span class="small">· '+PARTNER.nick+'</span>':''}</button>`).join('')}</div>
+  ${me==null?`<form class="bar" id="own"><input type="text" id="ownin" placeholder="Or type your own answer…" maxlength="80" autocomplete="off"><button>Send</button></form>`:
+  `<p style="text-align:center;font-weight:800">${me===h?'💞 You think alike! +15':me===-1?'💬 '+PARTNER.nick+' chose: '+esc(o[h])+' (+8)':'Different hearts, still cute! +5'}</p>
+  <button class="btn" data-a="rnext">${S.rq<RQ.length-1?'Next question':'Back to chat'}</button>`}
+  ${meter()}`},
+ online:()=>`<div class="top"><h2>Online now</h2><button class="ghost" data-a="back">Back</button></div>
+  <p class="small">Only people who turned on "Show me online" in the app appear here. Send a friend request; when they accept, you can chat.</p>
+  ${liveBlock()}
+  <div class="small"><b>Demo players</b> (sample)</div>
+  <div class="ppl">${PEOPLE.map((u,i)=>{const f=S.fr[i];return `<div class="pp"><div class="av">${u.av}</div><div class="pi"><b>${u.nick}</b><span class="small"><i class="dot"></i> Online · ${u.ints.join(', ')}</span></div>${
+   f==='friend'?`<button class="btn te sm" data-chat="${i}">Chat</button>`:f==='sent'?`<button class="ghost sm" disabled>Sent…</button>`:`<button class="btn sm" data-add="${i}">Add friend</button>`}</div>`}).join('')}</div>
+  <div class="inv"><b>Invite your friends</b><span class="small">Share your invite link on Instagram, WhatsApp or Facebook.</span><button class="btn te" data-a="invite">${S.copied?'✅ Invite link copied':'🔗 Copy invite link'}</button></div>`,
+ lchat:()=>{const u=LIVE[S.lp]||{nick:'Player',av:'🙂'},ms=LMSG[S.lp]||[],on=livePeers.some(p=>p.peer===S.lp);return `<div class="top"><div><b>${esc(u.av)} ${esc(u.nick)}</b><div class="small">${on?'<i class="dot"></i> Online · live chat':'Offline'}</div></div><button class="ghost" data-a="online">Back</button></div>
+  <p class="small">Live chat. Messages are saved so you can see them later. Don't share phone numbers, addresses or money details.</p>
+  <div class="chat" id="chat">${ms.length?ms.map(m=>`<div class="m ${m[0]}">${esc(m[1])}</div>`).join(''):'<div class="m s">Say hi! 👋</div>'}</div>
+  <form class="bar" id="lsend"><input type="text" id="lmsg" placeholder="Type a message…" maxlength="300" autocomplete="off" enterkeyhint="send"><button aria-label="Send">➤</button></form>`},
+ chat:()=>`${topbar()}<div class="chat" id="chat">${S.msgs.map(m=>m[0]==='d'?dateCard(m[1]):`<div class="m ${m[0]}">${esc(m[1])}</div>`).join('')}</div>
+  <form class="bar" id="send"><input type="text" id="msg" placeholder="Type a message…" maxlength="200" autocomplete="off" enterkeyhint="send"><button aria-label="Send">➤</button></form>
+  <div class="acts">
+   <button class="btn te" data-a="rqgo">💕 Romantic Q&amp;A${S.rqDone?' again':''}</button>
+   ${S.pts>=120&&!S.date?`<button class="btn" data-a="date">🌹 Ask for a date</button>`:S.pts>=80&&!S.photo?`<button class="btn" data-a="ask">📸 Ask to share photos</button>`:`<button class="btn" disabled>${S.date?'💘 Date planned':'🌹 Date at 120 pts'}</button>`}
+  </div>
+  ${S.photo?`<div class="photo">${PARTNER.av}</div><p class="small" style="text-align:center">Photo unlocked (the demo shows the avatar)</p>`:''}
+  ${meter()}
+  <button class="ghost" data-a="online">👥 Online now · friends</button>
+  ${S.date?`<button class="ghost" data-a="reset">Play the demo again</button>`:''}`
+ };
+ app.innerHTML=`<div class="scr">${v[S.st]()}</div>`;
+ const c=$('chat');if(c)c.scrollTop=c.scrollHeight;
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+function liveBlock(){
+ if(!room)return `<div class="live"><b>Live players</b><span class="small">${nudge?esc(nudge):'Connecting to the live server…'}</span></div>`;
+ const o=liveOthers();
+ return `<div class="live"><b>🟢 Live players now (${o.length})</b>${nudge?`<span class="small">${esc(nudge)}</span>`:''}
+  ${o.length?`<div class="ppl">${o.map(p=>{const st=(LIVE[p.peer]||{}).st;return `<div class="pp"><div class="av">${pav(p)}</div><div class="pi"><b>${esc(pname(p))}</b><span class="small"><i class="dot"></i> Live · ${esc((Array.isArray(p.presence.ints)?p.presence.ints:[]).slice(0,3).join(', ')||'New here')}</span></div>${
+   st==='friend'?`<button class="btn te sm" data-lchat="${esc(p.peer)}">Chat</button>`:st==='in'?`<button class="btn te sm" data-lacc="${esc(p.peer)}">Accept</button>`:st==='sent'?`<button class="ghost sm" disabled>Sent…</button>`:`<button class="btn sm" data-ladd="${esc(p.peer)}">Add friend</button>`}</div>`}).join('')}</div>`
+  :`<span class="small">No one else is online right now. Share this app link with a friend and open it at the same time.</span>`}
+  ${(()=>{const on=new Set(o.map(p=>p.peer)),f=Object.entries(LIVE).filter(([k,v])=>!on.has(k)&&(v.st==='friend'||v.st==='in'));return f.length?`<b>Your friends</b><div class="ppl">${f.map(([k,v])=>`<div class="pp"><div class="av">${esc(v.av)}</div><div class="pi"><b>${esc(v.nick)}</b><span class="small">Offline</span></div>${v.st==='friend'?`<button class="btn te sm" data-lchat="${esc(k)}">Chat</button>`:`<button class="btn te sm" data-lacc="${esc(k)}">Accept</button>`}</div>`).join('')}</div>`:''})()}</div>`;
+}
+function remember(p,st){LIVE[p.peer]=Object.assign(LIVE[p.peer]||{},{nick:pname(p),av:pav(p),st})}
+function liveRefresh(){if(S.st==='online'||S.st==='lchat'){const f=document.activeElement&&document.activeElement.id==='lmsg'?($('lmsg').value):null;render();if(f!==null){const m=$('lmsg');if(m){m.value=f;m.focus()}}}}
+const SB_URL='https://hjewnjloewnqsqgjosdr.supabase.co',SB_KEY='sb_publishable_KOq4xWNWgvKDNI002IraTw_Qd9LYAwS';
+let sb=null,uid=null,presCh=null,REQ={},starting=false;
+function setPresence(){if(!uid||!presCh)return;presCh.track({nick:S.nick.trim().slice(0,16),av:S.av,ints:S.ints.slice(0,3)}).catch(()=>{})}
+async function profilesFor(ids){ids=ids.filter(i=>i&&!(LIVE[i]&&LIVE[i].nick));if(!ids.length)return;
+ const {data}=await sb.from('profiles').select('id,nickname,avatar').in('id',ids);(data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{nick:String(r.nickname),av:AV.includes(r.avatar)?r.avatar:'🙂'})})}
+async function applyReq(r){if(!r||!uid)return;const other=r.from_id===uid?r.to_id:r.from_id;if(!other)return;
+ const prev=(LIVE[other]||{}).st,st=r.status==='accepted'?'friend':r.status==='declined'?null:(r.from_id===uid?'sent':'in');
+ REQ[other]=r.id;await profilesFor([other]);LIVE[other]=Object.assign(LIVE[other]||{nick:'Player',av:'🙂'},{st});
+ if(st==='in'&&prev!=='in')nudge='💌 '+LIVE[other].nick+' sent you a friend request!';
+ if(st==='friend'&&prev==='sent')nudge='🤝 '+LIVE[other].nick+' accepted your request!';
+ liveRefresh()}
+async function goLive(){
+ if(starting||uid)return;starting=true;
+ try{
+  if(!window.supabase){nudge='Could not load the live server. Check your internet.';room=null;render();return}
+  sb=sb||window.supabase.createClient(SB_URL,SB_KEY);
+  let {data:{session}}=await sb.auth.getSession();
+  if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+  uid=session.user.id;me=uid;
+  const up=await sb.from('profiles').upsert({id:uid,nickname:S.nick.trim().slice(0,16),avatar:S.av,interests:S.ints.slice(0,3)});if(up.error)throw up.error;
+  room={};
+  presCh=sb.channel('online',{config:{presence:{key:uid}}});
+  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,arr])=>({peer:k,kind:'viewer',sameTab:false,presence:arr[0]||{}}));liveRefresh()})
+   .subscribe(x=>{if(x==='SUBSCRIBED')setPresence()});
+  const fr=await sb.from('friend_requests').select('*');for(const r of fr.data||[])await applyReq(r);
+  sb.channel('db-'+uid)
+   .on('postgres_changes',{event:'*',schema:'public',table:'friend_requests'},pl=>applyReq(pl.new))
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver_id=eq.'+uid},async pl=>{const m=pl.new;await profilesFor([m.sender_id]);
+     (LMSG[m.sender_id]=LMSG[m.sender_id]||[]).push(['a',String(m.body)]);
+     if(!(S.st==='lchat'&&S.lp===m.sender_id))nudge='💬 New message from '+((LIVE[m.sender_id]||{}).nick||'a friend');liveRefresh()})
+   .subscribe();
+  render();
+ }catch(e){room=null;uid=null;nudge='Live server error: '+(e&&e.message||e);render()}
+ finally{starting=false}
+}
+async function loadChat(o){const {data}=await sb.from('messages').select('*').or(`and(sender_id.eq.${uid},receiver_id.eq.${o}),and(sender_id.eq.${o},receiver_id.eq.${uid})`).order('created_at').limit(200);
+ LMSG[o]=(data||[]).map(m=>[m.sender_id===uid?'b':'a',String(m.body)]);liveRefresh()}
+async function addFriend(o){if(REQ[o]&&(LIVE[o]||{}).st==='in')return acceptFriend(o);
+ const {data,error}=await sb.from('friend_requests').insert({from_id:uid,to_id:o}).select().single();if(error)throw error;await applyReq(data)}
+async function acceptFriend(o){const {data,error}=await sb.from('friend_requests').update({status:'accepted'}).eq('id',REQ[o]).select().single();if(error)throw error;await applyReq(data)}
+async function sendMsg(o,t){const {error}=await sb.from('messages').insert({sender_id:uid,receiver_id:o,body:t});if(error)throw error}
+function modal(h){$('modin').innerHTML=h;$('mod').classList.add('on')}
+function close(){$('mod').classList.remove('on')}
+function sys(t){S.msgs.push(['s',t])}
+function unlockNotes(before){
+ if(before<80&&S.pts>=80)sys('🔓 Photos can now be unlocked. Both players must agree.');
+ if(before<120&&S.pts>=120)sys('🌹 You can now ask '+PARTNER.nick+' on a date!');
+}
+function reply(t){
+ const l=t.toLowerCase();
+ const k=/\b(hi|hey|hello|hii+)\b/.test(l)?'hi':/(love|cute|beautiful|miss|heart|sweet|pyaar)/.test(l)?'love':/(date|meet|coffee|dinner)/.test(l)?'date':/\?/.test(l)?'q':'any';
+ setTimeout(()=>{const b=S.pts;S.msgs.push(['a',rnd(BOT[k])]);S.pts+=5;unlockNotes(b);render();const m=$('msg');m&&m.focus()},900);
+}
+function send(t){t=t.trim();if(!t)return;const b=S.pts;S.msgs.push(['b',t]);S.pts+=5;unlockNotes(b);render();const m=$('msg');m&&m.focus();reply(t)}
+
+app.addEventListener('input',e=>{if(e.target.id==='nick'){S.nick=e.target.value;const b=app.querySelector('[data-a=find]');if(b)b.disabled=!(S.nick.trim().length>=3&&S.av&&S.age)}});
+app.addEventListener('change',e=>{if(e.target.id==='age'){S.age=e.target.checked;render()}});
+app.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='send')send($('msg').value);
+ if(e.target.id==='lsend'){const i=$('lmsg'),t=i.value.trim().slice(0,1000);if(!t||!uid||!S.lp)return;i.value='';sendMsg(S.lp,t).then(()=>{(LMSG[S.lp]=LMSG[S.lp]||[]).push(['b',t]);render();const m=$('lmsg');m&&m.focus()},e=>{i.value=t;nudge='Could not send: '+e.message;render()})}
+ if(e.target.id==='own'){const t=$('ownin').value.trim();if(!t)return;S.rpicks[S.rq]=-1;S.pts+=8;S.msgs.push(['b','💕 '+RQ[S.rq][0]+' — '+t]);render()}
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.closest('form'))return;const d=b.dataset;
+ if(d.av){S.av=d.av;render();return}
+ if(d.int){S.ints=S.ints.includes(d.int)?S.ints.filter(x=>x!==d.int):[...S.ints,d.int].slice(-3);render();return}
+ if(d.pick!=null){const i=+d.pick;S.picks[S.q]=i;S.pts+=i===HER[S.q]?10:3;render();return}
+ if(d.rp!=null){const i=+d.rp,h=RQ[S.rq][2];S.rpicks[S.rq]=i;S.pts+=i===h?15:5;render();return}
+ if(d.ladd){const p=livePeers.find(x=>x.peer===d.ladd);if(!p||!uid)return;LIVE[p.peer]=Object.assign(LIVE[p.peer]||{},{nick:pname(p),av:pav(p)});b.disabled=true;addFriend(p.peer).catch(e=>{nudge='Could not send request: '+e.message;render()});return}
+ if(d.lacc){if(!uid)return;b.disabled=true;nudge='';acceptFriend(d.lacc).catch(e=>{nudge='Could not accept: '+e.message;render()});return}
+ if(d.lchat){S.lp=d.lchat;S.st='lchat';nudge='';render();loadChat(d.lchat).catch(()=>{});return}
+ if(d.add!=null){const i=+d.add;S.fr[i]='sent';render();setTimeout(()=>{S.fr[i]='friend';if(S.st==='online')render()},1500);return}
+ if(d.chat!=null){const i=+d.chat,keep={nick:S.nick,av:S.av,ints:S.ints,age:S.age,fr:S.fr};PARTNER=PEOPLE[i];S=Object.assign(fresh(),keep,{pid:i,st:'chat'});sys('🤝 You and '+PARTNER.nick+' are now friends. Say hi!');render();return}
+ const a=d.a;
+ if(a==='online'){if(S.st!=='lchat')S.back=S.st;S.copied=false;S.st='online';render()}
+ if(a==='back'){S.st=S.back||'matched';render()}
+ if(a==='invite'){const t='Join me on Pehchaan, the dating game where you talk first and see faces later! (demo invite link)';
+  try{navigator.clipboard.writeText(t).then(()=>{S.copied=true;render()},()=>{S.copied=true;render()})}catch(_){S.copied=true;render()}}
+ if(a==='find'){goLive();S.st='find';render();setTimeout(()=>{S.st='matched';render()},1800)}
+ if(a==='game')S.st='game',render();
+ if(a==='next'){if(S.q<Q.length-1){S.q++}else{S.st='chat';sys('Game over! Now chat. Interests unlocked: '+PARTNER.ints.join(', '))}render()}
+ if(a==='rqgo'){S.rqStart=S.pts;S.rq=0;S.rpicks=[];S.st='rq';render()}
+ if(a==='rnext'){if(S.rq<RQ.length-1){S.rq++}else{S.rqDone=true;S.st='chat';const same=S.rpicks.filter((p,i)=>p===RQ[i][2]).length;sys('💕 Romantic Q&A done: you matched on '+same+' of '+RQ.length+' answers!');unlockNotes(S.rqStart||0)}render()}
+ if(a==='ask')modal(`<h2>Share photos?</h2><p>${PARTNER.nick} will get a request. Photos unlock only if you both say Yes. You can take it back anytime.</p><button class="btn" data-m="yes">Yes, send request</button><button class="ghost" data-m="no">Not now</button>`);
+ if(a==='date')modal(`<h2>Ask for a date 🌹</h2><p class="small">What kind of date?</p><div class="row" id="dt">${['Video call date','Coffee at a public café','Walk in a busy park','Dinner at a restaurant'].map((t,i)=>`<button class="chip ${i?'':'on'}" data-dt="${t}">${t}</button>`).join('')}</div>
+  <p class="small">When?</p><div class="row" id="dw">${['Tonight, 8 PM','Tomorrow evening','This weekend'].map((t,i)=>`<button class="chip ${i?'':'on'}" data-dw="${t}">${t}</button>`).join('')}</div>
+  <button class="btn" data-m="dsend">Send date request</button><button class="ghost" data-m="no">Cancel</button>`);
+ if(a==='report')modal(`<h2>Report / Block</h2><p class="small">What went wrong?</p><div class="row">${['Abusive messages','Asking for money','Seems under 18','Fake / scam'].map(t=>`<button class="chip" data-m="rep">${t}</button>`).join('')}</div><button class="ghost" data-m="no">Go back</button>`);
+ if(a==='reset'){S=fresh();PARTNER=PEOPLE[0];render()}
+});
+$('mod').addEventListener('click',e=>{
+ if(e.target.id==='mod')return close();
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=d.m;
+ if(d.dt||d.dw){b.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));return}
+ if(m==='no')close();
+ if(m==='yes'){close();sys('Request sent… '+PARTNER.nick+' said Yes ✅');S.photo=true;render()}
+ if(m==='dsend'){
+  const type=$('dt').querySelector('.on').dataset.dt,when=$('dw').querySelector('.on').dataset.dw;close();
+  sys('🌹 Date request sent…');render();
+  setTimeout(()=>{S.msgs.push(['a','Yes!! I would love that 🥰 See you '+when.toLowerCase()+'!']);S.date={type,when};S.msgs.push(['d',S.date]);render()},1200);
+ }
+ if(m==='rep'){$('modin').innerHTML=`<h2>Thanks for reporting</h2><p>Our team has your report. ${PARTNER.nick} can no longer contact you. (Demo)</p><button class="btn" data-m="blocked">Find a new match</button>`}
+ if(m==='blocked'){close();const k={nick:S.nick,av:S.av,ints:S.ints,age:S.age,fr:S.fr};PARTNER=PEOPLE[0];S=Object.assign(fresh(),k,{st:'find'});render();setTimeout(()=>{S.st='matched';render()},1800)}
+});
+const start=d=>{if(d&&d.st){S=Object.assign(fresh(),d);if(S.st==='find')S.st='matched';if(S.st==='lchat')S.st='online';for(const k in S.fr)if(S.fr[k]==='sent')S.fr[k]='friend'}PARTNER=PEOPLE[S.pid]||PEOPLE[0];render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
