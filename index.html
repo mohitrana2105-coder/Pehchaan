@@ -96,13 +96,22 @@ label.ck input{width:22px;height:22px;flex:none;accent-color:var(--co);margin-to
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e}
 .sm{width:auto;min-width:96px;font-size:14px;padding:8px 12px}
 .live{display:grid;gap:8px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--te) 12%,var(--card));border:2px solid var(--te)}
+.ticks{font-size:11px;opacity:.8;margin-inline-start:6px}
+.typing{color:var(--te);font-weight:800}
+.lacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lacts .btn,.lacts .ghost{font-size:14px;padding:8px}
+.ppic{width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:24px;margin:auto;display:block;border:3px solid var(--co)}
+.pbox{display:grid;gap:8px;padding:12px;border-radius:18px;background:var(--bg);text-align:center}
+.upl{display:grid;gap:6px;padding:12px;border:2px dashed var(--line);border-radius:16px}
+.upl input{font-size:14px}
+.pmeter{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
 .inv{display:grid;gap:8px;padding:14px;border-radius:18px;border:2px dashed var(--line)}
 </style>
 <header><div class="in">
 <svg class="mask" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 22c8-6 18-6 26 0 8-6 18-6 26 0 0 14-6 24-14 24-6 0-9-6-12-6s-6 6-12 6C12 46 6 36 6 22z" fill="#fff"/><ellipse cx="20" cy="28" rx="6" ry="4" fill="#ff4d5e"/><ellipse cx="44" cy="28" rx="6" ry="4" fill="#ff4d5e"/></svg>
 <div><h1>Pehchaan</h1><p>Talk first. Face later.</p></div>
 </div></header>
-<p class="demo">Test version. Demo players are sample data; Live players are real people using the app now.</p>
+<p class="demo">Test version. Everyone you see here is a real person using the app.</p>
 <main><div id="app"></div>
 
 <section class="how">
@@ -113,9 +122,8 @@ label.ck input{width:22px;height:22px;flex:none;accent-color:var(--co);margin-to
 <div><b>3</b>Every game and message earns points. Points unlock the profile step by step.</div>
 <div><b>4</b>Romantic Q&amp;A shows how well you click.</div>
 <div><b>5</b>Photos only appear when both players say "Yes".</div>
-<div><b>6</b>At 120 points, ask your match on a date.</div>
-<div><b>7</b>See who is online right now (live), add friends and chat in real time.</div>
-<div><b>8</b>Report and Block on every screen. 18+ only.</div>
+<div><b>6</b>Find a real live match, add friends, chat with typing and seen ticks, and play games together.</div>
+<div><b>7</b>Report and Block on every screen. 18+ only.</div>
 </div>
 </section>
 </main>
@@ -157,8 +165,9 @@ const BOT={
 const LEV=[['Interests',20],['Age and city',50],['Photo (both must agree)',80],['Date request',120]];
 const fresh=()=>({st:'join',nick:'',av:'',ints:[],age:false,q:0,picks:[],rq:0,rpicks:[],pts:0,msgs:[],photo:false,date:null,rqDone:false,pid:0,fr:{},back:'matched',copied:false,lp:null});
 let S=fresh();
-let room=null,me=null,livePeers=[],LIVE={},LMSG={},nudge='';
-const liveOthers=()=>livePeers.filter(p=>p.kind==='viewer'&&!p.sameTab&&p.presence&&typeof p.presence.nick==='string');
+let room=null,me=null,livePeers=[],LIVE={},LMSG={},nudge='',photoNote='',pendingPhoto=null;
+const BLOCKED=new Set(),TYPING={},GA={},CONS=new Set(),PHOTO={};
+const liveOthers=()=>livePeers.filter(p=>p.kind==='viewer'&&!p.sameTab&&p.presence&&typeof p.presence.nick==='string'&&!BLOCKED.has(p.peer));
 const pname=p=>String(p.presence.nick).slice(0,16),pav=p=>AV.includes(p.presence.av)?p.presence.av:'🙂';
 const $=i=>document.getElementById(i),app=$('app');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -175,11 +184,13 @@ function render(){
   <input type="text" id="nick" placeholder="Nickname, e.g. Storm_99" maxlength="16" value="${esc(S.nick)}">
   <div><div class="small">Pick an avatar</div><div class="row">${AV.map(a=>`<button class="av ${S.av===a?'on':''}" data-av="${a}" aria-label="avatar ${a}">${a}</button>`).join('')}</div></div>
   <div><div class="small">What do you like? (pick 2–3)</div><div class="row">${INT.map(t=>`<button class="chip ${S.ints.includes(t)?'on':''}" data-int="${t}">${t}</button>`).join('')}</div></div>
+  <div class="upl"><b>📷 Your photo (optional)</b><span class="small">It stays hidden. Only a friend you both agree with can see it.</span>
+   <input type="file" id="pfile" accept="image/*">${photoNote?`<span class="small">${esc(photoNote)}</span>`:''}</div>
   <label class="ck"><input type="checkbox" id="age" ${S.age?'checked':''}> I'm 18 or older. (The real app will verify age.)</label>
   <button class="btn" data-a="find" ${S.nick.trim().length>=3&&S.av&&S.age?'':'disabled'}>Find a match</button>`,
  find:()=>`<h2>Finding your match…</h2><div class="pulse">${esc(S.av)}</div><p class="small" style="text-align:center">Looking for people who share your interests</p>`,
  matched:()=>`<h2>It's a match!</h2><div class="pair"><span>${esc(S.av)}</span><span style="font-size:28px">❤️</span><span>${PARTNER.av}</span></div>
-  <p style="text-align:center"><b>${esc(S.nick)}</b> and <b>${PARTNER.nick}</b><br><span class="small">Neither of you can see the other's face</span></p>
+  <p style="text-align:center"><b>${esc(S.nick)}</b> and <b>${PARTNER.nick}</b><br><span class="small">${S.demoNote?'No one else is online right now, so here is a demo player. Real people appear in "See who is online".':"Neither of you can see the other's face"}</span></p>
   ${meter()}<button class="btn" data-a="game">Start game: This or That</button><button class="ghost" data-a="online">👥 See who is online</button>`,
  game:()=>{const [x,y]=Q[S.q],me=S.picks[S.q];return `${topbar()}<h2>This or That</h2><p class="small">Question ${S.q+1} of ${Q.length}. Same answer = +10 points</p>
   <div class="tot">${[x,y].map((t,i)=>`<button data-pick="${i}" class="${me===i?'me':''} ${me!=null&&HER[S.q]===i?'her':''}" ${me!=null?'disabled':''}>${t}</button>`).join('')}</div>
@@ -195,14 +206,35 @@ function render(){
  online:()=>`<div class="top"><h2>Online now</h2><button class="ghost" data-a="back">Back</button></div>
   <p class="small">Only people who turned on "Show me online" in the app appear here. Send a friend request; when they accept, you can chat.</p>
   ${liveBlock()}
-  <div class="small"><b>Demo players</b> (sample)</div>
-  <div class="ppl">${PEOPLE.map((u,i)=>{const f=S.fr[i];return `<div class="pp"><div class="av">${u.av}</div><div class="pi"><b>${u.nick}</b><span class="small"><i class="dot"></i> Online · ${u.ints.join(', ')}</span></div>${
-   f==='friend'?`<button class="btn te sm" data-chat="${i}">Chat</button>`:f==='sent'?`<button class="ghost sm" disabled>Sent…</button>`:`<button class="btn sm" data-add="${i}">Add friend</button>`}</div>`}).join('')}</div>
+  ${uid?`<div class="upl"><b>📷 My photo</b><span class="small">Hidden until you and a friend both agree.</span><input type="file" id="pfile" accept="image/*">${photoNote?`<span class="small">${esc(photoNote)}</span>`:''}</div>`:''}
   <div class="inv"><b>Invite your friends</b><span class="small">Share your invite link on Instagram, WhatsApp or Facebook.</span><button class="btn te" data-a="invite">${S.copied?'✅ Invite link copied':'🔗 Copy invite link'}</button></div>`,
- lchat:()=>{const u=LIVE[S.lp]||{nick:'Player',av:'🙂'},ms=LMSG[S.lp]||[],on=livePeers.some(p=>p.peer===S.lp);return `<div class="top"><div><b>${esc(u.av)} ${esc(u.nick)}</b><div class="small">${on?'<i class="dot"></i> Online · live chat':'Offline'}</div></div><button class="ghost" data-a="online">Back</button></div>
-  <p class="small">Live chat. Messages are saved so you can see them later. Don't share phone numbers, addresses or money details.</p>
-  <div class="chat" id="chat">${ms.length?ms.map(m=>`<div class="m ${m[0]}">${esc(m[1])}</div>`).join(''):'<div class="m s">Say hi! 👋</div>'}</div>
-  <form class="bar" id="lsend"><input type="text" id="lmsg" placeholder="Type a message…" maxlength="300" autocomplete="off" enterkeyhint="send"><button aria-label="Send">➤</button></form>`},
+ lchat:()=>{const o=S.lp,u=LIVE[o]||{nick:'Player',av:'🙂'},ms=LMSG[o]||[],on=livePeers.some(p=>p.peer===o),ty=(TYPING[o]||0)>Date.now(),pt=pairPts(o),pc=photoState(o);
+  return `<div class="top"><div><b>${esc(u.av)} ${esc(u.nick)}</b><div class="small">${ty?'<span class="typing">typing…</span>':on?'<i class="dot"></i> Online':'Offline'}</div></div><button class="ghost" data-a="online">Back</button></div>
+  <div class="pmeter"><span>💗 ${pt} points</span><span>${pt>=80?'📸 Photos can unlock':'📸 Photos unlock at 80'}</span></div>
+  <div class="meter"><i style="width:${Math.min(pt/80*100,100)}%"></i></div>
+  ${pc}
+  <div class="chat" id="chat">${ms.length?ms.map(m=>`<div class="m ${m[0]}">${esc(m[1])}${m[0]==='b'?`<span class="ticks">${m[3]?'✓✓':'✓'}</span>`:''}</div>`).join(''):'<div class="m s">Say hi! 👋</div>'}</div>
+  ${u.st!=='friend'?`<div class="pbox"><b>You are no longer connected</b><span class="small">${esc(u.nick)} removed the connection, so you can't send messages or play together.</span><button class="ghost" data-a="online">👥 Find other people</button></div>`:`<form class="bar" id="lsend"><input type="text" id="lmsg" placeholder="Type a message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">➤</button></form>
+  ${nudge?`<p class="small" style="text-align:center">${esc(nudge)}</p>`:''}
+  <div class="lacts"><button class="btn te" data-lg="tot">🎮 This or That</button><button class="btn te" data-lg="rq">💕 Romantic Q&amp;A</button>
+   <button class="rep" data-a="lreport">Report / Block</button><button class="ghost" data-a="online">👥 Online now</button></div>`}`},
+ lgame:()=>{const o=S.lp,u=LIVE[o]||{nick:'Player'},g=S.lg,L=g==='tot'?Q.map(x=>[x[0]+' or '+x[1],x]):RQ.map(x=>[x[0],x[1]]),n=L.length,q=Math.min(S.lq,n-1),[title,opts]=L[q],A=ga(o),mine=A.me[g][q],their=A.them[g][q],both=mine&&their;
+  const lbl=r=>r.answer===-1?'“'+r.own_text+'”':opts[r.answer];
+  return `<div class="top"><div><b>${g==='tot'?'🎮 This or That':'💕 Romantic Q&amp;A'}</b><div class="small">With ${esc(u.nick)} · question ${q+1} of ${n} · 💗 ${pairPts(o)} points</div></div><button class="ghost" data-a="lchatback">Chat</button></div>
+  <div class="rq">${esc(title)}</div>
+  <div class="${g==='tot'?'tot':'opts'}">${opts.map((t,i)=>`<button data-la="${i}" class="${mine&&mine.answer===i?'me':''} ${both&&their.answer===i?'her':''}" ${mine?'disabled':''}>${esc(t)}${both&&their.answer===i?' <span class="small">· '+esc(u.nick)+'</span>':''}</button>`).join('')}</div>
+  ${!mine&&g==='rq'?`<form class="bar" id="lown"><input type="text" id="lownin" placeholder="Or type your own answer…" maxlength="120" autocomplete="off"><button>Send</button></form>`:''}
+  ${mine&&!their?`<p class="small" style="text-align:center">✅ Your answer is in. Waiting for ${esc(u.nick)}…</p>`:''}
+  ${both?`<p style="text-align:center;font-weight:800">${mine.answer>=0&&mine.answer===their.answer?(g==='tot'?'✨ Same choice! +10':'💞 You think alike! +15'):(mine.answer===-1||their.answer===-1?'💬 '+esc(u.nick)+': '+esc(lbl(their))+' (+8)':(g==='tot'?'Different choice! +3':'Different hearts, still cute! +5'))}</p>`:''}
+  <div class="acts"><button class="ghost" data-a="lprev" ${q===0?'disabled':''}>Previous</button><button class="btn" data-a="lnext">${q<n-1?'Next question':'Back to chat'}</button></div>`},
+ nomatch:()=>`<h2>No one is online right now</h2><div class="pulse" style="animation:none">${esc(S.av)}</div>
+  <p class="small" style="text-align:center">Share the app link with friends, or try again in a minute.</p>
+  <button class="btn" data-a="find">🔄 Try again</button><button class="ghost" data-a="online">👥 See who is online</button>`,
+ lmatch:()=>{const o=S.lp,u=LIVE[o]||{nick:'Player',av:'🙂',ints:[]},st=u.st,sh=(u.ints||[]).filter(x=>S.ints.includes(x));
+  return `<h2>It's a live match! 🟢</h2><div class="pair"><span>${esc(S.av)}</span><span style="font-size:28px">❤️</span><span>${esc(u.av)}</span></div>
+  <p style="text-align:center"><b>${esc(S.nick)}</b> and <b>${esc(u.nick)}</b><br><span class="small">${sh.length?'You both like '+esc(sh.join(', ')):'A real person online right now'}</span></p>
+  ${st==='friend'?`<button class="btn te" data-lchat="${esc(o)}">Chat now</button>`:st==='in'?`<button class="btn te" data-lacc="${esc(o)}">Accept their request</button>`:st==='sent'?`<button class="ghost" disabled>Request sent… waiting</button>`:`<button class="btn" data-ladd="${esc(o)}">Send friend request</button>`}
+  <button class="ghost" data-a="find">🔄 Find another match</button><button class="ghost" data-a="online">👥 See who is online</button>`},
  chat:()=>`${topbar()}<div class="chat" id="chat">${S.msgs.map(m=>m[0]==='d'?dateCard(m[1]):`<div class="m ${m[0]}">${esc(m[1])}</div>`).join('')}</div>
   <form class="bar" id="send"><input type="text" id="msg" placeholder="Type a message…" maxlength="200" autocomplete="off" enterkeyhint="send"><button aria-label="Send">➤</button></form>
   <div class="acts">
@@ -228,20 +260,50 @@ function liveBlock(){
   ${(()=>{const on=new Set(o.map(p=>p.peer)),f=Object.entries(LIVE).filter(([k,v])=>!on.has(k)&&(v.st==='friend'||v.st==='in'));return f.length?`<b>Your friends</b><div class="ppl">${f.map(([k,v])=>`<div class="pp"><div class="av">${esc(v.av)}</div><div class="pi"><b>${esc(v.nick)}</b><span class="small">Offline</span></div>${v.st==='friend'?`<button class="btn te sm" data-lchat="${esc(k)}">Chat</button>`:`<button class="btn te sm" data-lacc="${esc(k)}">Accept</button>`}</div>`).join('')}</div>`:''})()}</div>`;
 }
 function remember(p,st){LIVE[p.peer]=Object.assign(LIVE[p.peer]||{},{nick:pname(p),av:pav(p),st})}
-function liveRefresh(){if(S.st==='online'||S.st==='lchat'){const f=document.activeElement&&document.activeElement.id==='lmsg'?($('lmsg').value):null;render();if(f!==null){const m=$('lmsg');if(m){m.value=f;m.focus()}}}}
+function liveRefresh(){if(['online','lchat','lgame','lmatch'].includes(S.st)){const f=document.activeElement&&document.activeElement.id==='lmsg'?($('lmsg').value):null;render();if(f!==null){const m=$('lmsg');if(m){m.value=f;m.focus()}}}}
 const SB_URL='https://hjewnjloewnqsqgjosdr.supabase.co',SB_KEY='sb_publishable_KOq4xWNWgvKDNI002IraTw_Qd9LYAwS';
-let sb=null,uid=null,presCh=null,REQ={},starting=false;
+let sb=null,uid=null,presCh=null,pairCh=null,REQ={},starting=false,lastTyping=0;
 function setPresence(){if(!uid||!presCh)return;presCh.track({nick:S.nick.trim().slice(0,16),av:S.av,ints:S.ints.slice(0,3)}).catch(()=>{})}
-async function profilesFor(ids){ids=ids.filter(i=>i&&!(LIVE[i]&&LIVE[i].nick));if(!ids.length)return;
- const {data}=await sb.from('profiles').select('id,nickname,avatar').in('id',ids);(data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{nick:String(r.nickname),av:AV.includes(r.avatar)?r.avatar:'🙂'})})}
-async function applyReq(r){if(!r||!uid)return;const other=r.from_id===uid?r.to_id:r.from_id;if(!other)return;
+async function profilesFor(ids,force){ids=[...new Set(ids)].filter(i=>i&&(force||!(LIVE[i]&&LIVE[i].nick&&'photo' in LIVE[i])));if(!ids.length)return;
+ const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,photo_url').in('id',ids);(data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{nick:String(r.nickname),av:AV.includes(r.avatar)?r.avatar:'🙂',ints:Array.isArray(r.interests)?r.interests.map(String):[],photo:!!r.photo_url})})}
+async function applyReq(r,gone){if(!r||!uid)return;const other=r.from_id===uid?r.to_id:r.from_id;if(!other)return;
+ if(gone){delete REQ[other];if(LIVE[other])LIVE[other].st=null;liveRefresh();return}
  const prev=(LIVE[other]||{}).st,st=r.status==='accepted'?'friend':r.status==='declined'?null:(r.from_id===uid?'sent':'in');
  REQ[other]=r.id;await profilesFor([other]);LIVE[other]=Object.assign(LIVE[other]||{nick:'Player',av:'🙂'},{st});
  if(st==='in'&&prev!=='in')nudge='💌 '+LIVE[other].nick+' sent you a friend request!';
  if(st==='friend'&&prev==='sent')nudge='🤝 '+LIVE[other].nick+' accepted your request!';
  liveRefresh()}
+const ga=o=>GA[o]=GA[o]||{me:{tot:[],rq:[]},them:{tot:[],rq:[]}};
+function addAnswer(r){const mineRow=r.user_id===uid,o=mineRow?r.other_id:r.user_id,A=ga(o);(mineRow?A.me:A.them)[r.game][r.q]={answer:r.answer,own_text:r.own_text?String(r.own_text):''}}
+function pairPts(o){const A=ga(o);let p=0;
+ A.me.tot.forEach((m,i)=>{const t=A.them.tot[i];if(m&&t)p+=m.answer===t.answer?10:3});
+ A.me.rq.forEach((m,i)=>{const t=A.them.rq[i];if(m&&t)p+=(m.answer>=0&&m.answer===t.answer)?15:(m.answer===-1||t.answer===-1)?8:5});
+ return p+Math.min((LMSG[o]||[]).length*2,40)}
+function photoState(o){const u=LIVE[o]||{},iG=CONS.has(uid+'>'+o),tG=CONS.has(o+'>'+uid),pts=pairPts(o);
+ if(iG&&tG){if(!u.photo)return `<div class="pbox"><b>📸 Photos unlocked</b><span class="small">${esc(u.nick||'They')} hasn't added a photo yet.</span></div>`;
+  if(PHOTO[o]&&PHOTO[o]!=='loading')return `<div class="pbox"><img class="ppic" alt="${esc(u.nick||'')}'s photo" src="${esc(PHOTO[o])}"><span class="small">You both agreed 💞 <button class="ghost sm" data-a="unshare">Stop sharing mine</button></span></div>`;
+  loadPhoto(o);return `<div class="pbox"><span class="small">Loading photo…</span></div>`}
+ if(tG&&!iG)return `<div class="pbox"><b>📸 ${esc(u.nick)} wants to share photos</b><span class="small">Photos open only if you agree too.</span><button class="btn" data-a="consent">Yes, share photos</button></div>`;
+ if(iG)return `<div class="pbox"><span class="small">📸 You said yes. Waiting for ${esc(u.nick||'them')} to agree… <button class="ghost sm" data-a="unshare">Take back</button></span></div>`;
+ if(pts>=80)return `<div class="pbox"><button class="btn" data-a="consent">📸 Ask to share photos</button></div>`;
+ return ''}
+async function loadPhoto(o){if(PHOTO[o]==='loading')return;PHOTO[o]='loading';
+ const {data,error}=await sb.storage.from('photos').createSignedUrl(o+'/photo.jpg',3600);
+ PHOTO[o]=(!error&&data&&/^https:\/\//.test(data.signedUrl))?data.signedUrl:null;if(!PHOTO[o]){PHOTO[o]=undefined;if(LIVE[o])LIVE[o].photo=false}liveRefresh()}
+async function shrink(file){const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)});
+ const k=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82))}
+async function uploadPhoto(){if(!pendingPhoto||!uid)return;const blob=pendingPhoto;pendingPhoto=null;
+ const up=await sb.storage.from('photos').upload(uid+'/photo.jpg',blob,{upsert:true,contentType:'image/jpeg'});
+ if(up.error){photoNote='Photo upload failed: '+up.error.message;render();return}
+ await sb.from('profiles').update({photo_url:uid+'/photo.jpg'}).eq('id',uid);photoNote='✅ Photo saved (hidden until you both agree)';render()}
+function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)return;
+ pairCh=sb.channel('pair-'+[uid,o].sort().join('-'));
+ pairCh.on('broadcast',{event:'typing'},m=>{const f=m.payload&&m.payload.from;if(f!==o)return;TYPING[o]=Date.now()+3000;liveRefresh();setTimeout(liveRefresh,3100)}).subscribe()}
+function sendTyping(){if(!pairCh||Date.now()-lastTyping<2000)return;lastTyping=Date.now();pairCh.send({type:'broadcast',event:'typing',payload:{from:uid}}).catch(()=>{})}
+async function markSeen(o){if(!uid||!o)return;await sb.from('messages').update({seen_at:new Date().toISOString()}).eq('sender_id',o).eq('receiver_id',uid).is('seen_at',null)}
 async function goLive(){
- if(starting||uid)return;starting=true;
+ if(uid){setPresence();return}if(starting)return;starting=true;
  try{
   if(!window.supabase){nudge='Could not load the live server. Check your internet.';room=null;render();return}
   sb=sb||window.supabase.createClient(SB_URL,SB_KEY);
@@ -251,25 +313,46 @@ async function goLive(){
   const up=await sb.from('profiles').upsert({id:uid,nickname:S.nick.trim().slice(0,16),avatar:S.av,interests:S.ints.slice(0,3)});if(up.error)throw up.error;
   room={};
   presCh=sb.channel('online',{config:{presence:{key:uid}}});
-  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,arr])=>({peer:k,kind:'viewer',sameTab:false,presence:arr[0]||{}}));liveRefresh()})
+  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,arr])=>({peer:k,kind:'viewer',sameTab:false,presence:arr[0]||{}}));
+    livePeers.forEach(p=>{LIVE[p.peer]=Object.assign(LIVE[p.peer]||{},{nick:pname(p),av:pav(p),ints:Array.isArray(p.presence.ints)?p.presence.ints.map(String):[]})});liveRefresh()})
    .subscribe(x=>{if(x==='SUBSCRIBED')setPresence()});
-  const fr=await sb.from('friend_requests').select('*');for(const r of fr.data||[])await applyReq(r);
+  const [fr,bl,cs]=await Promise.all([sb.from('friend_requests').select('*'),sb.from('blocks').select('blocked_id'),sb.from('photo_consents').select('giver,receiver')]);
+  (bl.data||[]).forEach(r=>BLOCKED.add(r.blocked_id));(cs.data||[]).forEach(r=>CONS.add(r.giver+'>'+r.receiver));
+  for(const r of fr.data||[])if(!BLOCKED.has(r.from_id)&&!BLOCKED.has(r.to_id))await applyReq(r);
   sb.channel('db-'+uid)
-   .on('postgres_changes',{event:'*',schema:'public',table:'friend_requests'},pl=>applyReq(pl.new))
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver_id=eq.'+uid},async pl=>{const m=pl.new;await profilesFor([m.sender_id]);
-     (LMSG[m.sender_id]=LMSG[m.sender_id]||[]).push(['a',String(m.body)]);
-     if(!(S.st==='lchat'&&S.lp===m.sender_id))nudge='💬 New message from '+((LIVE[m.sender_id]||{}).nick||'a friend');liveRefresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'friend_requests'},pl=>{if(pl.eventType==='DELETE'){const o=Object.keys(REQ).find(k=>REQ[k]===(pl.old||{}).id);if(o){delete REQ[o];if(LIVE[o])LIVE[o].st=null;liveRefresh()}}else applyReq(pl.new)})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver_id=eq.'+uid},async pl=>{const m=pl.new;if(BLOCKED.has(m.sender_id))return;await profilesFor([m.sender_id]);
+     (LMSG[m.sender_id]=LMSG[m.sender_id]||[]).push(['a',String(m.body),m.id,false]);
+     if(S.st==='lchat'&&S.lp===m.sender_id){TYPING[m.sender_id]=0;markSeen(m.sender_id)}else nudge='💬 New message from '+((LIVE[m.sender_id]||{}).nick||'a friend');liveRefresh()})
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'sender_id=eq.'+uid},pl=>{const m=pl.new,L=LMSG[m.receiver_id]||[];L.forEach(x=>{if(x[2]===m.id)x[3]=!!m.seen_at});liveRefresh()})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'game_answers',filter:'other_id=eq.'+uid},pl=>{addAnswer(pl.new);const u=LIVE[pl.new.user_id];if(!(S.lp===pl.new.user_id&&(S.st==='lgame'||S.st==='lchat'))&&u)nudge='🎮 '+u.nick+' answered a game question';liveRefresh()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'photo_consents'},pl=>{if(pl.eventType==='DELETE'){if(pl.old&&pl.old.giver)CONS.delete(pl.old.giver+'>'+pl.old.receiver);else CONS.forEach(k=>{if(k.endsWith('>'+uid))CONS.delete(k)})}else{CONS.add(pl.new.giver+'>'+pl.new.receiver);const u=LIVE[pl.new.giver];if(pl.new.receiver===uid&&u&&!(S.st==='lchat'&&S.lp===pl.new.giver))nudge='📸 '+u.nick+' wants to share photos'}Object.keys(PHOTO).forEach(k=>{if(PHOTO[k]!=='loading')delete PHOTO[k]});liveRefresh()})
    .subscribe();
-  render();
+  uploadPhoto();render();
  }catch(e){room=null;uid=null;nudge='Live server error: '+(e&&e.message||e);render()}
  finally{starting=false}
 }
-async function loadChat(o){const {data}=await sb.from('messages').select('*').or(`and(sender_id.eq.${uid},receiver_id.eq.${o}),and(sender_id.eq.${o},receiver_id.eq.${uid})`).order('created_at').limit(200);
- LMSG[o]=(data||[]).map(m=>[m.sender_id===uid?'b':'a',String(m.body)]);liveRefresh()}
+async function openChat(o){S.lp=o;S.st='lchat';nudge='';render();joinPair(o);await profilesFor([o],true);
+ const [mm,gg]=await Promise.all([
+  sb.from('messages').select('*').or(`and(sender_id.eq.${uid},receiver_id.eq.${o}),and(sender_id.eq.${o},receiver_id.eq.${uid})`).order('created_at').limit(200),
+  sb.from('game_answers').select('*').or(`and(user_id.eq.${uid},other_id.eq.${o}),and(user_id.eq.${o},other_id.eq.${uid})`)]);
+ LMSG[o]=(mm.data||[]).map(m=>[m.sender_id===uid?'b':'a',String(m.body),m.id,!!m.seen_at]);GA[o]=null;(gg.data||[]).forEach(addAnswer);
+ markSeen(o);liveRefresh()}
 async function addFriend(o){if(REQ[o]&&(LIVE[o]||{}).st==='in')return acceptFriend(o);
  const {data,error}=await sb.from('friend_requests').insert({from_id:uid,to_id:o}).select().single();if(error)throw error;await applyReq(data)}
 async function acceptFriend(o){const {data,error}=await sb.from('friend_requests').update({status:'accepted'}).eq('id',REQ[o]).select().single();if(error)throw error;await applyReq(data)}
-async function sendMsg(o,t){const {error}=await sb.from('messages').insert({sender_id:uid,receiver_id:o,body:t});if(error)throw error}
+async function sendMsg(o,t){const {data,error}=await sb.from('messages').insert({sender_id:uid,receiver_id:o,body:t}).select('id').single();if(error)throw error;return data.id}
+async function answer(o,g,q,ans,txt){const {data,error}=await sb.from('game_answers').insert({user_id:uid,other_id:o,game:g,q,answer:ans,own_text:txt||null}).select().single();if(error)throw error;addAnswer(data);liveRefresh()}
+async function blockUser(o,reason){await sb.from('reports').insert({reporter_id:uid,reported_id:o,reason});
+ await sb.from('blocks').insert({blocker_id:uid,blocked_id:o});if(REQ[o])await sb.from('friend_requests').delete().eq('id',REQ[o]);
+ await sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',o);BLOCKED.add(o);delete REQ[o];if(LIVE[o])LIVE[o].st=null;CONS.delete(uid+'>'+o)}
+async function findLive(){
+ const pick=()=>{const c=liveOthers().filter(p=>(LIVE[p.peer]||{}).st!=='friend'&&p.peer!==S.lp);if(!c.length)return null;
+  const sc=p=>(Array.isArray(p.presence.ints)?p.presence.ints:[]).filter(x=>S.ints.includes(x)).length+Math.random();return c.sort((x,y)=>sc(y)-sc(x))[0].peer};
+ let o=null;for(let i=0;i<8&&!o;i++){if(uid)o=pick();if(!o)await new Promise(r=>setTimeout(r,500))}
+ if(!o){const f=liveOthers()[0];o=f?f.peer:null}
+ if(o){S.demoNote=false;S.lp=o;S.st='lmatch';await profilesFor([o]).catch(()=>{});render()}
+ else{S.st='nomatch';nudge='';render()}}
 function modal(h){$('modin').innerHTML=h;$('mod').classList.add('on')}
 function close(){$('mod').classList.remove('on')}
 function sys(t){S.msgs.push(['s',t])}
@@ -284,12 +367,14 @@ function reply(t){
 }
 function send(t){t=t.trim();if(!t)return;const b=S.pts;S.msgs.push(['b',t]);S.pts+=5;unlockNotes(b);render();const m=$('msg');m&&m.focus();reply(t)}
 
-app.addEventListener('input',e=>{if(e.target.id==='nick'){S.nick=e.target.value;const b=app.querySelector('[data-a=find]');if(b)b.disabled=!(S.nick.trim().length>=3&&S.av&&S.age)}});
-app.addEventListener('change',e=>{if(e.target.id==='age'){S.age=e.target.checked;render()}});
+app.addEventListener('input',e=>{if(e.target.id==='lmsg')sendTyping();if(e.target.id==='nick'){S.nick=e.target.value;const b=app.querySelector('[data-a=find]');if(b)b.disabled=!(S.nick.trim().length>=3&&S.av&&S.age)}});
+app.addEventListener('change',e=>{if(e.target.id==='age'){S.age=e.target.checked;render()}
+ if(e.target.id==='pfile'&&e.target.files[0]){photoNote='Preparing photo…';render();shrink(e.target.files[0]).then(bl=>{pendingPhoto=bl;photoNote=uid?'Uploading…':'✅ Photo ready. It will be saved when you join.';render();uploadPhoto()},()=>{photoNote='Could not read that photo. Try another one.';render()})}});
 app.addEventListener('submit',e=>{
  e.preventDefault();
  if(e.target.id==='send')send($('msg').value);
- if(e.target.id==='lsend'){const i=$('lmsg'),t=i.value.trim().slice(0,1000);if(!t||!uid||!S.lp)return;i.value='';sendMsg(S.lp,t).then(()=>{(LMSG[S.lp]=LMSG[S.lp]||[]).push(['b',t]);render();const m=$('lmsg');m&&m.focus()},e=>{i.value=t;nudge='Could not send: '+e.message;render()})}
+ if(e.target.id==='lsend'){const i=$('lmsg'),t=i.value.trim().slice(0,1000);if(!t||!uid||!S.lp)return;i.value='';sendMsg(S.lp,t).then(id=>{(LMSG[S.lp]=LMSG[S.lp]||[]).push(['b',t,id,false]);render();const m=$('lmsg');m&&m.focus()},e=>{i.value=t;nudge='Could not send: '+e.message;render()})}
+ if(e.target.id==='lown'){const t=$('lownin').value.trim().slice(0,120);if(!t)return;answer(S.lp,'rq',S.lq,-1,t).catch(er=>{nudge='Could not save answer: '+er.message;render()})}
  if(e.target.id==='own'){const t=$('ownin').value.trim();if(!t)return;S.rpicks[S.rq]=-1;S.pts+=8;S.msgs.push(['b','💕 '+RQ[S.rq][0]+' — '+t]);render()}
 });
 app.addEventListener('click',e=>{
@@ -300,15 +385,23 @@ app.addEventListener('click',e=>{
  if(d.rp!=null){const i=+d.rp,h=RQ[S.rq][2];S.rpicks[S.rq]=i;S.pts+=i===h?15:5;render();return}
  if(d.ladd){const p=livePeers.find(x=>x.peer===d.ladd);if(!p||!uid)return;LIVE[p.peer]=Object.assign(LIVE[p.peer]||{},{nick:pname(p),av:pav(p)});b.disabled=true;addFriend(p.peer).catch(e=>{nudge='Could not send request: '+e.message;render()});return}
  if(d.lacc){if(!uid)return;b.disabled=true;nudge='';acceptFriend(d.lacc).catch(e=>{nudge='Could not accept: '+e.message;render()});return}
- if(d.lchat){S.lp=d.lchat;S.st='lchat';nudge='';render();loadChat(d.lchat).catch(()=>{});return}
+ if(d.lchat){openChat(d.lchat).catch(e=>{nudge='Could not open chat: '+e.message;render()});return}
+ if(d.lg){S.lg=d.lg;S.lq=0;const A=ga(S.lp);while(A.me[S.lg][S.lq]&&S.lq<(S.lg==='tot'?Q:RQ).length-1)S.lq++;S.st='lgame';render();return}
+ if(d.la!=null){b.disabled=true;answer(S.lp,S.lg,S.lq,+d.la).catch(e=>{nudge='Could not save answer: '+e.message;S.st='lchat';render()});return}
  if(d.add!=null){const i=+d.add;S.fr[i]='sent';render();setTimeout(()=>{S.fr[i]='friend';if(S.st==='online')render()},1500);return}
  if(d.chat!=null){const i=+d.chat,keep={nick:S.nick,av:S.av,ints:S.ints,age:S.age,fr:S.fr};PARTNER=PEOPLE[i];S=Object.assign(fresh(),keep,{pid:i,st:'chat'});sys('🤝 You and '+PARTNER.nick+' are now friends. Say hi!');render();return}
  const a=d.a;
- if(a==='online'){if(S.st!=='lchat')S.back=S.st;S.copied=false;S.st='online';render()}
- if(a==='back'){S.st=S.back||'matched';render()}
+ if(a==='lchatback'){S.st='lchat';render();return}
+ if(a==='lprev'){S.lq=Math.max(0,S.lq-1);render();return}
+ if(a==='lnext'){const n=(S.lg==='tot'?Q:RQ).length;if(S.lq<n-1)S.lq++;else S.st='lchat';render();return}
+ if(a==='consent'){b.disabled=true;sb.from('photo_consents').insert({giver:uid,receiver:S.lp}).then(r=>{if(r.error&&r.error.code!=='23505'){nudge='Could not save: '+r.error.message}else CONS.add(uid+'>'+S.lp);delete PHOTO[S.lp];render()});return}
+ if(a==='unshare'){sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',S.lp).then(()=>{CONS.delete(uid+'>'+S.lp);delete PHOTO[S.lp];render()});return}
+ if(a==='lreport'){modal(`<h2>Report / Block</h2><p class="small">${esc((LIVE[S.lp]||{}).nick||'This person')} will be blocked and can't message you. What went wrong?</p><div class="row">${['Abusive messages','Asking for money','Seems under 18','Fake / scam','Just not interested'].map(t=>`<button class="chip" data-m="lrep" data-r="${t}">${t}</button>`).join('')}</div><button class="ghost" data-m="no">Go back</button>`);return}
+ if(a==='online'){if(pairCh&&sb){sb.removeChannel(pairCh);pairCh=null}if(!['lchat','lgame','lmatch'].includes(S.st))S.back=S.st;S.copied=false;S.st='online';render()}
+ if(a==='back'){S.st=['matched','join',undefined].includes(S.back)?'nomatch':S.back;render()}
  if(a==='invite'){const t='Join me on Pehchaan, the dating game where you talk first and see faces later! (demo invite link)';
   try{navigator.clipboard.writeText(t).then(()=>{S.copied=true;render()},()=>{S.copied=true;render()})}catch(_){S.copied=true;render()}}
- if(a==='find'){goLive();S.st='find';render();setTimeout(()=>{S.st='matched';render()},1800)}
+ if(a==='find'){goLive();S.st='find';render();setTimeout(()=>findLive(),900)}
  if(a==='game')S.st='game',render();
  if(a==='next'){if(S.q<Q.length-1){S.q++}else{S.st='chat';sys('Game over! Now chat. Interests unlocked: '+PARTNER.ints.join(', '))}render()}
  if(a==='rqgo'){S.rqStart=S.pts;S.rq=0;S.rpicks=[];S.st='rq';render()}
@@ -325,6 +418,8 @@ $('mod').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=d.m;
  if(d.dt||d.dw){b.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));return}
  if(m==='no')close();
+ if(m==='lrep'){const o=S.lp,r=d.r||'Other';$('modin').innerHTML='<h2>Blocking…</h2>';blockUser(o,r).then(()=>{$('modin').innerHTML=`<h2>Done</h2><p>Thanks for reporting. ${esc((LIVE[o]||{}).nick||'They')} is blocked and can no longer message you.</p><button class="btn" data-m="lbdone">OK</button>`},e=>{$('modin').innerHTML=`<h2>Something went wrong</h2><p class="small">${esc(e.message||e)}</p><button class="ghost" data-m="no">Close</button>`});return}
+ if(m==='lbdone'){close();if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.lp=null;S.st='online';render();return}
  if(m==='yes'){close();sys('Request sent… '+PARTNER.nick+' said Yes ✅');S.photo=true;render()}
  if(m==='dsend'){
   const type=$('dt').querySelector('.on').dataset.dt,when=$('dw').querySelector('.on').dataset.dw;close();
