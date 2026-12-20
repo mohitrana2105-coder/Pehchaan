@@ -56,6 +56,13 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .ghost{border:1px solid var(--line);padding:6px 14px;color:var(--gr);font-weight:600}
 .sm{width:auto;min-width:0;font-size:13px;padding:4px 14px;min-height:32px}
 .row{display:flex;flex-wrap:wrap;gap:6px}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 10px}
+.wtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgb(155 60 255/.10);text-align:left;min-height:96px}
+.wtile b{font-size:28px;line-height:1}.wtile strong{font-size:15px;color:var(--ink)}.wtile span{font-size:12px;color:var(--mut,#777)}
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.flags.all{max-height:60vh;overflow:auto}
+.fchip{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--bg2);border:2px solid transparent;font-size:12px;min-height:68px;flex-shrink:0}
+.fchip b{font-size:26px;line-height:1.1}.fchip.on{border-color:var(--ac);background:rgb(255 79 154/.1)}
+.fchip i{position:absolute;top:4px;right:6px;font-style:normal;font-size:10px;background:var(--grad);color:#fff;border-radius:9px;padding:0 5px}
 .chip{background:var(--bg2);padding:4px 14px;min-height:32px;font-size:14px;white-space:nowrap}
 .chip.on{background:var(--pill);color:light-dark(#0a6b3b,#d8fdd2);font-weight:600}
 .av{font-size:24px;width:48px;height:48px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none;padding:0;border:2px solid transparent;min-height:0;position:relative}
@@ -442,6 +449,13 @@ const GIFTS=[['rose','🌹','Rose',10],['chocolate','🍫','Chocolate',20],['ted
 const FREE_MATCHES=10;
 // ---------- gender + age ----------
 const G={male:['♂','Male'],female:['♀','Female'],other:['⚧','Other']};
+const CC=[['IN','India'],['BR','Brazil'],['US','USA'],['GB','UK'],['PT','Portugal'],['AO','Angola'],['MZ','Mozambique'],['PK','Pakistan'],['BD','Bangladesh'],['NP','Nepal'],['LK','Sri Lanka'],['AE','UAE'],['SA','Saudi Arabia'],['ID','Indonesia'],['PH','Philippines'],['MY','Malaysia'],['TH','Thailand'],['VN','Vietnam'],['JP','Japan'],['KR','South Korea'],['CN','China'],['RU','Russia'],['UA','Ukraine'],['TR','Turkey'],['EG','Egypt'],['NG','Nigeria'],['KE','Kenya'],['ZA','South Africa'],['GH','Ghana'],['MA','Morocco'],['FR','France'],['DE','Germany'],['IT','Italy'],['ES','Spain'],['NL','Netherlands'],['PL','Poland'],['SE','Sweden'],['CA','Canada'],['MX','Mexico'],['AR','Argentina'],['CO','Colombia'],['CL','Chile'],['PE','Peru'],['VE','Venezuela'],['AU','Australia'],['NZ','New Zealand'],['IR','Iran'],['IQ','Iraq'],['AF','Afghanistan'],['SG','Singapore']];
+const CCN=Object.fromEntries(CC);
+function flag(c){return /^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):''}
+function ccName(c){return CCN[c]||c||''}
+const TZCC={'Asia/Kolkata':'IN','Asia/Calcutta':'IN','Africa/Luanda':'AO','America/Sao_Paulo':'BR','Europe/Lisbon':'PT','Africa/Maputo':'MZ','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Kathmandu':'NP','Asia/Dubai':'AE','Asia/Riyadh':'SA','Asia/Jakarta':'ID','Asia/Manila':'PH','Asia/Tokyo':'JP','Asia/Seoul':'KR','Europe/London':'GB','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Moscow':'RU','Europe/Istanbul':'TR','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Africa/Cairo':'EG','America/Mexico_City':'MX','America/Bogota':'CO','America/Argentina/Buenos_Aires':'AR','Australia/Sydney':'AU'};
+function guessCC(){try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(TZCC[tz])return TZCC[tz]}catch(_){}
+ for(const l of (navigator.languages||[navigator.language||''])){const m=/-([A-Z]{2})$/i.exec(l||'');if(m&&CCN[m[1].toUpperCase()])return m[1].toUpperCase()}return ''}
 const maxDob=()=>{const d=new Date();d.setFullYear(d.getFullYear()-18);return d.toISOString().slice(0,10)};
 const ageOf=v=>{if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;const b=new Date(v+'T00:00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a};
 const gtag=u=>u&&(u.gender||u.age)?`<i class="gtag g-${G[u.gender]?u.gender:'x'}">${G[u.gender]?G[u.gender][0]:''}${u.age?' '+u.age:''}</i>`:'';
@@ -586,7 +600,7 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room');
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&S.tab==='chats')?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&S.tab==='chats'));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='chats');
@@ -600,6 +614,8 @@ function render(){
  else if(S.view==='closer')h=vCloser();
  else if(S.view==='room')h=vRoom();
  else if(S.view==='lgame')h=vLGame();
+ else if(S.view==='nearby')h=vNearby();
+ else if(S.view==='world')h=vWorld();
  else h={discover:vDiscover,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
  const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
@@ -628,7 +644,7 @@ function vJoin(){const ok=joinOk(),ay=ageOf(ME.dob);
 function personRow(o,extra){const u=LIVE[o]||{},st=u.st,on=online(o);
  const btn=st==='friend'?`<button class="btn te sm" data-chat="${esc(o)}">💬 Chat</button>`:`<button class="btn sm" data-sc="${esc(o)}">💬 Chat</button>`;
  const tags=[u.boost>Date.now()?'<span class="tag">🚀 Boosted</span>':'',st==='in'&&u.super?'<span class="tag">⭐ Super request</span>':''].join(' ');extra=[extra,tags].filter(x=>x&&x.trim()).join(' ');
- return `<div class="it">${avh(o,u.av,'',on)}<div class="pi"><b>${esc(u.nick||'Player')}${crown(u)}${gtag(u)}</b>
+ return `<div class="it">${avh(o,u.av,'',on)}<div class="pi"><b>${esc(u.nick||'Player')}${crown(u)}${gtag(u)}${u.cc?` <span title="${esc(ccName(u.cc))}">${flag(u.cc)}</span>`:''}</b>
   <span class="small">${esc([u.mood,(u.ints||[]).join(', ')].filter(Boolean).join(' · ')||'New here')}</span>${extra?`<span>${extra}</span>`:''}</div>${btn}</div>`}
 
 function dailyCard(){const [q,opts]=DQ[dayIndex()%DQ.length],mine=DAILY.mine,tot=DAILY.counts.reduce((a,b)=>a+b,0)||1;
@@ -640,11 +656,56 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
  const same=new Set(DAILY.same);
  return `<div class="card hero"><h2>100% free chat 💬</h2><span>No limits, no requests. Talk to anyone online right now. ${others.length?`<b>${others.length} online</b>`:''}</span><button class="btn" data-a="random">🎲 Random chat · talk to a stranger now</button><button class="btn" data-a="find" style="background:rgb(255 255 255/.2);color:#fff">💘 Find a match</button>
   <button class="btn" data-a="boost" style="background:rgb(255 255 255/.2);color:#fff">${myBoost()?'🚀 Boosted until '+new Date(myBoost()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'🚀 Boost me to the top · free'}</button></div>
+  <div class="wtiles"><button class="wtile" data-a="nearby"><b>📍</b><strong>Nearby</strong><span>People in your city</span></button><button class="wtile" data-a="world"><b>🌍</b><strong>Country chat</strong><span>Talk to the world</span></button></div>
   ${inc.length?`<div class="card"><h2>Want to talk to you 💌</h2><div class="list">${inc.map(o=>personRow(o)).join('')}</div></div>`:''}
   ${dailyCard()}
   <div class="card"><h2>Online now <span class="small">(${others.length})</span></h2><div class="row"><span class="small" style="align-self:center">Show:</span>${[['all','Everyone'],['female','♀ Women'],['male','♂ Men']].map(([k,l])=>`<button class="chip ${gpref()===k?'on':''}" data-gp="${k}">${l}</button>`).join('')}</div>
    ${others.length?`<div class="list">${others.sort((a,b)=>((((LIVE[b]||{}).boost>Date.now())*2+same.has(b))-(((LIVE[a]||{}).boost>Date.now())*2+same.has(a)))).map(o=>personRow(o,same.has(o)?'<span class="tag">Same answer today</span>':'')).join('')}</div>`:'<div class="empty">No one else is online right now.<br>Share the app with friends!</div>'}
    </div>${inviteCard()}`}
+
+const NEAR={on:null,list:null,km:+(ls.get('pehchaan.km')||50),busy:false,err:''};
+async function loadNear(){NEAR.busy=true;render();try{if(NEAR.on===null){const r=await sb.rpc('has_my_location');NEAR.on=!!r.data}
+ if(NEAR.on){const r=await sb.rpc('nearby_people',{p_max_km:NEAR.km});if(r.error)throw r.error;NEAR.list=(r.data||[]).filter(x=>!BLOCKED.has(x.id));
+  NEAR.list.forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc:x.country||''})})}}
+ catch(e){NEAR.err=e.message||String(e)}NEAR.busy=false;render()}
+function nearOn(){if(!navigator.geolocation){toast('Location is not available on this phone');return}NEAR.busy=true;NEAR.err='';render();
+ navigator.geolocation.getCurrentPosition(async pos=>{const r=await sb.rpc('set_my_location',{p_lat:pos.coords.latitude,p_lng:pos.coords.longitude});
+  if(r.error){NEAR.busy=false;NEAR.err=r.error.message;render();return}NEAR.on=true;toast('📍 Nearby is on');loadNear()},
+  er=>{NEAR.busy=false;NEAR.err=er.code===1?'Location permission was denied. Allow location for this app in your phone settings, then try again.':'Could not get your location. Try again outside or with GPS on.';render()},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})}
+async function nearOff(){await sb.rpc('clear_my_location');NEAR.on=false;NEAR.list=null;toast('📍 Nearby is off. Your location is deleted.');render()}
+function vNearby(){if(NEAR.on===null&&!NEAR.busy){loadNear()}
+ const intro=`<div class="card hero"><h2>📍 People near you</h2><span>Find people in your own city. Nobody sees your exact place, only a rough distance like “about 5 km”.</span></div>`;
+ if(NEAR.on===null)return intro+'<div class="empty">Loading…</div>';
+ if(!NEAR.on)return intro+`<div class="card"><h2>Turn on Nearby</h2><span class="small">• Your location is saved only roughly (about 1 km)<br>• Others see only “within 2 / 5 / 10 km”<br>• Turn it off any time and it is deleted</span>
+  <button class="btn" data-a="nearon" ${NEAR.busy?'disabled':''}>${NEAR.busy?'Getting location…':'📍 Turn on Nearby'}</button>${NEAR.err?`<span class="small" style="color:var(--co)">${esc(NEAR.err)}</span>`:''}</div>`;
+ const L=(NEAR.list||[]).filter(x=>gWanted(x.id));
+ return intro+`<div class="card"><div class="row"><span class="small" style="align-self:center">Within:</span>${[10,50,100,500].map(k=>`<button class="chip ${NEAR.km===k?'on':''}" data-km="${k}">${k===500?'Anywhere':k+' km'}</button>`).join('')}</div>
+  <div class="row"><span class="small" style="align-self:center">Show:</span>${[['all','Everyone'],['female','♀ Women'],['male','♂ Men']].map(([k,l])=>`<button class="chip ${gpref()===k?'on':''}" data-gp="${k}">${l}</button>`).join('')}</div>
+  ${NEAR.busy&&!NEAR.list?'<div class="empty">Looking around you…</div>':L.length?`<div class="list">${L.sort((a,b)=>online(b.id)-online(a.id)||a.km-b.km).map(x=>personRow(x.id,`<span class="tag">📍 ${x.km>=500?'100+ km':'within '+x.km+' km'}</span>`)).join('')}</div>`:`<div class="empty">Nobody nearby yet within ${NEAR.km} km.<br>Share the app with people in your city!</div><button class="btn sm" data-a="invite">📤 Invite friends</button>`}
+  <div class="acts"><button class="ghost sm" data-a="nearref">↻ Update my place</button><button class="ghost sm" data-a="nearoff">Turn off</button></div></div>`}
+
+const WORLD={cc:null,list:{},counts:null};
+async function loadWorld(cc){if(!WORLD.counts){sb.rpc('country_counts').then(r=>{WORLD.counts=Object.fromEntries((r.data||[]).map(x=>[x.country,+x.n]));render()})}
+ if(!cc||WORLD.list[cc])return;WORLD.list[cc]='loading';const r=await sb.rpc('country_people',{p_cc:cc});WORLD.list[cc]=(r.data||[]).filter(x=>!BLOCKED.has(x.id));
+ WORLD.list[cc].forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc,last:x.last_active})});render()}
+function seenAgo(t){const m=(Date.now()-Date.parse(t))/60000;return !t?'':m<10?'active now':m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+function vWorld(){const cc=WORLD.cc||ls.get('pehchaan.wcc')||(ME.cc==='BR'?'IN':'BR');WORLD.cc=cc;loadWorld(cc);
+ const cnt=WORLD.counts||{},top=[...new Set([cc,...Object.keys(cnt).filter(c=>c!==ME.cc),'BR','US','PT','AO','PH','ID','GB','NG','MX'])].filter(c=>CCN[c]).slice(0,12);
+ const onl=livePeers.map(p=>p.id).filter(o=>(LIVE[o]||{}).cc===cc&&!BLOCKED.has(o)&&gWanted(o));
+ const rec=(Array.isArray(WORLD.list[cc])?WORLD.list[cc]:[]).filter(x=>!onl.includes(x.id)&&gWanted(x.id));
+ return `<div class="card hero"><h2>🌍 Talk to the world</h2><span>Pick a country and chat. Messages are translated automatically, so language is no problem 💬</span>
+  <button class="btn" data-a="wrand" style="background:#fff;color:var(--acd)">🎲 Random chat with someone from ${flag(cc)} ${esc(ccName(cc))}</button></div>
+ <div class="card"><h2>Choose a country</h2><div class="flags">${top.map(c=>`<button class="fchip ${c===cc?'on':''}" data-wcc="${c}"><b>${flag(c)}</b><span>${esc(ccName(c))}</span>${cnt[c]?`<i>${cnt[c]}</i>`:''}</button>`).join('')}</div>
+  <button class="ghost sm" data-a="wall">🌐 All countries</button></div>
+ <div class="card"><h2>${flag(cc)} ${esc(ccName(cc))}</h2>
+  <div class="row"><span class="small" style="align-self:center">Show:</span>${[['all','Everyone'],['female','♀ Women'],['male','♂ Men']].map(([k,l])=>`<button class="chip ${gpref()===k?'on':''}" data-gp="${k}">${l}</button>`).join('')}</div>
+  ${onl.length?`<div class="small"><b>🟢 Online now</b></div><div class="list">${onl.map(o=>personRow(o)).join('')}</div>`:''}
+  ${WORLD.list[cc]==='loading'?'<div class="empty">Loading…</div>':rec.length?`<div class="small"><b>Recently active</b></div><div class="list">${rec.map(x=>personRow(x.id,`<span class="tag">${esc(seenAgo(x.last_active))}</span>`)).join('')}</div>`:onl.length?'':`<div class="empty">Nobody from ${esc(ccName(cc))} yet.<br>Share Pehchaan with friends there!</div><button class="btn sm" data-a="invite">📤 Invite friends</button>`}</div>`}
+function worldSheet(){modal(`<h2>🌐 All countries</h2><div class="flags all">${CC.map(([c,n])=>`<button class="fchip" data-m="wcc:${c}"><b>${flag(c)}</b><span>${esc(n)}</span>${(WORLD.counts||{})[c]?`<i>${WORLD.counts[c]}</i>`:''}</button>`).join('')}</div><button class="ghost" data-m="no">Close</button>`,'bot')}
+async function worldRandom(){const cc=WORLD.cc,onl=livePeers.map(p=>p.id).filter(o=>(LIVE[o]||{}).cc===cc&&!BLOCKED.has(o)&&gWanted(o)&&(LIVE[o]||{}).st!=='friend');
+ const rec=(Array.isArray(WORLD.list[cc])?WORLD.list[cc]:[]).map(x=>x.id).filter(o=>gWanted(o)&&(LIVE[o]||{}).st!=='friend');
+ const pool=onl.length?onl:rec;if(!pool.length){toast('Nobody new from '+ccName(cc)+' right now. Try another country!');return}
+ await startChat(pool[Math.floor(Math.random()*pool.length)],true)}
 
 function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=incoming().length,ut=unreadTotal();
  const all=friends().filter(listed).sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;
@@ -720,6 +781,8 @@ function vProfile(){
   <button class="btn" data-a="saveprof">Save profile</button></div>
 
  <div class="card"><h2>Privacy</h2>
+  <div class="sw"><span><b>🌍 My country</b><br><span class="small">${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'Not set'}</span></span><button class="ghost sm" data-a="mycc">Change</button></div>
+  <div class="sw"><span><b>📍 Nearby</b><br><span class="small">Let people in your city find you (rough distance only)</span></span><button class="ghost sm" data-a="nearby">Open</button></div>
   <div class="sw"><span><b>🌐 App language</b><br><span class="small" translate="no">${esc(langName(curLang()))}</span></span><button class="ghost sm" data-a="langs">Change</button></div>
   <div class="sw"><span><b>🔔 Message notifications</b><br><span class="small">${({granted:'On. Alerts come when the app is closed.',denied:'Blocked. Allow notifications for Pehchaan in your phone settings.',default:'Off',ios:'On iPhone, add Pehchaan to your Home Screen first.',no:'Not supported in this browser.'})[pushState()]}</span></span>${pushState()==='default'?'<button class="btn sm" data-a="pushon">Turn on</button>':pushState()==='granted'?'<span class="tag">✓ On</span>':''}</div>
   <label class="sw"><span><b>Show me online</b><br><span class="small">Off = you are invisible in Discover and random matches.</span></span><input type="checkbox" id="showon" ${ME.show?'checked':''}></label></div>
@@ -803,38 +866,40 @@ function vStore(){const p=isPrem();
  <div class="card"><span class="small">Payments are processed securely by Razorpay (UPI, cards, wallets). Coins and Premium have no cash value. See our refund rules.</span><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span></div>`}
 // ---------- server ----------
 async function profilesFor(ids,force){ids=[...new Set(ids)].filter(i=>i&&i!==uid&&(force||!(LIVE[i]&&LIVE[i].loaded)));if(!ids.length)return;
- const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,photo_url,bio,mood,voice_url,premium_until,boost_until,gender,age').in('id',ids);
- (data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{loaded:true,nick:String(r.nickname||'Player'),av:okAv(r.avatar),ints:Array.isArray(r.interests)?r.interests.map(String):[],photo:!!r.photo_url,bio:r.bio?String(r.bio):'',mood:r.mood?String(r.mood):'',voice:!!r.voice_url,gender:G[r.gender]?r.gender:'',age:r.age||null,premium:!!r.premium_until&&Date.parse(r.premium_until)>Date.now(),boost:r.boost_until&&Date.parse(r.boost_until)>Date.now()?Date.parse(r.boost_until):0})})}
+ const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,photo_url,bio,mood,voice_url,premium_until,boost_until,gender,age,country').in('id',ids);
+ (data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{loaded:true,nick:String(r.nickname||'Player'),av:okAv(r.avatar),ints:Array.isArray(r.interests)?r.interests.map(String):[],photo:!!r.photo_url,bio:r.bio?String(r.bio):'',mood:r.mood?String(r.mood):'',voice:!!r.voice_url,gender:G[r.gender]?r.gender:'',age:r.age||null,cc:r.country||'',premium:!!r.premium_until&&Date.parse(r.premium_until)>Date.now(),boost:r.boost_until&&Date.parse(r.boost_until)>Date.now()?Date.parse(r.boost_until):0})})}
 function applyReqRow(r){const o=r.from_id===uid?r.to_id:r.from_id;if(!o||BLOCKED.has(o))return null;const prev=(LIVE[o]||{}).st,st=r.status==='accepted'?'friend':r.status==='declined'?null:(r.from_id===uid?'sent':'in');
  REQ[o]=r.id;LIVE[o]=Object.assign(LIVE[o]||{nick:'Player',av:'🙂'},{st,super:!!r.is_super});return {o,prev,st}}
 async function onReq(r){const x=applyReqRow(r);if(!x)return;await profilesFor([x.o]);const n=(LIVE[x.o]||{}).nick;
  if(x.st==='in'&&x.prev!=='in')toast((r.is_super?'⭐ SUPER request from ':'💌 Friend request from ')+n,()=>{S.view=null;S.tab='discover';render()});
  if(x.st==='friend'&&x.prev==='sent'){toast('🤝 '+n+' accepted your request!',()=>openChat(x.o));confetti()}
  render()}
-function track(){if(!presCh)return;if(ME.show)presCh.track({nick:ME.nick,av:ME.av,ints:ME.ints.slice(0,3),mood:ME.mood||'',room:S.view==='room'?S.room:'',lk:S.lookingRandom?1:0}).catch(()=>{});else presCh.untrack().catch(()=>{})}
+function track(){if(!presCh)return;if(ME.show)presCh.track({nick:ME.nick,av:ME.av,ints:ME.ints.slice(0,3),mood:ME.mood||'',room:S.view==='room'?S.room:'',lk:S.lookingRandom?1:0,cc:ME.cc||''}).catch(()=>{});else presCh.untrack().catch(()=>{})}
 async function start(){
  if(!window.supabase){app.innerHTML='<div class="card"><h2>Cannot connect</h2><p class="small">Check your internet and reload.</p></div>';return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);
  const {data:{session}}=await sb.auth.getSession();
- if(session){const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,age,bio,mood,show_online,boost_until,photo_url,voice_url,ref_code,chat_lang,gender').eq('id',session.user.id);
+ if(session){const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,age,bio,mood,show_online,boost_until,photo_url,voice_url,ref_code,chat_lang,gender,country').eq('id',session.user.id);
   const prof=Array.isArray(data)?data[0]:data;
   if(prof){uid=session.user.id;loadMe(prof);try{const {data:bd}=await sb.rpc('my_birth_date');if(bd)ME.dob=String(bd)}catch(_){}await goLive();return}}
  render()}
-function loadMe(p){Object.assign(ME,{nick:String(p.nickname||''),av:okAv(p.avatar),ints:Array.isArray(p.interests)?p.interests.map(String):[],bio:p.bio?String(p.bio):'',mood:p.mood?String(p.mood):'',show:p.show_online!==false,boost_until:p.boost_until||null,photo:!!p.photo_url,voice:!!p.voice_url,ref:p.ref_code?String(p.ref_code):'',gender:G[p.gender]?p.gender:'',ageY:p.age||null,age:true})}
+function loadMe(p){Object.assign(ME,{nick:String(p.nickname||''),av:okAv(p.avatar),ints:Array.isArray(p.interests)?p.interests.map(String):[],bio:p.bio?String(p.bio):'',mood:p.mood?String(p.mood):'',show:p.show_online!==false,boost_until:p.boost_until||null,photo:!!p.photo_url,voice:!!p.voice_url,ref:p.ref_code?String(p.ref_code):'',gender:G[p.gender]?p.gender:'',ageY:p.age||null,cc:p.country||'',age:true})}
 async function join(){S.err='';render();
  try{let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  const prow={nickname:ME.nick.trim().slice(0,16),avatar:ME.av,interests:ME.ints.slice(0,3),gender:ME.gender,birth_date:ME.dob};let up=await sb.from('profiles').insert({id:session.user.id,...prow});if(up.error&&(up.error.code==='23505'||/duplicate/i.test(up.error.message)))up=await sb.from('profiles').update(prow).eq('id',session.user.id);if(up.error)throw(/under_18/.test(up.error.message)?new Error('Pehchaan is only for people 18 and older.'):up.error);ME.ageY=ageOf(ME.dob);
+  if(!ME.cc)ME.cc=guessCC();const prow={nickname:ME.nick.trim().slice(0,16),avatar:ME.av,interests:ME.ints.slice(0,3),gender:ME.gender,birth_date:ME.dob};if(ME.cc)prow.country=ME.cc;let up=await sb.from('profiles').insert({id:session.user.id,...prow});if(up.error&&(up.error.code==='23505'||/duplicate/i.test(up.error.message)))up=await sb.from('profiles').update(prow).eq('id',session.user.id);if(up.error)throw(/under_18/.test(up.error.message)?new Error('Pehchaan is only for people 18 and older.'):up.error);ME.ageY=ageOf(ME.dob);
   uid=session.user.id;ls.del('pehchaan.draft');if(draftPhoto){await uploadPhoto(draftPhoto);draftPhoto=null}
   try{const {data:pf}=await sb.from('profiles').select('ref_code').eq('id',uid).single();if(pf&&pf.ref_code)ME.ref=String(pf.ref_code)}catch(_){}
   const rc=ls.get('pehchaan.ref');if(rc){ls.del('pehchaan.ref');sb.rpc('claim_referral',{p_code:rc}).then(r=>{if(!r.error){confetti();toast('🎁 Welcome gift: +20 ⭐ for joining with a friend\'s link!');sync(true)}})}
   await goLive();S.tab='discover';render()}
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
+ sb.rpc('touch_active').then(()=>{});setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
+ if(!ME.cc){const g=guessCC();if(g){ME.cc=g;sb.from('profiles').update({country:g}).eq('id',uid).then(()=>{})}}
  presCh=sb.channel('online',{config:{presence:{key:uid}}});
  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();
    livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,a])=>({id:k,p:a[0]||{}})).filter(x=>typeof x.p.nick==='string');
-   livePeers.forEach(({id,p})=>{LIVE[id]=Object.assign(LIVE[id]||{},{nick:String(p.nick).slice(0,16),av:okAv(p.av),ints:Array.isArray(p.ints)?p.ints.map(String).slice(0,3):[],mood:typeof p.mood==='string'?p.mood.slice(0,40):''})});render()})
+   livePeers.forEach(({id,p})=>{LIVE[id]=Object.assign(LIVE[id]||{},{nick:String(p.nick).slice(0,16),av:okAv(p.av),ints:Array.isArray(p.ints)?p.ints.map(String).slice(0,3):[],mood:typeof p.mood==='string'?p.mood.slice(0,40):'',cc:/^[A-Z]{2}$/.test(p.cc||'')?p.cc:((LIVE[id]||{}).cc||'')})});render()})
   .subscribe(x=>{if(x==='SUBSCRIBED')track()});
  const [fr,bl,cs]=await Promise.all([sb.from('friend_requests').select('*'),sb.from('blocks').select('blocked_id'),sb.from('photo_consents').select('giver,receiver')]);
  (bl.data||[]).forEach(r=>BLOCKED.add(r.blocked_id));(cs.data||[]).forEach(r=>CONS.add(r.giver+'>'+r.receiver));
@@ -1312,6 +1377,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.sc){b.disabled=true;startChat(d.sc).finally(()=>{b.disabled=false});return}
  if(d.jg){ME.gender=d.jg;saveDraft();render();return}
  if(d.pgen){ME.gender=d.pgen;render();return}
+ if(d.km){NEAR.km=+d.km;ls.set('pehchaan.km',NEAR.km);NEAR.list=null;loadNear();return}
+ if(d.wcc){WORLD.cc=d.wcc;ls.set('pehchaan.wcc',d.wcc);render();return}
  if(d.gp){ls.set('pehchaan.gp'+'ref',d.gp);render();return}
  if(d.mg){mgStop();S.view='mini';S.mg=d.mg;render();window.scrollTo(0,0);if(d.mg==='mem')memStart();if(d.mg==='spin'&&spunToday()){$('mgspin').disabled=true;showResult('spin','Daily Spin',null,{message:'spin_used'})}return}
  if(d.cl){openCloser(d.cl);return}
@@ -1341,6 +1408,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  const a=d.a;
  if(a==='start')join();
  if(a==='find')findMatch();
+ if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
+ if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
+ if(a==='nearon'||a==='nearref'){nearOn();return}
+ if(a==='nearoff'){nearOff();return}
+ if(a==='wall'){worldSheet();return}
+ if(a==='mycc'){modal(`<h2>🌍 My country</h2><div class="flags all">${CC.map(([c,n])=>`<button class="fchip ${ME.cc===c?'on':''}" data-m="mycc:${c}"><b>${flag(c)}</b><span>${esc(n)}</span></button>`).join('')}</div><button class="ghost" data-m="no">Close</button>`,'bot');return}
+ if(a==='wrand'){b.disabled=true;worldRandom().finally(()=>{b.disabled=false});return}
  if(a==='store'){S.prevView=S.view;S.view='store';render();window.scrollTo(0,0);return}
  if(a==='boost'){b.disabled=true;boostMe().finally(render);return}
  if(a==='gift'){modal(`<h2>Send a gift 🎁</h2><p class="small">All gifts are free</p><div class="gifts">${GIFTS.map(([k,e,n])=>`<button data-m="g:${k}"><span>${e}</span>${n}<span class="small">Free</span></button>`).join('')}</div><div class="dlg"><button data-m="no">Cancel</button></div>`,'bot');return}
@@ -1390,6 +1464,8 @@ $('mod').addEventListener('change',e=>{if(e.target.id==='autotr'){ls.set('pehcha
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
+ if(m&&m.startsWith('mycc:')){ME.cc=m.slice(5);closeModal();sb.from('profiles').update({country:ME.cc}).eq('id',uid).then(r=>toast(r.error?'Could not save: '+r.error.message:'✅ Country saved: '+flag(ME.cc)+' '+ccName(ME.cc)));track();render();return}
+ if(m&&m.startsWith('wcc:')){WORLD.cc=m.slice(4);ls.set('pehchaan.wcc',WORLD.cc);closeModal();render();window.scrollTo(0,0);return}
  if(m&&m.startsWith('sp:')){S.stkPack=m.slice(3);modal(stkSheet(),'bot');return}
  if(m&&m.startsWith('ss:')){sendSticker(m.slice(3));return}
  if(m&&m.startsWith('unl:')){b.disabled=true;unlockPack(m.slice(4),true);return}
@@ -1449,7 +1525,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2032';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-2059';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
