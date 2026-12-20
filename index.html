@@ -12,7 +12,7 @@
 <meta property="og:title" content="Pehchaan 💞 Free chat · Talk first, face later">
 <meta property="og:description" content="Random chat, live Ludo & cards, night rooms, and secret crush. 100% free.">
 <meta property="og:image" content="https://pehchaanapp.github.io/Pehchaan/icons/icon-512.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4d5e'/%3E%3Cpath d='M6 22c8-6 18-6 26 0 8-6 18-6 26 0 0 14-6 24-14 24-6 0-9-6-12-6s-6 6-12 6C12 46 6 36 6 22z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#ff4f9a" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&text=Pehchaan&display=swap">
@@ -1449,7 +1449,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2021';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-2022';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
