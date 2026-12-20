@@ -7,6 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pehchaan">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Pehchaan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4d5e'/%3E%3Cpath d='M6 22c8-6 18-6 26 0 8-6 18-6 26 0 0 14-6 24-14 24-6 0-9-6-12-6s-6 6-12 6C12 46 6 36 6 22z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -325,7 +327,7 @@ function vProfile(){
   <li>Join with a nickname and avatar. No real name or photo on show.</li><li>Find a live match or add people who are online.</li>
   <li>Chat, send voice notes and play games to earn points.</li><li>At 80 points you can ask to share photos. They open only if you both say yes.</li>
   <li>Audio call any friend. Video calls open after you both share photos.</li><li>Coins buy gifts, boosts and super requests. Premium gives unlimited matches and a daily free boost.</li><li>Report or block anyone who makes you uncomfortable. 18+ only.</li></ol></div>
- <div class="card"><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></span><button class="ghost" data-a="delacc" style="color:var(--co);border-color:var(--co)">Delete my account</button></div>`}
+ <div class="card"><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span><button class="ghost" data-a="delacc" style="color:var(--co);border-color:var(--co)">Delete my account</button></div>`}
 
 function photoBox(o){const u=LIVE[o]||{},iG=CONS.has(uid+'>'+o),tG=CONS.has(o+'>'+uid),p=pts(o);
  if(iG&&tG){if(!u.photo)return `<div class="pbox"><b>📸 Photos unlocked</b><span class="small">${esc(u.nick)} hasn't added a photo yet.</span></div>`;
@@ -381,7 +383,7 @@ function vStore(){const p=isPrem();
   <button class="btn" data-buy="premium_month">${p?'Add 30 more days':'Get Premium'} · ₹149</button><span class="small">One-time payment for 30 days. No auto-renewal.</span></div>
  <div class="card"><h2>🪙 Coins</h2><div class="packs">${PRODUCTS.slice(1).map(([id,t,pr,d])=>`<div class="pack"><b>${t.replace('🪙 ','')}</b><span class="small">${d}</span><button class="btn" data-buy="${id}">${pr}</button></div>`).join('')}</div>
   <div class="small">Use coins for: 🎁 gifts in chat (🌹10 🍫20 🧸50 💍100) · 🚀 Boost to the top of Discover for 30 min (50) · ⭐ Super request that stands out (20)</div></div>
- <div class="card"><span class="small">Payments are processed securely by Razorpay (UPI, cards, wallets). Coins and Premium have no cash value. See our refund rules.</span><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></span></div>`}
+ <div class="card"><span class="small">Payments are processed securely by Razorpay (UPI, cards, wallets). Coins and Premium have no cash value. See our refund rules.</span><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span></div>`}
 // ---------- server ----------
 async function profilesFor(ids,force){ids=[...new Set(ids)].filter(i=>i&&i!==uid&&(force||!(LIVE[i]&&LIVE[i].loaded)));if(!ids.length)return;
  const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,photo_url,bio,mood,voice_url,premium_until,boost_until').in('id',ids);
@@ -656,6 +658,7 @@ $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal()
  if(m==='delyes'){$('modin').innerHTML='<h2>Deleting…</h2>';sb.from('profiles').delete().eq('id',uid).then(async r=>{if(r.error){$('modin').innerHTML=`<h2>Could not delete</h2><p class="small">${esc(r.error.message)}</p><button class="ghost" data-m="no">Close</button>`;return}
    try{presCh&&presCh.untrack()}catch(_){}await sb.auth.signOut().catch(()=>{});ls.del('pehchaan.draft');location.reload()})}
 });
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 start().catch(e=>{app.innerHTML=`<div class="card"><h2>Something went wrong</h2><p class="small">${esc(e.message||e)}</p></div>`});
 }
 </script>
