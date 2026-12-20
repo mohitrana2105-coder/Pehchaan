@@ -658,7 +658,16 @@ $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal()
  if(m==='delyes'){$('modin').innerHTML='<h2>Deleting…</h2>';sb.from('profiles').delete().eq('id',uid).then(async r=>{if(r.error){$('modin').innerHTML=`<h2>Could not delete</h2><p class="small">${esc(r.error.message)}</p><button class="ghost" data-m="no">Close</button>`;return}
    try{presCh&&presCh.untrack()}catch(_){}await sb.auth.signOut().catch(()=>{});ls.del('pehchaan.draft');location.reload()})}
 });
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+// Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
+const APP_VERSION='2026.12.20-1340';let updPending=false,lastHide=0;
+function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
+async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
+ try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
+ if(reopened&&!busy()){location.reload();return}
+ if(!updPending){updPending=true;toast('✨ New update ready — tap to refresh',()=>{if(!busy())location.reload()})}}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lastHide=Date.now();return}checkUpdate(Date.now()-lastHide>30000)});
+setInterval(()=>{if(!document.hidden)checkUpdate(false)},3*60*1000);setTimeout(()=>checkUpdate(false),8000);
 start().catch(e=>{app.innerHTML=`<div class="card"><h2>Something went wrong</h2><p class="small">${esc(e.message||e)}</p></div>`});
 }
 </script>
