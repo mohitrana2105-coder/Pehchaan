@@ -56,6 +56,22 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .ghost{border:1px solid var(--line);padding:6px 14px;color:var(--gr);font-weight:600}
 .sm{width:auto;min-width:0;font-size:13px;padding:4px 14px;min-height:32px}
 .row{display:flex;flex-wrap:wrap;gap:6px}
+.fwl{display:block;font-size:11px;font-style:italic;opacity:.7;margin-bottom:2px}
+mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
+.srchtop #srchn{margin:0 4px;white-space:nowrap}.srchtop input{flex:1;border:0;background:rgb(255 255 255/.18);color:inherit;border-radius:18px;padding:8px 12px;min-width:0}
+.pinI{font-size:12px;margin-right:2px}
+.av.gav{background:var(--grad);color:#fff;font-size:24px}
+.sysm{align-self:center;background:rgb(255 255 255/.9);color:#555;box-shadow:0 1px .5px rgb(0 0 0/.13);font-size:12px;padding:4px 10px;border-radius:10px;margin:4px auto;text-align:center;max-width:85%}
+.gsn{display:block;font-size:12px;margin-bottom:1px}
+.list.fl{max-height:46vh;overflow:auto}
+.it.pick{width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:6px}.it.pick.on{background:rgb(255 79 154/.10)}.it .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:800}.it.pick.on .ck{background:var(--ac);border-color:var(--ac)}
+.likeb{background:none;border:0;font-size:22px;padding:4px 6px;min-height:0;line-height:1}.likeb.on{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.35)}}
+#lockscr{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#ff4f9a,#9b3cff);color:#fff;display:grid;place-items:center}
+#lockscr[hidden]{display:none}.lk{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(320px,90vw)}.lkl{font-size:46px}.lk h2{color:#fff;margin:0}
+.dots{display:flex;gap:16px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff}.dots i.f{background:#fff}
+.lkm{min-height:36px;font-size:13px;text-align:center;opacity:.95}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}.pad button{height:68px;border-radius:50%;background:rgb(255 255 255/.18);color:#fff;font-size:26px;border:0}.pad .lkx{background:none;font-size:15px}
 .miss{margin:6px 12px 10px;padding:12px;border-radius:18px;background:linear-gradient(135deg,rgb(255 79 154/.12),rgb(155 60 255/.12));border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .miss .mh{display:flex;flex-direction:column;font-size:15px}.miss .mh span{font-size:12px;color:var(--mut,#777)}
 .mr{display:flex;align-items:center;gap:10px}.mr>span{flex:1;display:flex;flex-direction:column}.mr small{font-size:12px;color:var(--mut,#777)}
@@ -546,7 +562,7 @@ function pushBanner(){const st=pushState();if(ls.get('pehchaan.pushhide'))return
  if(st==='ios')return `<div class="nightban" style="background:linear-gradient(135deg,#ff6fae,#a64dff)"><b>📲</b><span style="flex:1"><strong>Get message alerts on iPhone</strong>In Safari tap Share, then “Add to Home Screen”. Open Pehchaan from there.</span><button class="ib" data-a="pushhide" aria-label="Hide" style="color:#fff">✕</button></div>`;
  return ''}
 function openLink(href){try{const q=new URL(href,location.href).searchParams,c=q.get('chat'),t=q.get('tab');
- const gq=q.get('game');if(gq&&/^\d+$/.test(gq)){openGame(gq);return}if(c&&/^[0-9a-f-]{36}$/i.test(c)){openChat(c);}else if(t&&['chats','rooms','discover','play','profile'].includes(t)){S.view=null;S.tab=t;render()}}catch(_){}}
+ const gq=q.get('game');if(gq&&/^\d+$/.test(gq)){openGame(gq);return}const gr=q.get('group');if(gr&&/^\d+$/.test(gr)){openGroup(gr);return}if(q.get('likes')){S.view=null;S.tab='profile';loadLikes();render();setTimeout(()=>{const c=$('likescard');c&&c.scrollIntoView({block:'start'})},400);return}if(c&&/^[0-9a-f-]{36}$/i.test(c)){openChat(c);}else if(t&&['chats','rooms','discover','play','profile'].includes(t)){S.view=null;S.tab=t;render()}}catch(_){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='open'&&uid)openLink(d.url)});
 P.forum='M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z';
 const ROOMS=[['talk','☕','Just Talk','Say hi and make new friends'],['night','🌙','Night Owls','Awake late? You are not alone'],['music','🎵','Music Lovers','Share songs and feelings'],['cricket','🏏','Cricket Adda','Match talk, any time'],['movies','🎬','Movie Night','What are you watching?'],['heart','💔','Heartbreak Club','Share it, heal it, move on together']];
@@ -625,7 +641,7 @@ function render(){
  const playing=[...document.querySelectorAll('audio')].some(a=>!a.paused);if(playing){clearTimeout(render.t);render.t=setTimeout(render,1500);return}
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
- document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room');
+ document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group');
  if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&S.tab==='chats')?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
@@ -642,15 +658,16 @@ function render(){
  else if(S.view==='lgame')h=vLGame();
  else if(S.view==='nearby')h=vNearby();
  else if(S.view==='verify')h=vVerify();
+ else if(S.view==='group')h=vGroup();
  else if(S.view==='dash')h=vDash();
  else if(S.view==='vadmin')h=vAdmin();
  else if(S.view==='world')h=vWorld();
  else h={discover:vDiscover,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
  {const v=document.getElementById('vcam');if(v&&VF.stream&&v.srcObject!==VF.stream){v.srcObject=VF.stream;v.play().catch(()=>{})}}
- const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
+ const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='group'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
  if(!tb.hidden){const u=unreadTotal(),r=incoming().length;
-  const th=[['chats','chat','Chats',u],['rooms','forum','Rooms',0],['discover','explore','Discover',r],['play','game','Play',Object.values(GM).filter(g=>g.status==='playing'&&g.turn===uid).length],['profile','person','Profile',0]].map(([k,i,l,b])=>`<button data-tab="${k}" class="${S.tab===k&&!S.view?'on':''}"><span>${sv(i)}</span>${l}${b?`<i class="badge">${b>99?'99+':b}</i>`:''}</button>`).join('');if(th!==render.lastT){render.lastT=th;tb.innerHTML=th}}
+  const th=[['chats','chat','Chats',u+Object.values(GROUPS).reduce((a,g)=>a+(g.unread||0),0)],['rooms','forum','Rooms',0],['discover','explore','Discover',r],['play','game','Play',Object.values(GM).filter(g=>g.status==='playing'&&g.turn===uid).length],['profile','person','Profile',0]].map(([k,i,l,b])=>`<button data-tab="${k}" class="${S.tab===k&&!S.view?'on':''}"><span>${sv(i)}</span>${l}${b?`<i class="badge">${b>99?'99+':b}</i>`:''}</button>`).join('');if(th!==render.lastT){render.lastT=th;tb.innerHTML=th}}
  if(render.tabsOnly){render.tabsOnly=false;return}
  if(keep){const e=$(keep.id);if(e){e.value=keep.v;e.focus()}}
  const m=$('msgs');if(m&&atBottom)m.scrollTop=m.scrollHeight;
@@ -672,7 +689,7 @@ function vJoin(){const ok=joinOk(),ay=ageOf(ME.dob);
   ${S.err?`<p class="small" style="color:var(--co)">${esc(S.err)}</p>`:''}</div>`}
 
 function personRow(o,extra){const u=LIVE[o]||{},st=u.st,on=online(o);
- const btn=st==='friend'?`<button class="btn te sm" data-chat="${esc(o)}">💬 Chat</button>`:`<button class="btn sm" data-sc="${esc(o)}">💬 Chat</button>`;
+ const btn=`<button class="likeb ${LIKED.has(o)?'on':''}" data-like="${esc(o)}" aria-label="${LIKED.has(o)?'Unlike':'Like'} profile" aria-pressed="${LIKED.has(o)}">${LIKED.has(o)?'❤️':'🤍'}</button>`+(st==='friend'?`<button class="btn te sm" data-chat="${esc(o)}">💬 Chat</button>`:`<button class="btn sm" data-sc="${esc(o)}">💬 Chat</button>`);
  const tags=[u.boost>Date.now()?'<span class="tag">🚀 Boosted</span>':'',st==='in'&&u.super?'<span class="tag">⭐ Super request</span>':''].join(' ');extra=[extra,tags].filter(x=>x&&x.trim()).join(' ');
  return `<div class="it">${avh(o,u.av,'',on)}<div class="pi"><b>${esc(u.nick||'Player')}${crown(u)}${gtag(u)}${u.cc?` <span title="${esc(ccName(u.cc))}">${flag(u.cc)}</span>`:''}</b>
   <span class="small">${esc([u.mood,(u.ints||[]).join(', ')].filter(Boolean).join(' · ')||'New here')}</span>${extra?`<span>${extra}</span>`:''}</div>${btn}</div>`}
@@ -789,8 +806,88 @@ async function sendNudge(o,b){if(b)b.disabled=true;const r=await sb.rpc('send_nu
  if(r.error){if(b)b.disabled=false;const msg={still_active:'They were here recently. Just send a message 😊',already_today:'You already sent one today 💕',enough_today:'They got enough nudges today. Try tomorrow.'}[r.error.message];
   if(r.error.message==='already_today'||r.error.message==='still_active'){NUDGED[o]=Date.now();ls.set('pehchaan.nudged',NUDGED)}toast(msg||'Could not send: '+r.error.message);render();return}
  NUDGED[o]=Date.now();ls.set('pehchaan.nudged',NUDGED);heartBurst(innerWidth/2,innerHeight/2,'💕');toast('💭 Miss you sent to '+((LIVE[o]||{}).nick||'your friend')+' 💕');sync(true);render()}
+let PINS=ls.get('pehchaan.pins')||[],SRH=[];
+function isPin(k){return PINS.includes(k)}
+function togglePin(k){if(isPin(k))PINS=PINS.filter(x=>x!==k);else{if(PINS.length>=3){toast('You can pin up to 3 chats');return}PINS=[k,...PINS]}ls.set('pehchaan.pins',PINS);toast(isPin(k)?'📌 Chat pinned':'Chat unpinned');render()}
+function hiLite(html,q,id){q=String(q||'').trim();if(!q)return html;const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');let hit=false;const out=html.replace(new RegExp(e,'gi'),x=>{hit=true;return `<mark>${x}</mark>`});return out}
+function srchRun(){const q=(S.srch||'').trim().toLowerCase();SRH=q?(LMSG[S.lp]||[]).filter(m=>m[4]==='text'&&!HID.has(String(m[2]))&&String(m[1]).toLowerCase().includes(q)).map(m=>m[2]):[];S.sIdx=SRH.length-1;
+ const n=$('srchn');if(n)n.textContent=q?(SRH.length?(SRH.length-S.sIdx)+'/'+SRH.length:'0'):'';render.lastH='';render();const i=$('chsearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}if(SRH.length)setTimeout(()=>jumpTo(SRH[S.sIdx]),30)}
+async function editMsg(id,v){const L=LMSG[S.lp]||[],m=L.find(x=>x[2]===id);const r=await sb.rpc('edit_message',{p_id:+id,p_body:v});
+ if(r.error){toast(r.error.message==='cannot_edit'?'Messages can be edited for 15 minutes only':'Could not edit: '+r.error.message);return}
+ if(m){m[1]=v.trim();m[8]=r.data||new Date().toISOString()}if(pairCh)pairCh.send({type:'broadcast',event:'edit',payload:{from:uid,id:+id,body:v.trim()}}).catch(()=>{});toast('✏️ Message edited');render()}
+function fwdSheet(){const ids=[...S.sel],L=LMSG[S.lp]||[];S.fwd=ids.map(i=>L.find(x=>String(x[2])===i)).filter(Boolean).map(m=>[m[4],m[1]]);S.sel=new Set();S.fdone=new Set();render();modal(fwdHtml(),'bot')}
+function fwdHtml(){const fr=friends().filter(o=>!BLOCKED.has(o)),gs=Object.values(GROUPS);
+ return `<h2>↪️ Forward to…</h2><span class="small">${S.fwd.length} message${S.fwd.length>1?'s':''}</span><div class="list fl">${gs.map(g=>`<div class="it"><div class="av">${esc(g.emoji)}</div><div class="pi"><b translate="no">${esc(g.name)}</b><span class="small">Group · ${g.members.length} members</span></div>${S.fdone.has('g'+g.id)?'<span class="tag">✓ Sent</span>':`<button class="btn sm" data-m="fwg:${g.id}">Send</button>`}</div>`).join('')}
+ ${fr.map(o=>{const u=LIVE[o]||{};return `<div class="it">${avh(o,u.av,'sm')}<div class="pi"><b translate="no">${esc(u.nick||'Friend')}</b></div>${S.fdone.has('u'+o)?'<span class="tag">✓ Sent</span>':`<button class="btn sm" data-m="fwu:${o}">Send</button>`}</div>`}).join('')}</div><button class="ghost" data-m="no">Done</button>`}
+async function fwdTo(k,id){try{for(const [kind,body] of S.fwd){if(k==='u'){if(kind==='sticker'){const r=await sb.rpc('send_sticker',{p_to:id,p_sticker:body});if(r.error)throw r.error}else await sendMsg(id,body,'text',null,null,true)}
+  else{if(kind!=='text')continue;const r=await sb.from('group_messages').insert({group_id:+id,sender_id:uid,body:('↪️ '+body).slice(0,1000)});if(r.error)throw r.error}}
+  S.fdone.add(k+id);modal(fwdHtml(),'bot')}catch(e){toast('Could not forward: '+e.message)}}
+
+// ---------- groups ----------
+let GROUPS={},GMSG={},grpCh=null;const GEMO=['👥','🔥','💕','🎉','😎','🌙','🏏','🎵','🎮','🌍'];
+async function loadGroups(){if(!uid)return;const [g,m,ms]=await Promise.all([sb.from('groups').select('id,name,emoji,owner_id,created_at'),sb.from('group_members').select('group_id,user_id,last_read_at,joined_at'),sb.from('group_messages').select('id,group_id,sender_id,body,kind,created_at').order('created_at',{ascending:false}).limit(500)]);
+ const G2={};(g.data||[]).forEach(x=>{G2[x.id]={id:x.id,name:String(x.name),emoji:String(x.emoji||'👥'),owner:x.owner_id,members:[],read:0,t:Date.parse(x.created_at)||0,last:null,unread:0}});
+ (m.data||[]).forEach(x=>{const gg=G2[x.group_id];if(!gg)return;gg.members.push(x.user_id);if(x.user_id===uid)gg.read=Date.parse(x.last_read_at)||0});
+ const by={};(ms.data||[]).slice().reverse().forEach(x=>{(by[x.group_id]=by[x.group_id]||[]).push(x)});
+ for(const id in G2){const gg=G2[id],L=by[id]||[];GMSG[id]=L;const l=L[L.length-1];if(l){gg.last=l;gg.t=Date.parse(l.created_at)}gg.unread=S.view==='group'&&+S.gid===+id&&!document.hidden?0:L.filter(x=>x.sender_id!==uid&&x.kind==='text'&&Date.parse(x.created_at)>gg.read).length}
+ GROUPS=G2;await profilesFor(Object.values(G2).flatMap(x=>x.members));render()}
+function gotGroupMsg(x){const gg=GROUPS[x.group_id];if(!gg){loadGroups();return}const L=GMSG[x.group_id]=GMSG[x.group_id]||[];if(L.some(y=>y.id===x.id))return;L.push(x);gg.last=x;gg.t=Date.parse(x.created_at)||Date.now();
+ if(x.kind==='system')loadGroups();
+ if(x.sender_id!==uid&&x.kind==='text'){if(S.view==='group'&&+S.gid===+x.group_id&&!document.hidden)sb.rpc('mark_group_read',{p_g:+x.group_id});else{gg.unread++;toast(gg.emoji+' '+gg.name+': '+String(x.body).slice(0,40),()=>openGroup(x.group_id))}}
+ render()}
+function grpLabel(gg){const l=gg.last;if(!l)return 'Say hi to the group! 👋';if(l.kind==='system')return l.body;return (l.sender_id===uid?'You':((LIVE[l.sender_id]||{}).nick||'Someone'))+': '+l.body}
+function openGroup(id){S.view='group';S.gid=+id;S.sel=new Set();const gg=GROUPS[id];if(gg)gg.unread=0;sb.rpc('mark_group_read',{p_g:+id});render();if(!gg)loadGroups()}
+const GCOL=['#e91e63','#9c27b0','#3f51b5','#00897b','#f57c00','#6d4c41','#1e88e5','#c62828'];
+function gcol(id){return GCOL[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%GCOL.length]}
+function vGroup(){const gg=GROUPS[S.gid];if(!gg)return '<div class="empty">Loading group…</div>';const L=GMSG[S.gid]||[];let lastDay='';
+ const body=L.map(x=>{const d=new Date(x.created_at).toDateString(),dh=d!==lastDay?`<div class="day">${d===new Date().toDateString()?'Today':new Date(x.created_at).toLocaleDateString([],{day:'numeric',month:'short'})}</div>`:'';lastDay=d;
+  if(x.kind==='system')return dh+`<div class="sysm">${esc(x.body)}</div>`;const me=x.sender_id===uid,u=LIVE[x.sender_id]||{};
+  return dh+`<div class="m ${me?'b':'a'}" data-gmid="${x.id}">${me?'':`<b class="gsn" style="color:${gcol(x.sender_id)}" translate="no">${esc(u.nick||'Someone')}${crown(u)}</b>`}${esc(x.body)}<span class="mt">${hm(x.created_at)}</span></div>`}).join('');
+ return `<div class="chatv t-${chatTheme('g'+S.gid)}"><div class="ch-top"><button class="ib" data-a="gback" aria-label="Back">${sv('back')}</button><div class="av sm">${esc(gg.emoji)}</div><button class="who" data-a="ginfo"><b translate="no">${esc(gg.name)}</b><span>${gg.members.map(m=>m===uid?'You':esc((LIVE[m]||{}).nick||'…')).slice(0,5).join(', ')}${gg.members.length>5?' +'+(gg.members.length-5):''}</span></button><button class="ib" data-a="ginfo" aria-label="Group info">${sv('more')}</button></div>
+ <div class="msgs" id="msgs" translate="no">${body||'<div class="empty">No messages yet</div>'}</div><form class="ch-bar" id="gsend"><div class="inp"><input id="gmsg" placeholder="Message ${esc(gg.name)}" maxlength="1000" autocomplete="off" enterkeyhint="send"></div><button class="go" aria-label="Send">${sv('send')}</button></form></div>`}
+function ginfoSheet(){const gg=GROUPS[S.gid];if(!gg)return;const own=gg.owner===uid;
+ modal(`<div style="display:flex;gap:12px;align-items:center"><div class="av lg">${esc(gg.emoji)}</div><div><h2 translate="no">${esc(gg.name)}</h2><span class="small">${gg.members.length} members</span></div></div>
+ <div class="list">${gg.members.map(m=>{const u=LIVE[m]||{};return `<div class="it">${avh(m,m===uid?ME.av:u.av,'sm')}<div class="pi"><b translate="no">${m===uid?'You':esc(u.nick||'Someone')}${crown(m===uid?{vf:ME.vf}:u)}</b>${gg.owner===m?'<span class="tag">👑 Admin</span>':''}</div>${own&&m!==uid?`<button class="ghost sm" data-m="gkick:${m}">Remove</button>`:''}</div>`}).join('')}</div>
+ <div class="menu">${gg.members.length<10?'<button data-m="gadd">➕ Add a friend</button>':''}<button data-m="gren">✏️ Rename group</button><button data-m="gpin">${isPin('g:'+gg.id)?'📌 Unpin':'📌 Pin to top'}</button><button data-m="gleave" style="color:var(--red)">🚪 Leave group</button><button data-m="no">Close</button></div>`,'bot')}
+function newGroupSheet(pre){const fr=friends().filter(o=>!BLOCKED.has(o));S.gsel=S.gsel||new Set(pre?[pre]:[]);
+ modal(`<h2>👥 New group</h2><input id="gname" maxlength="40" placeholder="Group name, e.g. Night Owls 🌙" value="${esc(S.gnm||'')}">
+ <div class="row">${GEMO.map(e=>`<button class="chip ${((S.gem||'👥')===e)?'on':''}" data-m="gem:${e}">${e}</button>`).join('')}</div>
+ <div class="small">Add friends (up to 9) · ${S.gsel.size} chosen</div>
+ <div class="list fl">${fr.length?fr.map(o=>{const u=LIVE[o]||{},on=S.gsel.has(o);return `<button class="it pick ${on?'on':''}" data-m="gsel:${o}">${avh(o,u.av,'sm')}<div class="pi"><b translate="no">${esc(u.nick||'Friend')}</b></div><span class="ck">${on?'✓':''}</span></button>`}).join(''):'<div class="empty">Chat with someone first, then you can add them to a group.</div>'}</div>
+ <button class="btn" data-m="gcreate" ${S.gsel.size?'':'disabled'}>Create group</button><button class="ghost" data-m="gclose">Cancel</button>`,'bot')}
+function gaddSheet(){const gg=GROUPS[S.gid];const fr=friends().filter(o=>!BLOCKED.has(o)&&!gg.members.includes(o));
+ modal(`<h2>➕ Add to ${esc(gg.name)}</h2><div class="list fl">${fr.length?fr.map(o=>{const u=LIVE[o]||{};return `<div class="it">${avh(o,u.av,'sm')}<div class="pi"><b translate="no">${esc(u.nick||'Friend')}</b></div><button class="btn sm" data-m="gaddu:${o}">Add</button></div>`}).join(''):'<div class="empty">All your friends are already here.</div>'}</div><button class="ghost" data-m="no">Close</button>`,'bot')}
+
+// ---------- likes ----------
+let LIKED=new Set(),LIKERS=null;
+async function loadLikes(){const [a,b]=await Promise.all([sb.from('profile_likes').select('to_id').eq('from_id',uid),sb.rpc('my_likers')]);LIKED=new Set((a.data||[]).map(x=>x.to_id));LIKERS=(b.data||[]);
+ LIKERS.forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc:x.country||'',vf:!!x.verified})});render()}
+async function likeToggle(o,b){const on=!LIKED.has(o);if(b)b.disabled=true;const r=await sb.rpc('like_profile',{p_to:o,p_on:on});if(b)b.disabled=false;
+ if(r.error){toast('Could not like: '+r.error.message);return}if(on){LIKED.add(o);if(b){const x=b.getBoundingClientRect();heartBurst(x.left+x.width/2,x.top,'❤️')}if(r.data&&r.data.mutual){confetti();toast('💞 It\'s a match with '+((LIVE[o]||{}).nick||'them')+'! Say hi 💬',()=>startChat(o),9000)}else toast('❤️ Liked! They will get a notification')}else{LIKED.delete(o);toast('Like removed')}render()}
+function likesCard(){if(!LIKERS)return '';const n=LIKERS.length;return `<div class="card" id="likescard"><h2>❤️ People who like you <span class="small">(${n})</span></h2>${n?`<div class="list">${LIKERS.slice(0,30).map(x=>personRow(x.id,x.liked_back?'<span class="tag">💞 Match</span>':'<span class="tag">❤️ Likes you</span>')).join('')}</div>`:'<span class="small">No likes yet. Chat, play and be kind, and likes will come 💕</span>'}</div>`}
+
+// ---------- app lock ----------
+const LOCK={on:false,mode:null,pin:'',first:'',tries:0,until:0,msg:''};let lockHidden=0;
+async function pinHash(pin,salt){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function lockSet(){return !!(ls.get('pehchaan.lock')||{}).hash}
+function lockShow(mode,msg){LOCK.mode=mode;LOCK.pin='';LOCK.first='';LOCK.msg=msg||'';let el=$('lockscr');if(!el){el=document.createElement('div');el.id='lockscr';el.addEventListener('click',lockClick);document.body.append(el)}el.hidden=false;lockDraw()}
+function lockHide(){const el=$('lockscr');if(el)el.hidden=true;LOCK.mode=null}
+function lockDraw(){const el=$('lockscr');if(!el)return;const t={unlock:'Enter your PIN',set:LOCK.first?'Enter the PIN again':'Choose a 4-digit PIN',off:'Enter your PIN to turn off the lock'}[LOCK.mode];const wait=LOCK.until>Date.now();
+ el.innerHTML=`<div class="lk"><div class="lkl">🔐</div><h2>${t}</h2><div class="dots">${[0,1,2,3].map(i=>`<i class="${LOCK.pin.length>i?'f':''}"></i>`).join('')}</div><div class="lkm">${esc(wait?'Too many tries. Wait '+Math.ceil((LOCK.until-Date.now())/1000)+'s':LOCK.msg)}</div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="x" class="lkx">${LOCK.mode==='unlock'?'Forgot?':'Cancel'}</button><button data-k="0">0</button><button data-k="b" class="lkx">⌫</button></div></div>`}
+async function lockClick(e){const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+ if(k==='x'){if(LOCK.mode==='unlock'){LOCK.msg='The PIN is saved only on this phone. If you forget it, reinstall Pehchaan (you will get a new account).';lockDraw()}else lockHide();return}
+ if(k==='b'){LOCK.pin=LOCK.pin.slice(0,-1);lockDraw();return}if(LOCK.until>Date.now()){lockDraw();return}if(LOCK.pin.length>=4)return;LOCK.pin+=k;lockDraw();if(LOCK.pin.length<4)return;
+ const pin=LOCK.pin;
+ if(LOCK.mode==='set'){if(!LOCK.first){LOCK.first=pin;LOCK.pin='';LOCK.msg='';lockDraw();return}if(LOCK.first!==pin){LOCK.first='';LOCK.pin='';LOCK.msg='PINs did not match. Try again.';lockDraw();return}
+  const salt=Math.random().toString(36).slice(2);ls.set('pehchaan.lock',{salt,hash:await pinHash(pin,salt)});lockHide();toast('🔐 App lock is on');render();return}
+ const L=ls.get('pehchaan.lock')||{};if(await pinHash(pin,L.salt)===L.hash){LOCK.tries=0;if(LOCK.mode==='off'){ls.del('pehchaan.lock');toast('App lock turned off');render()}lockHide();return}
+ LOCK.tries++;LOCK.pin='';if(LOCK.tries>=5){LOCK.until=Date.now()+30000;LOCK.tries=0;const iv=setInterval(()=>{lockDraw();if(LOCK.until<=Date.now())clearInterval(iv)},1000)}LOCK.msg='Wrong PIN';lockDraw();try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lockHidden=Date.now();return}if(lockSet()&&uid&&!LOCK.mode&&Date.now()-lockHidden>30000)lockShow('unlock')});
+if(lockSet())lockShow('unlock');
+
 function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=incoming().length,ut=unreadTotal();
- const all=friends().filter(listed).sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;
+ const all=friends().filter(listed).sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;const gl=Object.values(GROUPS).filter(g=>(!q||g.name.toLowerCase().includes(q))&&(fl!=='unread'||g.unread)&&fl!=='online');
  if(q)f=f.filter(o=>((LIVE[o]||{}).nick||'').toLowerCase().includes(q));if(fl==='unread')f=f.filter(o=>(SUM[o]||{}).unread);if(fl==='online')f=f.filter(online);
  const fab=`<button class="fab" data-a="random" aria-label="Random chat"><b style="font-size:26px">💞</b></button>`;
  const hr=new Date().getHours(),greet=hr<5?'Late night vibes':hr<12?'Good morning':hr<17?'Good afternoon':hr<22?'Good evening':'Good night';
@@ -798,13 +895,13 @@ function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=in
  const stories=`<div class="greet">${greet}, <span translate="no">${esc(ME.nick)}</span> 💕<small>${livePeers.length?`${livePeers.length} ${livePeers.length===1?'person is':'people are'} online to talk right now`:'Invite friends so more people are online'}</small></div>
   <div class="stories"><button class="story" data-a="random"><span class="ring rnd"><span class="av" style="background:var(--card)">🎲</span></span><span>Random</span></button>${onl.map(o=>{const u=LIVE[o]||{};return `<button class="story" data-${(u.st==='friend')?'chat':'sc'}="${esc(o)}"><span class="ring">${avh(o,u.av,'',true)}</span><span translate="no">${esc(u.nick||'Someone')}</span></button>`}).join('')}</div>`;
  const head=`${stories}<div class="srch">${sv('search')}<input id="csearch" placeholder="Search your chats" value="${esc(S.q||'')}" autocomplete="off" aria-label="Search chats"></div>
-  <div class="filt">${[['all','All'],['unread','Unread'+(ut?' '+ut:'')],['online','Online']].map(([k,l])=>`<button class="chip ${fl===k?'on':''}" data-filt="${k}">${l}</button>`).join('')}${inc?`<button class="chip on" data-tab="discover">💌 Requests ${inc}</button>`:''}</div>`;
- if(!all.length)return `<div class="clist">${head}${pushBanner()}<div class="empty">${sv('chat')}<b style="color:var(--ink);font-size:17px">No chats yet</b><span>Tap below and start talking to someone online. It's free!</span><button class="btn sm" data-a="random">🎲 Random chat</button></div></div>${fab}`;
+  <div class="filt">${[['all','All'],['unread','Unread'+(ut?' '+ut:'')],['online','Online']].map(([k,l])=>`<button class="chip ${fl===k?'on':''}" data-filt="${k}">${l}</button>`).join('')}${inc?`<button class="chip on" data-tab="discover">💌 Requests ${inc}</button>`:''}<button class="chip" data-a="newgroup">👥 New group</button></div>`;
+ if(!all.length&&!gl.length)return `<div class="clist">${head}${pushBanner()}<div class="empty">${sv('chat')}<b style="color:var(--ink);font-size:17px">No chats yet</b><span>Tap below and start talking to someone online. It's free!</span><button class="btn sm" data-a="random">🎲 Random chat</button></div></div>${fab}`;
  const nb=pushBanner()+(isNight()?`<button class="nightban" data-room="night"><b>🌙</b><span><strong>Can't sleep?</strong>${roomHere('night')?roomHere('night')+' awake in Night Owls · ':''}${livePeers.length+1} online · tap to join</span></button>`:'');
- return `<div class="clist">${head}${nb}${missCard(all)}<div class="sectl">💌 Your chats</div>${f.map(o=>{const u=LIVE[o]||{},s=SUM[o]||{},k=streak(o),ty=(TYPING[o]||0)>Date.now();
+ return `<div class="clist">${head}${nb}${missCard(all)}<div class="sectl">💌 Your chats</div>${[...f.map(o=>({k:'u:'+o,o,t:(SUM[o]||{}).t||0})),...gl.map(g=>({k:'g:'+g.id,g,t:g.t}))].sort((a,b)=>(isPin(b.k)-isPin(a.k))||(b.t-a.t)).map(({o,g,k:pk})=>{if(g)return `<button class="crow" data-grp="${g.id}"><div class="av gav">${esc(g.emoji)}</div><div class="pi"><div class="top"><span class="nm" translate="no">${esc(g.name)} <i class="bondi">👥</i></span><span class="tm ${g.unread?'u':''}">${g.t?listTime(g.t):''}</span></div><div class="bot"><span class="prev" translate="no">${esc(grpLabel(g))}</span><span class="meta">${isPin(pk)?'<span class="pinI">📌</span>':''}${g.unread?`<span class="pill">${g.unread}</span>`:''}</span></div></div></button>`;const u=LIVE[o]||{},s=SUM[o]||{},k=streak(o),ty=(TYPING[o]||0)>Date.now();
   const pv=ty?'<span class="typing">typing…</span>':s.del?`${sv('block')}<i>${s.mine?'You deleted this message':'This message was deleted'}</i>`:s.last?`${s.mine?sv(s.lseen?'dcheck':'check',s.lseen?'seen':''):''}${esc(s.last)}`:'Say hi! 👋';
   return `<button class="crow" data-chat="${esc(o)}">${avh(o,u.av,'',online(o))}<div class="pi"><div class="top"><span class="nm" translate="no">${esc(u.nick||'Friend')}${crown(u)}${gtag(u)}<i class="bondi" title="${bond(o).name}">${bond(o).em}</i></span><span class="tm ${s.unread?'u':''}">${s.t?listTime(s.t):''}</span></div>
-   <div class="bot"><span class="prev"${trMsgs()?"":" translate=\"no\""}>${pv}</span><span class="meta">${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}</div>${fab}`}
+   <div class="bot"><span class="prev"${trMsgs()?"":" translate=\"no\""}>${pv}</span><span class="meta">${isPin(pk)?'<span class="pinI">📌</span>':''}${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}</div>${fab}`}
 
 function earnCard(){const sp=spunToday();
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Quick games ⭐</h2><b class="ptsb">⭐ ${PTS.points}</b></div>
@@ -862,9 +959,10 @@ function vProfile(){
   <div><div class="small">Interests (up to 3)</div><div class="row">${INT.map(t=>`<button class="chip ${ME.ints.includes(t)?'on':''}" data-pint="${t}">${t}</button>`).join('')}</div></div>
   <button class="btn" data-a="saveprof">Save profile</button></div>
 
- <div class="card vfcard"><div class="sw"><span><b>${ME.vf?'✅ Verified':'✅ Get the blue tick'}</b><br><span class="small">${ME.vf?'People can see you are real.':'Take a quick selfie so people know you are real.'}</span></span><button class="${ME.vf?'ghost':'btn'} sm" data-a="verify">${ME.vf?'View':'Verify'}</button></div>
+ ${likesCard()}<div class="card vfcard"><div class="sw"><span><b>${ME.vf?'✅ Verified':'✅ Get the blue tick'}</b><br><span class="small">${ME.vf?'People can see you are real.':'Take a quick selfie so people know you are real.'}</span></span><button class="${ME.vf?'ghost':'btn'} sm" data-a="verify">${ME.vf?'View':'Verify'}</button></div>
   ${ADMIN?`<div class="sw"><span><b>🛡️ Selfie checks</b><br><span class="small">${VPEND.n||0} waiting</span></span><button class="btn sm" data-a="vadmin">Open</button></div><div class="sw"><span><b>📊 Dashboard</b><br><span class="small">Users, messages, countries</span></span><button class="btn sm" data-a="dash">Open</button></div>`:''}</div>
  <div class="card"><h2>Privacy</h2>
+  <div class="sw"><span><b>🔐 App lock</b><br><span class="small">${lockSet()?'On. PIN needed to open Pehchaan.':'Off. Ask for a PIN when opening the app.'}</span></span>${lockSet()?'<button class="ghost sm" data-a="lockoff">Turn off</button>':'<button class="btn sm" data-a="lockon">Turn on</button>'}</div>
   <div class="sw"><span><b>🌍 My country</b><br><span class="small">${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'Not set'}</span></span><button class="ghost sm" data-a="mycc">Change</button></div>
   <div class="sw"><span><b>📍 Nearby</b><br><span class="small">Let people in your city find you (rough distance only)</span></span><button class="ghost sm" data-a="nearby">Open</button></div>
   <div class="sw"><span><b>🌐 App language</b><br><span class="small" translate="no">${esc(langName(curLang()))}</span></span><button class="ghost sm" data-a="langs">Change</button></div>
@@ -886,9 +984,9 @@ function photoBox(o){const u=LIVE[o]||{},iG=CONS.has(uid+'>'+o),tG=CONS.has(o+'>
  if(p>=80)return `<div class="pbox"><button class="btn" data-a="consent">📸 Ask to share photos</button></div>`;
  return ''}
 
-function msgHtml(m,sel){const [side,body,id,seen,kind,path,at,rto]=m,r=RX[id]||{},rxs=[r.them,r.me].filter(Boolean),sc=(sel&&sel.has(String(id))?' sel':'')+(NEWM.has(String(id))?' new':'')+(rxs.length&&kind!=='deleted'?' hasrx':''),rxh=rxs.length&&kind!=='deleted'?`<i class="rx">${rxs.join('')}</i>`:'';
+function msgHtml(m,sel){const [side,body,id,seen,kind,path,at,rto,edt,fwd]=m,r=RX[id]||{},rxs=[r.them,r.me].filter(Boolean),sc=(sel&&sel.has(String(id))?' sel':'')+(NEWM.has(String(id))?' new':'')+(rxs.length&&kind!=='deleted'?' hasrx':''),rxh=rxs.length&&kind!=='deleted'?`<i class="rx">${rxs.join('')}</i>`:'';
  const qm=rto&&S.lp?(LMSG[S.lp]||[]).find(x=>x[2]===rto):null,qh=qm?`<button class="quote" data-jump="${qm[2]}"><b>${qm[0]==='b'?'You':esc((LIVE[S.lp]||{}).nick||'Them')}</b>${esc(qm[4]==='deleted'?'Deleted message':msgLabel(qm[4],qm[1]).slice(0,90))}</button>`:'';
- const meta=`<span class="mt">${at?hm(at):''}${side==='b'&&kind!=='deleted'?sv(seen?'dcheck':'check',seen?'seen':''):''}</span>`,da=`data-mid="${esc(id)}"`;
+ const fwh=fwd?'<span class="fwl">↪️ Forwarded</span>':'';const meta=`<span class="mt">${edt?'edited · ':''}${at?hm(at):''}${side==='b'&&kind!=='deleted'?sv(seen?'dcheck':'check',seen?'seen':''):''}</span>`,da=`data-mid="${esc(id)}"`;
  if(kind==='deleted')return `<div class="m ${side} del${sc}" ${da}>${sv('block','bl')}${side==='b'?'You deleted this message':'This message was deleted'}${meta}</div>`;
  if(kind==='gift')return `<div class="m g ${side}${sc}" ${da}>🎁 ${esc(body)}${meta}${rxh}</div>`;
  if(kind==='vanish'||kind==='vanished'){const live=VBODY[id]&&VOPEN[id]>Date.now();
@@ -897,10 +995,10 @@ function msgHtml(m,sel){const [side,body,id,seen,kind,path,at,rto]=m,r=RX[id]||{
   if(kind==='vanish')return `<div class="m a vm${sc}" ${da}><button class="vopen" data-vopen="${esc(id)}">👻 <b>Tap to view</b><span>Disappears after 10 seconds</span></button>${meta}</div>`;
   return `<div class="m a vm del${sc}" ${da}>👻 <i>Message disappeared</i>${meta}</div>`}
  if(kind==='game'){const [k,gid]=String(body).split(':');return `<div class="m ${side}${sc}" ${da}><b>${k==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'}</b> · ${side==='b'?'you challenged them':'you are challenged!'}<div class="gameb"><button class="btn sm" data-game="${esc(gid)}">▶ Play now</button></div>${meta}</div>`}
- if(kind==='sticker'){const x=stkById(body);if(x)return `<div class="m stk ${side}${sc}" ${da}><div class="stkc s-${x[0]}"><b>${x[2]}</b><span>${esc(x[3])}</span></div>${meta}${rxh}</div>`}
- const [tx,tl]=side==='a'&&kind==='text'?trView('m'+id,body):[esc(body),''];
+ if(kind==='sticker'){const x=stkById(body);if(x)return `<div class="m stk ${side}${sc}" ${da}>${fwh}<div class="stkc s-${x[0]}"><b>${x[2]}</b><span>${esc(x[3])}</span></div>${meta}${rxh}</div>`}
+ let [tx,tl]=side==='a'&&kind==='text'?trView('m'+id,body):[esc(body),''];if(S.srch&&kind==='text')tx=hiLite(tx,S.srch,id);
  const inner=kind==='voice'?(VURL[path]&&VURL[path]!=='loading'?`<audio controls preload="metadata" src="${esc(VURL[path])}"></audio>`:(loadVoice(path),'🎙️ Loading voice note…')):tx;
- return `<div class="m ${side}${sc}" ${da}>${qh}${inner}${tl}${meta}${rxh}</div>`}
+ return `<div class="m ${side}${sc}" ${da}>${fwh}${qh}${inner}${tl}${meta}${rxh}</div>`}
 let REC=null;let VC=null;const VBODY={},VOPEN={};let SCHED=[],DASH=null;
 const FX=[['none','🙂','Normal'],['robot','🤖','Robot'],['chip','🐿️','Chipmunk'],['deep','🦁','Deep'],['echo','🏔️','Echo'],['alien','👽','Alien']];
 function vcSheet(){return `<h2>🎭 Voice effects</h2><span class="small">Change your voice before sending. Tap an effect to hear it.</span>
@@ -959,7 +1057,7 @@ function vDash(){if(!DASH){dashLoad();return '<div class="empty">Loading dashboa
  <div class="card"><span class="small">All time: ${Number(D.msgs_all).toLocaleString()} messages · ${D.new_7d} new users this week</span></div>`}
 function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]||0)>Date.now(),p=pts(o),c=compat(o),k=streak(o),fr=u.st==='friend',ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))&&m[4]!=='game'),sel=S.sel;
  const one=sel.size===1?ms.find(m=>String(m[2])===[...sel][0]):null;
- const top=sel.size?`<div class="ch-top"><button class="ib" data-a="selx" aria-label="Cancel selection">${sv('back')}</button><b class="who" style="font-size:19px;padding-left:10px">${sel.size}</b>${one&&one[4]!=='deleted'?`<button class="ib" data-a="reply" aria-label="Reply">${sv('reply')}</button>`:''}${one&&one[4]==='text'?`<button class="ib" data-a="copy" aria-label="Copy">${sv('copy')}</button>`:''}<button class="ib" data-a="delsel" aria-label="Delete">${sv('trash')}</button></div>`
+ const top=sel.size?`<div class="ch-top"><button class="ib" data-a="selx" aria-label="Cancel selection">${sv('back')}</button><b class="who" style="font-size:19px;padding-left:10px">${sel.size}</b>${one&&one[4]!=='deleted'?`<button class="ib" data-a="reply" aria-label="Reply">${sv('reply')}</button>`:''}${one&&one[4]==='text'&&one[0]==='b'&&one[6]&&Date.now()-Date.parse(one[6])<15*60e3?`<button class="ib" data-a="editm" aria-label="Edit">✏️</button>`:''}${one&&one[4]==='text'?`<button class="ib" data-a="copy" aria-label="Copy">${sv('copy')}</button>`:''}${ms.filter(m=>sel.has(String(m[2]))).length&&ms.filter(m=>sel.has(String(m[2]))).every(m=>m[4]==='text'||m[4]==='sticker')?`<button class="ib" data-a="fwd" aria-label="Forward">↪️</button>`:''}<button class="ib" data-a="delsel" aria-label="Delete">${sv('trash')}</button></div>`
  :`<div class="ch-top"><button class="ib" data-a="back" aria-label="Back">${sv('back')}</button>${avh(o,u.av,'sm')}<button class="who" data-a="info"><b translate="no">${esc(u.nick)}${crown(u)}${gtag(u)}</b><span${ty?' class="typing"':''}>${ty?'typing…':online(o)?'online':u.la?'last seen '+seenAgo(new Date(u.la).toISOString()).replace('active now','recently'):'tap here for contact info'}</span></button>
   ${fr?`<button class="ib" data-call="video" aria-label="Video call" ${mutual(o)?'':'style="opacity:.4"'}>${sv('video')}</button><button class="ib" data-call="audio" aria-label="Audio call">${sv('call')}</button>`:''}<button class="ib" data-a="cmenu" aria-label="More options">${sv('more')}</button></div>`;
  const urgent=CONS.has(o+'>'+uid)&&!CONS.has(uid+'>'+o),pb=photoBox(o);
@@ -974,10 +1072,11 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  if(ty)body+='<div class="m a typingb"><i></i><i></i><i></i></div>';
  const bar=!fr?`<div class="pbox" style="margin:8px"><b>You are no longer connected</b><span class="small">You can't message ${esc(u.nick)} now.</span><button class="ghost" data-a="back">Back</button></div>`:
   REC&&REC.kind==='note'?`<div class="ch-bar"><div class="rec"><i></i>${REC.sec}s<span style="flex:1"></span><button type="button" class="ib" data-a="reccancel" aria-label="Cancel recording">${sv('trash')}</button></div><button type="button" class="go" data-a="recstop" aria-label="Send voice note">${sv('send')}</button></div>`:
-  (isNight()?`<div class="qchips">${NIGHTQ.map(q=>`<button class="chip" data-qs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="chip" data-a="recnote">🎙️ Goodnight voice note</button></div>`:'')+(S.reply&&(LMSG[o]||[]).some(x=>x[2]===S.reply)?(()=>{const q=(LMSG[o]||[]).find(x=>x[2]===S.reply);return `<div class="replyprev"><span><b>Replying to ${q[0]==='b'?'yourself':esc(u.nick)}</b>${esc(msgLabel(q[4],q[1]).slice(0,80))}</span><button class="ib" data-a="rcancel" aria-label="Cancel reply">✕</button></div>`})():'')+`${canNudge(o)&&!sel.size?`<div class="missbar"><span>💭 ${esc(u.nick)} hasn't been here for ${awayDays(o)} days</span><button class="btn sm" data-nudge="${esc(o)}">Miss you 💕</button></div>`:''}${SCHED.filter(x=>x.receiver_id===o).length?`<button class="schedbar" data-a="sched">⏰ ${SCHED.filter(x=>x.receiver_id===o).length} scheduled · tap to see</button>`:''}<form class="ch-bar${S.vanish?' vanish':''}" id="csend"><div class="inp"><button type="button" class="ib" data-a="stk" aria-label="Stickers">${sv('mood')}</button><input id="cmsg" placeholder="${S.vanish?'👻 Disappearing message…':chatTheme(o)==='classic'?'Message':'Type something sweet…'}" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib ghostb${S.vanish?' on':''}" data-a="vtog" aria-label="Disappearing message" aria-pressed="${S.vanish?'true':'false'}">👻</button><button type="button" class="ib" data-a="gift" aria-label="Send a gift">${sv('gift')}</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
+  (isNight()?`<div class="qchips">${NIGHTQ.map(q=>`<button class="chip" data-qs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="chip" data-a="recnote">🎙️ Goodnight voice note</button></div>`:'')+(S.reply&&(LMSG[o]||[]).some(x=>x[2]===S.reply)?(()=>{const q=(LMSG[o]||[]).find(x=>x[2]===S.reply);return `<div class="replyprev"><span><b>Replying to ${q[0]==='b'?'yourself':esc(u.nick)}</b>${esc(msgLabel(q[4],q[1]).slice(0,80))}</span><button class="ib" data-a="rcancel" aria-label="Cancel reply">✕</button></div>`})():'')+`${S.edit?`<div class="replyprev"><span><b>✏️ Editing message</b>${esc(((LMSG[o]||[]).find(x=>x[2]===S.edit)||[])[1]||'').slice(0,80)}</span><button class="ib" data-a="editx" aria-label="Cancel edit">✕</button></div>`:''}${canNudge(o)&&!sel.size?`<div class="missbar"><span>💭 ${esc(u.nick)} hasn't been here for ${awayDays(o)} days</span><button class="btn sm" data-nudge="${esc(o)}">Miss you 💕</button></div>`:''}${SCHED.filter(x=>x.receiver_id===o).length?`<button class="schedbar" data-a="sched">⏰ ${SCHED.filter(x=>x.receiver_id===o).length} scheduled · tap to see</button>`:''}<form class="ch-bar${S.vanish?' vanish':''}" id="csend"><div class="inp"><button type="button" class="ib" data-a="stk" aria-label="Stickers">${sv('mood')}</button><input id="cmsg" placeholder="${S.vanish?'👻 Disappearing message…':chatTheme(o)==='classic'?'Message':'Type something sweet…'}" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib ghostb${S.vanish?' on':''}" data-a="vtog" aria-label="Disappearing message" aria-pressed="${S.vanish?'true':'false'}">👻</button><button type="button" class="ib" data-a="gift" aria-label="Send a gift">${sv('gift')}</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
  const rb=S.rand===o&&!sel.size?`<div class="randbar"><span>🎲 Random chat with a stranger. Be nice!</span><button data-a="rnext">Next ⏭</button></div>`:'';
  const rxb=one&&one[4]!=='deleted'?`<div class="rxbar">${RXE.map(e=>`<button data-rx="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`:'';
- return `<div class="chatv t-${chatTheme(o)}">${top}${rxb}${rb}${sel.size?'':strip}${info}<div class="msgs" id="msgs"${trMsgs()?"":" translate=\"no\""}>${body}</div>${bar}</div>`}
+ const stop=S.srch!=null&&!sel.size?`<div class="ch-top srchtop"><button class="ib" data-a="srchx" aria-label="Close search">${sv('back')}</button><input id="chsearch" placeholder="Search this chat" value="${esc(S.srch)}" autocomplete="off"><span class="small" id="srchn">${S.srch?(SRH.length?(SRH.length-S.sIdx)+'/'+SRH.length:'0'):''}</span><button class="ib" data-a="srchup" aria-label="Older">▲</button><button class="ib" data-a="srchdn" aria-label="Newer">▼</button></div>`:'';
+ return `<div class="chatv t-${chatTheme(o)}">${stop||top}${rxb}${rb}${sel.size?'':strip}${info}<div class="msgs" id="msgs"${trMsgs()?"":" translate=\"no\""}>${body}</div>${bar}</div>`}
 
 function vGame(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},g=S.lg,L=g==='tot'?Q.map(x=>[x[0]+' or '+x[1]+'?',x]):RQ,n=L.length,q=Math.min(S.lq,n-1),[title,opts]=L[q],A=ga(o),mine=A.me[g][q],their=A.them[g][q],both=mine&&their;
  const lbl=r=>r.answer===-1?'“'+r.own_text+'”':opts[r.answer];
@@ -1038,7 +1137,8 @@ async function join(){S.err='';render();
   await goLive();S.tab='discover';render()}
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
- sb.rpc('touch_active').then(()=>{});setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
+ sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();
+ grpCh=sb.channel('grp').on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>gotGroupMsg(p.new)).subscribe();setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
  sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
  loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
  if(!ME.cc){const g=guessCC();if(g){ME.cc=g;sb.from('profiles').update({country:g}).eq('id',uid).then(()=>{})}}
@@ -1060,7 +1160,7 @@ async function goLive(){
  inbox();await sync(true);render();if(!G[ME.gender]||!ME.dob)setTimeout(()=>completeSheet(),800);{const dl=(navigator.language||'en').toLowerCase(),m=LANGS.find(l=>l[0]!=='en'&&(dl===l[0].toLowerCase()||dl.split('-')[0]===l[0]));if(m&&!ls.get('pehchaan.lang')&&!ls.get('pehchaan.langask')){ls.set('pehchaan.langask',1);toast(`🌐 Use Pehchaan in ${m[1]}? Tap here`,()=>setLang(m[0]))}}if(pushOK()&&Notification.permission==='granted')enablePush(false);if(/[?&](chat|tab|game)=/.test(location.search)){const h=location.href;history.replaceState(null,'',location.pathname);openLink(h)}}
 function clearPhotos(){Object.keys(PHOTO).forEach(k=>{if(PHOTO[k]!=='loading')delete PHOTO[k]})}
 function gotMsg(m){if(BLOCKED.has(m.sender_id))return;const o=m.sender_id,L=LMSG[o];
- if(L){if(L.some(x=>x[2]===m.id))return;L.push(['a',String(m.body||''),m.id,false,m.kind||'text',m.media_path||null,m.created_at,m.reply_to||null]);markNew(m.id);if(S.view==='chat'&&S.lp===m.sender_id&&m.kind==='text'&&LOVE.test(String(m.body||'')))loveRain()}
+ if(L){if(L.some(x=>x[2]===m.id))return;L.push(['a',String(m.body||''),m.id,false,m.kind||'text',m.media_path||null,m.created_at,m.reply_to||null,null,!!m.forwarded]);markNew(m.id);if(S.view==='chat'&&S.lp===m.sender_id&&m.kind==='text'&&LOVE.test(String(m.body||'')))loveRain()}
  const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=msgLabel(m.kind,m.body);s.mine=false;s.del=false;s.lseen=false;s.t=Date.parse(m.created_at)||Date.now();s.count++;
  TYPING[o]=0;
  if(S.view==='chat'&&S.lp===o&&!document.hidden)markSeen(o);else{s.unread=(s.unread||0)+1;toast('💬 '+((LIVE[o]||{}).nick||'New message')+': '+s.last.slice(0,40),()=>openChat(o))}
@@ -1069,10 +1169,10 @@ function gotMsg(m){if(BLOCKED.has(m.sender_id))return;const o=m.sender_id,L=LMSG
 let syncing=false,lastFull=0;
 async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;syncing=true;
  try{const inChat=(S.view==='chat'||S.view==='game'||S.view==='lgame')&&S.lp;if(S.view==='lgame')loadGame(S.gid).then(()=>render());
-  const jobs=[sb.from('messages').select('id,sender_id,receiver_id,body,kind,media_path,created_at,seen_at,reply_to').or(`sender_id.eq.${uid},receiver_id.eq.${uid}`).order('created_at',{ascending:false}).limit(500)];
+  const jobs=[sb.from('messages').select('id,sender_id,receiver_id,body,kind,media_path,created_at,seen_at,reply_to,edited_at,forwarded').or(`sender_id.eq.${uid},receiver_id.eq.${uid}`).order('created_at',{ascending:false}).limit(500)];
   const full=force||Date.now()-lastFull>6000;
   if(full)jobs.push(sb.from('game_answers').select('*').or(`user_id.eq.${uid},other_id.eq.${uid}`),sb.from('photo_consents').select('giver,receiver'),sb.from('friend_requests').select('*'),sb.from('daily_answers').select('user_id,answer').eq('day',today()),sb.from('wallets').select('coins,premium_until,last_free_boost').eq('user_id',uid),sb.from('points').select('*').eq('user_id',uid),sb.from('sticker_packs').select('pack'),sb.from('closer_answers').select('user_id,other_id,q,answer'),sb.from('crushes').select('to_id'),sb.rpc('mutual_crushes'),S.lp?sb.rpc('closer_status',{p_other:S.lp}):Promise.resolve({data:null}),sb.from('referrals').select('new_id,created_at').eq('referrer_id',uid),sb.from('live_games').select('*').eq('status','playing').order('updated_at',{ascending:false}).limit(10));
-  const [mm,gg,cs,fr,dd,ww,pp,sp,cq,cr,mc,cst,rf,lg]=await Promise.all(jobs);if(S.view==='room')loadRoom(S.room);
+  const [mm,gg,cs,fr,dd,ww,pp,sp,cq,cr,mc,cst,rf,lg]=await Promise.all(jobs);if(full&&uid)loadGroups();if(S.view==='room')loadRoom(S.room);
   // summaries
   const sums={},rows=(mm.data||[]).slice().reverse();
   for(const m of rows){const mine=m.sender_id===uid,o=mine?m.receiver_id:m.sender_id;if(BLOCKED.has(o)||HID.has(String(m.id))||m.kind==='game')continue;
@@ -1082,8 +1182,8 @@ async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;sy
    if(!mine&&!m.seen_at&&m.kind!=='deleted')s.unread++}
   for(const o in sums){const s=sums[o];s.days.me.forEach(d=>{if(s.days.them.has(d))s.both.add(d)})}
   Object.keys(SUM).forEach(k=>delete SUM[k]);Object.assign(SUM,sums);
-  if(inChat){const o=S.lp,nl=rows.filter(m=>m.sender_id===o||m.receiver_id===o).map(m=>[m.sender_id===uid?'b':'a',String(m.body||''),m.id,!!m.seen_at,m.kind||'text',m.media_path||null,m.created_at,m.reply_to||null]);
-   const sig=L=>(L||[]).map(x=>x[2]+':'+(x[3]?1:0)+x[4]).join();loadRx(o);if(sig(nl)!==sig(LMSG[o]))LMSG[o]=nl;if(SUM[o]&&SUM[o].unread&&(S.view==='chat'||S.view==='lgame')&&!document.hidden){markSeen(o);SUM[o].unread=0}}
+  if(inChat){const o=S.lp,nl=rows.filter(m=>m.sender_id===o||m.receiver_id===o).map(m=>[m.sender_id===uid?'b':'a',String(m.body||''),m.id,!!m.seen_at,m.kind||'text',m.media_path||null,m.created_at,m.reply_to||null,m.edited_at||null,!!m.forwarded]);
+   const sig=L=>(L||[]).map(x=>x[2]+':'+(x[3]?1:0)+x[4]+(x[8]||'')).join();loadRx(o);if(sig(nl)!==sig(LMSG[o]))LMSG[o]=nl;if(SUM[o]&&SUM[o].unread&&(S.view==='chat'||S.view==='lgame')&&!document.hidden){markSeen(o);SUM[o].unread=0}}
   if(full){lastFull=Date.now();
    Object.keys(GA).forEach(k=>delete GA[k]);(gg.data||[]).forEach(addAnswer);
    const nc=new Set((cs.data||[]).map(r=>r.giver+'>'+r.receiver));if([...nc].sort().join()!==[...CONS].sort().join()){CONS.clear();nc.forEach(k=>CONS.add(k));clearPhotos()}
@@ -1110,7 +1210,8 @@ async function markSeen(o){await sb.from('messages').update({seen_at:new Date().
 function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)return;
  pairCh=sb.channel('pair-'+[uid,o].sort().join('-'));
  pairCh.on('broadcast',{event:'vseen'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='b'){r[4]='vanished';r[1]=''}});render()});
- pairCh.on('broadcast',{event:'msg'},m=>{const x=m.payload||{};if(x.from!==o)return;gotMsg({id:x.id,sender_id:o,receiver_id:uid,body:String(x.body||'').slice(0,1000),kind:['voice','vanish'].includes(x.kind)?x.kind:'text',media_path:x.media_path||null,reply_to:+x.reply_to||null,created_at:new Date().toISOString()})})
+ pairCh.on('broadcast',{event:'msg'},m=>{const x=m.payload||{};if(x.from!==o)return;gotMsg({id:x.id,sender_id:o,receiver_id:uid,body:String(x.body||'').slice(0,1000),kind:['voice','vanish'].includes(x.kind)?x.kind:'text',media_path:x.media_path||null,reply_to:+x.reply_to||null,forwarded:!!x.fw,created_at:new Date().toISOString()})})
+ pairCh.on('broadcast',{event:'edit'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='a'&&r[4]==='text'){r[1]=String(x.body||'').slice(0,1000);r[8]=new Date().toISOString()}});render()})
   .on('broadcast',{event:'ping'},m=>{if((m.payload||{}).from===o)sync(true)})
   .on('broadcast',{event:'react'},m=>{const x=m.payload||{};if(x.from!==o||!x.id)return;RX[x.id]=Object.assign({},RX[x.id]);if(x.emoji&&RXE.includes(x.emoji)){RX[x.id].them=x.emoji}else delete RX[x.id].them;render()})
   .on('broadcast',{event:'gping'},m=>{const x=m.payload||{};if(x.from===o&&x.id)loadGame(+x.id).then(()=>render())})
@@ -1118,14 +1219,14 @@ function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)retur
   .on('broadcast',{event:'typing'},m=>{if((m.payload||{}).from!==o)return;TYPING[o]=Date.now()+3000;render();setTimeout(render,3100)}).subscribe()}
 function sendTyping(){if(!pairCh||Date.now()-lastTyping<2000)return;lastTyping=Date.now();pairCh.send({type:'broadcast',event:'typing',payload:{from:uid}}).catch(()=>{})}
 async function openChat(o){loadSched();if(S.rand&&S.rand!==o)S.rand=null;if(S.lp!==o)S.reply=null;S.view='chat';S.lp=o;S.sel=new Set();S.info=false;render();joinPair(o);await profilesFor([o],true);LMSG[o]=LMSG[o]||[];await sync(true);if(SUM[o])SUM[o].unread=0;markSeen(o);render()}
-async function sendMsg(o,body,kind,path,reply){const row={sender_id:uid,receiver_id:o,body,kind:kind||'text',media_path:path||null};if(reply)row.reply_to=+reply;
+async function sendMsg(o,body,kind,path,reply,fw){const row={sender_id:uid,receiver_id:o,body,kind:kind||'text',media_path:path||null};if(reply)row.reply_to=+reply;if(fw)row.forwarded=true;
  const {data,error}=await sb.from('messages').insert(row).select('id,created_at').single();if(error)throw error;
- (LMSG[o]=LMSG[o]||[]).push(['b',body,data.id,false,row.kind,row.media_path,data.created_at,row.reply_to||null]);markNew(data.id);if(row.kind==='text'&&LOVE.test(body))loveRain();if(row.kind==='vanish')S.vanish=false;
+ (LMSG[o]=LMSG[o]||[]).push(['b',body,data.id,false,row.kind,row.media_path,data.created_at,row.reply_to||null,null,!!fw]);markNew(data.id);if(row.kind==='text'&&LOVE.test(body))loveRain();if(row.kind==='vanish')S.vanish=false;
  const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=kind==='voice'?'🎙️ Voice note':body;s.mine=true;s.del=false;s.lseen=false;s.t=Date.now();s.count++;
- if(pairCh)pairCh.send({type:'broadcast',event:'msg',payload:{from:uid,id:data.id,body,kind:row.kind,media_path:row.media_path,reply_to:row.reply_to||null}}).catch(()=>{});render()}
+ if(pairCh)pairCh.send({type:'broadcast',event:'msg',payload:{from:uid,id:data.id,body,kind:row.kind,media_path:row.media_path,reply_to:row.reply_to||null,fw:!!fw}}).catch(()=>{});render()}
 function rowSheet(o){const u=LIVE[o]||{};
  modal(`<div style="display:flex;gap:12px;align-items:center">${avh(o,u.av,'',online(o))}<div><h2 translate="no">${esc(u.nick||'Friend')}${gtag(u)}</h2><span class="small">${esc(u.mood||'')}</span></div></div>
-  <div class="menu"><button data-m="rowopen" data-o="${esc(o)}">💬 Open chat</button><button data-m="delchat" data-o="${esc(o)}">🗑️ Delete chat</button><button data-m="unfriend" data-o="${esc(o)}" style="color:var(--red)">👋 Remove friend</button><button data-m="rowblock" data-o="${esc(o)}" style="color:var(--red)">🚫 Block</button><button data-m="no">Cancel</button></div>`,'bot')}
+  <div class="menu"><button data-m="rowopen" data-o="${esc(o)}">💬 Open chat</button><button data-m="rowpin" data-o="${esc(o)}">${isPin('u:'+o)?'📌 Unpin chat':'📌 Pin chat'}</button><button data-m="rowgrp" data-o="${esc(o)}">👥 New group with them</button><button data-m="delchat" data-o="${esc(o)}">🗑️ Delete chat</button><button data-m="unfriend" data-o="${esc(o)}" style="color:var(--red)">👋 Remove friend</button><button data-m="rowblock" data-o="${esc(o)}" style="color:var(--red)">🚫 Block</button><button data-m="no">Cancel</button></div>`,'bot')}
 function deleteChat(o){(LMSG[o]||[]).forEach(m=>HID.add(String(m[2])));ls.set('pehchaan.hid',[...HID].slice(-3000));HIDC[o]=Math.max(Date.now(),((SUM[o]||{}).t||0));ls.set('pehchaan.hidc',HIDC);
  if(S.view==='chat'&&S.lp===o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.tab='chats'}toast('🗑️ Chat deleted');render()}
 async function unfriend(o){const id=REQ[o];if(id){const {error}=await sb.from('friend_requests').delete().eq('id',id);if(error){toast('Could not remove: '+error.message);return}}
@@ -1479,6 +1580,7 @@ app.addEventListener('input',e=>{const t=e.target;
  if(t.id==='cmsg'){sendTyping();const f=$('csend');f&&f.classList.toggle('has',!!t.value.trim())}
  if(t.id==='csearch'){S.q=t.value;render()}
  if(t.id==='bio')ME.bio=t.value.slice(0,160)});
+app.addEventListener('input',e=>{if(e.target.id==='chsearch'){S.srch=e.target.value;clearTimeout(S.srT);S.srT=setTimeout(srchRun,250)}});
 app.addEventListener('change',e=>{const t=e.target;
  if(t.id==='age'){ME.age=t.checked;render()}
  if(t.id==='dob'){ME.dob=t.value;saveDraft();render()}
@@ -1486,7 +1588,8 @@ app.addEventListener('change',e=>{const t=e.target;
  if(t.id==='showon'){ME.show=t.checked;sb.from('profiles').update({show_online:ME.show}).eq('id',uid).then(()=>{});track();toast(ME.show?'You are visible online':'You are now invisible')}
  if(t.id==='pfile'&&t.files[0]){S.pnote='Preparing photo…';render();shrink(t.files[0]).then(async bl=>{if(uid){S.pnote='Uploading…';render();await uploadPhoto(bl)}else draftPhoto=bl;render()},()=>{S.pnote='Could not read that photo';render()})}});
 app.addEventListener('submit',e=>{e.preventDefault();const t=e.target;
- if(t.id==='csend'){const i=$('cmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';t.classList.remove('has');const rp=S.reply;S.reply=null;sendMsg(S.lp,v,S.vanish?'vanish':undefined,undefined,rp).catch(er=>{i.value=v;toast('Could not send: '+er.message)});setTimeout(()=>{const x=$('cmsg');x&&x.focus()},0)}
+ if(t.id==='gsend'){const i=$('gmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.gid)return;i.value='';sb.from('group_messages').insert({group_id:S.gid,sender_id:uid,body:v}).select('id,group_id,sender_id,body,kind,created_at').single().then(r=>{if(r.error){i.value=v;toast('Could not send: '+r.error.message);return}gotGroupMsg(r.data)});setTimeout(()=>{const x=$('gmsg');x&&x.focus()},0);return}
+ if(t.id==='csend'){const i=$('cmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';t.classList.remove('has');if(S.edit){const id=S.edit;S.edit=null;editMsg(id,v);return}const rp=S.reply;S.reply=null;sendMsg(S.lp,v,S.vanish?'vanish':undefined,undefined,rp).catch(er=>{i.value=v;toast('Could not send: '+er.message)});setTimeout(()=>{const x=$('cmsg');x&&x.focus()},0)}
  if(t.id==='gsend'){const i=$('gmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';sendMsg(S.lp,v).catch(er=>{i.value=v;toast('Could not send: '+er.message)});setTimeout(()=>{const x=$('gmsg');x&&x.focus()},0)}
  if(t.id==='rsend'){const i=$('rmsg'),v=i.value.replace(/\s+/g,' ').trim().slice(0,300),r=S.room;if(!v)return;i.value='';
   sb.rpc('post_room',{p_room:r,p_body:v}).then(x=>{if(x.error){i.value=v;toast(/slow_down/.test(x.error.message)?'Slow down a little 🙂':'Could not send: '+x.error.message);return}
@@ -1507,7 +1610,7 @@ app.addEventListener('click',e=>{const mc=e.target.closest('.mc');if(mc){memFlip
  const el=e.target.closest('.m[data-mid]');if(!el)return;if(lpFired){lpFired=false;return}if(e.target.closest('audio,.quote'))return;if(S.sel.size){selToggle(el.dataset.mid);return}
  const now=Date.now();if(lastTap.id===el.dataset.mid&&now-lastTap.t<350&&!el.classList.contains('del')){heartBurst(e.clientX,e.clientY);react(el.dataset.mid,'❤️');lastTap={}}else lastTap={id:el.dataset.mid,t:now}});
 let rowT=null,rowFired=false,rowX=0,rowY=0;
-app.addEventListener('pointerdown',e=>{const r=e.target.closest('.crow[data-chat]');rowFired=false;if(!r)return;rowX=e.clientX;rowY=e.clientY;clearTimeout(rowT);rowT=setTimeout(()=>{rowFired=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}rowSheet(r.dataset.chat)},500)});
+app.addEventListener('pointerdown',e=>{const r=e.target.closest('.crow[data-chat],.crow[data-grp]');rowFired=false;if(!r)return;rowX=e.clientX;rowY=e.clientY;clearTimeout(rowT);rowT=setTimeout(()=>{rowFired=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}if(r.dataset.grp){S.gid=+r.dataset.grp;ginfoSheet()}else rowSheet(r.dataset.chat)},500)});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>app.addEventListener(ev,()=>clearTimeout(rowT)));
 app.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-rowX)+Math.abs(e.clientY-rowY)>10)clearTimeout(rowT)});
 app.addEventListener('contextmenu',e=>{const r=e.target.closest('.crow[data-chat]');if(!r)return;e.preventDefault();if(rowFired)return;clearTimeout(rowT);rowFired=true;rowSheet(r.dataset.chat)});
@@ -1524,6 +1627,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.sc){b.disabled=true;startChat(d.sc).finally(()=>{b.disabled=false});return}
  if(d.jg){ME.gender=d.jg;saveDraft();render();return}
  if(d.pgen){ME.gender=d.pgen;render();return}
+ if(d.grp){if(rowFired&&b.classList.contains('crow')){rowFired=false;return}openGroup(d.grp);return}
+ if(d.like){likeToggle(d.like,b);return}
  if(d.nudge){sendNudge(d.nudge,b);return}
  if(d.vopen){openVanish(d.vopen,b);return}
  if(d.vok){b.disabled=true;vReview(d.vok,true);return}
@@ -1562,6 +1667,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
+ if(a==='editm'){const id=+[...S.sel][0];S.sel=new Set();S.edit=id;S.reply=null;render();setTimeout(()=>{const x=$('cmsg'),m=(LMSG[S.lp]||[]).find(y=>y[2]===id);if(x&&m){x.value=m[1];x.closest('form').classList.add('has');x.focus()}},30);return}
+ if(a==='editx'){S.edit=null;const x=$('cmsg');if(x){x.value='';x.closest('form').classList.remove('has')}render();return}
+ if(a==='fwd'){fwdSheet();return}
+ if(a==='srchx'){S.srch=null;SRH=[];render();return}
+ if(a==='srchup'||a==='srchdn'){if(!SRH.length)return;S.sIdx=Math.max(0,Math.min(SRH.length-1,S.sIdx+(a==='srchup'?-1:1)));jumpTo(SRH[S.sIdx]);const n=$('srchn');if(n)n.textContent=(SRH.length-S.sIdx)+'/'+SRH.length;return}
+ if(a==='newgroup'){S.gsel=null;S.gnm='';S.gem='👥';newGroupSheet();return}
+ if(a==='gback'){S.view=null;S.tab='chats';render();return}
+ if(a==='ginfo'){ginfoSheet();return}
+ if(a==='lockon'){lockShow('set');return}
+ if(a==='lockoff'){lockShow('off');return}
  if(a==='vtog'){S.vanish=!S.vanish;render();const x=$('cmsg');x&&x.focus();toast(S.vanish?'👻 Next message will disappear after it is seen':'Disappearing message off');return}
  if(a==='sched'){openSched();return}
  if(a==='dash'){S.view='dash';DASH=null;render();window.scrollTo(0,0);return}
@@ -1601,7 +1716,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='mgagain'){S.mg==='tap'?tapStart():memStart();return}
  if(a==='mgspin'){spinGo();return}
  if(a==='games'){modal(`<h2>Play with ${esc((LIVE[S.lp]||{}).nick)}</h2><div class="menu"><button data-m="ng:ludo">🎲 Ludo · live</button><button data-m="ng:cards">🃏 Crazy Cards · live</button><button data-m="tod">💋 Truth or Dare · late-night secrets</button><button data-m="closer">💞 Get Closer · 36 questions</button><button data-m="tot">🎮 This or That</button><button data-m="rq">💕 Romantic Q&amp;A</button></div>`,'bot');return}
- if(a==='menu'){dd([['langs',`🌐 Language: ${langName(curLang())}`],['night',`🌙 Night mode: ${({auto:'Auto',on:'On',off:'Off'})[ls.get('pehchaan.night')||'auto']}`],['myprof','👤 Profile'],['invite','🔗 Invite friends'],['howto','❓ How Pehchaan works'],['privacy','🔒 Privacy policy']]);return}
+ if(a==='menu'){dd([['langs',`🌐 Language: ${langName(curLang())}`],['night',`🌙 Night mode: ${({auto:'Auto',on:'On',off:'Off'})[ls.get('pehchaan.night')||'auto']}`],['newgroup2','👥 New group'],['myprof','👤 Profile'],['invite','🔗 Invite friends'],['howto','❓ How Pehchaan works'],['privacy','🔒 Privacy policy']]);return}
  if(a==='info'){S.info=!S.info;render();return}
  if(a==='selx'){S.sel=new Set();render();return}
  if(a==='copy'){const m=(LMSG[S.lp]||[]).find(x=>String(x[2])===[...S.sel][0]);S.sel=new Set();render();if(m){try{navigator.clipboard.writeText(m[1]).then(()=>toast('Message copied'),()=>toast('Could not copy'))}catch(_){toast('Could not copy')}}return}
@@ -1614,7 +1729,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='recnote')recStart('note');if(a==='recintro')recStart('intro');if(a==='recstop')recStop(false);if(a==='reccancel')recStop(true);
  if(a==='consent'){b.disabled=true;sb.from('photo_consents').insert({giver:uid,receiver:S.lp}).then(r=>{if(r.error&&r.error.code!=='23505')toast('Could not save: '+r.error.message);else CONS.add(uid+'>'+S.lp);clearPhotos();render()});return}
  if(a==='unshare'){sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',S.lp).then(()=>{CONS.delete(uid+'>'+S.lp);clearPhotos();render()});return}
- if(a==='cmenu'){const u=LIVE[S.lp]||{};dd([['info',S.info?'Hide contact info':'View contact info'],['theme','🎨 Chat theme'],u.voice&&['intro','▶ Hear voice intro'],['gift','🎁 Send a gift'],['sched','⏰ Schedule message'],['langs',`🌐 Translate: ${autoTr()?langName(chatLang()):'Off'}`],['clearchat','🧹 Clear chat'],['delchat','🗑️ Delete chat'],['unfriend','👋 Remove friend'],['report','🚫 Report / Block']]);return}
+ if(a==='cmenu'){const u=LIVE[S.lp]||{};dd([['info',S.info?'Hide contact info':'View contact info'],['theme','🎨 Chat theme'],u.voice&&['intro','▶ Hear voice intro'],['gift','🎁 Send a gift'],['sched','⏰ Schedule message'],['srch','🔍 Search'],['langs',`🌐 Translate: ${autoTr()?langName(chatLang()):'Off'}`],['clearchat','🧹 Clear chat'],['delchat','🗑️ Delete chat'],['unfriend','👋 Remove friend'],['report','🚫 Report / Block']]);return}
  if(a==='saveprof'){const bio=($('bio')||{}).value??ME.bio;ME.bio=bio.replace(/\s+/g,' ').trim().slice(0,160);b.disabled=true;
   const upd={bio:ME.bio,mood:ME.mood||null,avatar:ME.av,interests:ME.ints.slice(0,3)};if(G[ME.gender])upd.gender=ME.gender;const nd=ME.dobEdit||ME.dob;if(nd&&ageOf(nd)!=null){if(ageOf(nd)<18){toast('Pehchaan is only for people 18 and older');b.disabled=false;return}upd.birth_date=nd}
   sb.from('profiles').update(upd).eq('id',uid).select('age').single().then(r=>{if(r.error){toast(/under_18/.test(r.error.message)?'Pehchaan is only for people 18 and older':'Could not save: '+r.error.message);b.disabled=false;return}if(upd.birth_date){ME.dob=upd.birth_date;ME.dobEdit=null}ME.ageY=r.data&&r.data.age;toast('✅ Profile saved');track();render()});return}
@@ -1626,7 +1741,26 @@ $('mod').addEventListener('change',e=>{if(e.target.id==='autotr'){ls.set('pehcha
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
+ if(m==='newgroup2'){ddClose();S.gsel=null;S.gnm='';S.gem='👥';newGroupSheet();return}
  if(m==='sched'){ddClose();openSched();return}
+ if(m==='srch'){ddClose();S.srch='';SRH=[];render();setTimeout(()=>{const i=$('chsearch');i&&i.focus()},30);return}
+ if(m&&m.startsWith('fwu:')){fwdTo('u',m.slice(4));return}
+ if(m&&m.startsWith('fwg:')){fwdTo('g',m.slice(4));return}
+ if(m==='rowpin'){closeModal();togglePin('u:'+b.dataset.o);return}
+ if(m==='rowgrp'){S.gsel=null;S.gnm='';S.gem='👥';newGroupSheet(b.dataset.o);return}
+ if(m&&m.startsWith('gem:')){S.gnm=($('gname')||{}).value||'';S.gem=m.slice(4);newGroupSheet();return}
+ if(m&&m.startsWith('gsel:')){S.gnm=($('gname')||{}).value||'';const o=m.slice(5);if(S.gsel.has(o))S.gsel.delete(o);else if(S.gsel.size<9)S.gsel.add(o);else toast('Up to 9 friends');newGroupSheet();return}
+ if(m==='gclose'){S.gsel=null;closeModal();return}
+ if(m==='gcreate'){const nm=(($('gname')||{}).value||'').trim()||'My group';b.disabled=true;sb.rpc('create_group',{p_name:nm,p_emoji:S.gem||'👥',p_members:[...S.gsel]}).then(async r=>{if(r.error){b.disabled=false;toast('Could not create: '+r.error.message);return}S.gsel=null;closeModal();confetti();await loadGroups();openGroup(r.data)});return}
+ if(m==='gadd'){gaddSheet();return}
+ if(m&&m.startsWith('gaddu:')){b.disabled=true;sb.rpc('add_group_member',{p_g:S.gid,p_user:m.slice(6)}).then(async r=>{if(r.error){b.disabled=false;toast(r.error.message==='group_full'?'Group is full (10 people)':'Could not add: '+r.error.message);return}toast('➕ Added');await loadGroups();gaddSheet()});return}
+ if(m&&m.startsWith('gkick:')){sb.rpc('leave_group',{p_g:S.gid,p_user:m.slice(6)}).then(async r=>{if(r.error){toast('Could not remove: '+r.error.message);return}await loadGroups();ginfoSheet()});return}
+ if(m==='gpin'){closeModal();togglePin('g:'+S.gid);return}
+ if(m==='gren'){const gg=GROUPS[S.gid];modal(`<h2>✏️ Rename group</h2><input id="gname" maxlength="40" value="${esc(gg.name)}"><div class="row">${GEMO.map(e=>`<button class="chip ${gg.emoji===e?'on':''}" data-m="grem:${e}">${e}</button>`).join('')}</div><button class="btn" data-m="grensave">Save</button><button class="ghost" data-m="no">Cancel</button>`,'bot');S.gem=gg.emoji;return}
+ if(m&&m.startsWith('grem:')){S.gem=m.slice(5);document.querySelectorAll('[data-m^="grem:"]').forEach(x=>x.classList.toggle('on',x.dataset.m===m));return}
+ if(m==='grensave'){const nm=(($('gname')||{}).value||'').trim();if(!nm)return;sb.rpc('rename_group',{p_g:S.gid,p_name:nm,p_emoji:S.gem}).then(async r=>{if(r.error){toast('Could not rename: '+r.error.message);return}closeModal();await loadGroups()});return}
+ if(m==='gleave'){modal(`<h2>Leave this group?</h2><span class="small">You will stop getting its messages.</span><button class="btn" data-m="gleaveyes" style="background:var(--red)">🚪 Leave</button><button class="ghost" data-m="no">Cancel</button>`,'bot');return}
+ if(m==='gleaveyes'){sb.rpc('leave_group',{p_g:S.gid}).then(async r=>{closeModal();if(r.error){toast('Could not leave: '+r.error.message);return}delete GROUPS[S.gid];S.view=null;S.tab='chats';toast('You left the group');await loadGroups()});return}
  if(m&&m.startsWith('fx:')){vcPick(m.slice(3));return}
  if(m==='vcx'){VC=null;closeModal();toast('Voice note discarded');return}
  if(m==='vcsend'){vcSend();return}
@@ -1697,7 +1831,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2143';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-2159';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
