@@ -824,7 +824,7 @@ function loadMe(p){Object.assign(ME,{nick:String(p.nickname||''),av:okAv(p.avata
 async function join(){S.err='';render();
  try{let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  const up=await sb.from('profiles').upsert({id:session.user.id,nickname:ME.nick.trim().slice(0,16),avatar:ME.av,interests:ME.ints.slice(0,3),gender:ME.gender,birth_date:ME.dob});if(up.error)throw(/under_18/.test(up.error.message)?new Error('Pehchaan is only for people 18 and older.'):up.error);ME.ageY=ageOf(ME.dob);
+  const prow={nickname:ME.nick.trim().slice(0,16),avatar:ME.av,interests:ME.ints.slice(0,3),gender:ME.gender,birth_date:ME.dob};let up=await sb.from('profiles').insert({id:session.user.id,...prow});if(up.error&&(up.error.code==='23505'||/duplicate/i.test(up.error.message)))up=await sb.from('profiles').update(prow).eq('id',session.user.id);if(up.error)throw(/under_18/.test(up.error.message)?new Error('Pehchaan is only for people 18 and older.'):up.error);ME.ageY=ageOf(ME.dob);
   uid=session.user.id;ls.del('pehchaan.draft');if(draftPhoto){await uploadPhoto(draftPhoto);draftPhoto=null}
   try{const {data:pf}=await sb.from('profiles').select('ref_code').eq('id',uid).single();if(pf&&pf.ref_code)ME.ref=String(pf.ref_code)}catch(_){}
   const rc=ls.get('pehchaan.ref');if(rc){ls.del('pehchaan.ref');sb.rpc('claim_referral',{p_code:rc}).then(r=>{if(!r.error){confetti();toast('🎁 Welcome gift: +20 ⭐ for joining with a friend\'s link!');sync(true)}})}
@@ -1449,7 +1449,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2022';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-2032';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
