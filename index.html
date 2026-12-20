@@ -13,7 +13,9 @@
 <meta property="og:description" content="Random chat, live Ludo & cards, night rooms, and secret crush. 100% free.">
 <meta property="og:image" content="https://mohitrana2105-coder.github.io/Pehchaan/icons/icon-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4d5e'/%3E%3Cpath d='M6 22c8-6 18-6 26 0 8-6 18-6 26 0 0 14-6 24-14 24-6 0-9-6-12-6s-6 6-12 6C12 46 6 36 6 22z' fill='%23fff'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ff4f9a" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&text=Pehchaan&display=swap">
 <meta name="theme-color" content="#111b21" media="(prefers-color-scheme: dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111b21);--bg2:light-dark(#f0f2f5,#0b141a);--card:light-dark(#ffffff,#111b21);--ink:light-dark(#111b21,#e9edef);--mut:light-dark(#667781,#8696a0);
@@ -308,6 +310,39 @@ body{top:0!important;position:static!important}.goog-text-highlight{background:n
 .thsw{border-radius:16px;min-height:110px;padding:10px;display:grid;align-content:space-between;justify-items:start;border:3px solid transparent;background-size:60px 60px,cover!important}
 .thsw.on{border-color:#ff4f9a}.thsw .thb{border-radius:14px 14px 4px 14px;padding:4px 10px;color:#fff;font-size:13px;font-weight:600;justify-self:end}
 .thsw .tha{border-radius:14px 14px 14px 4px;padding:4px 10px;font-size:13px}.thsw b{font-size:13px;background:rgb(255 255 255/.85);color:#111;border-radius:999px;padding:1px 8px}
+/* romantic brand (pink + purple) */
+:root{--gr:light-dark(#d6247a,#ff7ac0);--ac:#ff4f9a;--acd:light-dark(#e83e8c,#ff5fa8);--onac:#fff;--pill:light-dark(#ffe1ef,#4a1d40);--bg2:light-dark(#fff3f8,#160d20);--line:light-dark(#f6dbe8,#33213f);--grad:linear-gradient(135deg,#ff4f9a,#9b3cff)}
+.btn,.btn.te,.go,.bar2 button{background:var(--grad);color:#fff}
+.chip.on{background:var(--grad);color:#fff}
+.tabs button.on span{background:var(--grad);color:#fff;box-shadow:0 3px 10px rgb(255 79 154/.35)}
+.tabs button.on{color:#d6247a}
+.badge,.pill{background:var(--grad)}
+.hero{background:linear-gradient(135deg,#ff4f9a,#9b3cff 70%,#6a1fd1)}.hero .btn{background:#fff;color:#c0267a}
+.fab{background:var(--grad);color:#fff;border-radius:22px;animation:fabp 2.6s infinite}
+@keyframes fabp{50%{box-shadow:0 0 0 12px rgb(255 79 154/.14),0 3px 10px rgb(0 0 0/.2)}}
+.appbar.home{background:var(--grad);color:#fff;border-radius:0 0 24px 24px;box-shadow:0 6px 20px rgb(155 60 255/.28);padding-bottom:10px;min-height:64px}
+.appbar.home .ib{color:#fff}.appbar.home .coinchip{background:rgb(255 255 255/.22);color:#fff}
+.logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.logo svg{width:38px;height:38px;flex:none;filter:drop-shadow(0 3px 5px rgb(0 0 0/.18))}
+.logo span{font-family:Pacifico,"Brush Script MT","Segoe Script",cursive;font-size:27px;color:#fff;line-height:1.1;text-shadow:0 2px 8px rgb(0 0 0/.18);white-space:nowrap}
+.homebg{background:radial-gradient(circle at 15% 0%,rgb(255 79 154/.10),transparent 45%),radial-gradient(circle at 100% 30%,rgb(155 60 255/.08),transparent 40%)}
+.greet{padding:12px 18px 2px;font-weight:700;font-size:17px}.greet small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none}
+.story{display:grid;justify-items:center;gap:4px;min-height:0;padding:0;width:66px;font-size:12px;font-weight:600;flex:none;border-radius:0}
+.story .ring{padding:3px;border-radius:50%;background:var(--grad)}.story .ring .av{border:3px solid var(--card);width:56px;height:56px;font-size:26px}
+.story .ring.rnd{background:conic-gradient(#ff4f9a,#ffb703,#9b3cff,#ff4f9a);animation:spin 4s linear infinite}.story .ring.rnd .av{animation:spin 4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story span{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clist{background:transparent}
+.srch{background:var(--card);box-shadow:0 3px 12px rgb(255 79 154/.10);margin:14px 14px 4px}
+.filt{padding:4px 14px 6px}
+.crow{margin:6px 12px;width:calc(100% - 24px);border-radius:20px;background:var(--card);box-shadow:0 2px 12px rgb(155 60 255/.07);min-height:76px;padding:10px 14px}
+.crow:active{transform:scale(.99)}
+.crow .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--pill)}
+.crow .tm.u{color:#e83e8c}
+.crow .bondi{font-size:12px;margin-left:2px}
+.sectl{padding:8px 18px 0;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.appbar.home h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;display:flex}
 </style>
 </head>
 <body>
@@ -467,8 +502,8 @@ async function enablePush(ask){if(!pushOK()||!uid)return false;
   if(ask){toast('🔔 Notifications are on. You will not miss a message!');render()}return true}
  catch(e){if(ask)toast('Could not turn on notifications: '+(e.message||e));return false}}
 function pushBanner(){const st=pushState();if(ls.get('pehchaan.pushhide'))return '';
- if(st==='default')return `<div class="nightban" style="background:linear-gradient(135deg,#00a884,#007a63)"><b>🔔</b><span style="flex:1"><strong>Never miss a message</strong>Get a phone alert when someone messages you.</span><button class="chip" data-a="pushon" style="background:#fff;color:#007a63;font-weight:700">Turn on</button><button class="ib" data-a="pushhide" aria-label="Hide" style="color:#fff">✕</button></div>`;
- if(st==='ios')return `<div class="nightban" style="background:linear-gradient(135deg,#00a884,#007a63)"><b>📲</b><span style="flex:1"><strong>Get message alerts on iPhone</strong>In Safari tap Share, then “Add to Home Screen”. Open Pehchaan from there.</span><button class="ib" data-a="pushhide" aria-label="Hide" style="color:#fff">✕</button></div>`;
+ if(st==='default')return `<div class="nightban" style="background:linear-gradient(135deg,#ff6fae,#a64dff)"><b>🔔</b><span style="flex:1"><strong>Never miss a message</strong>Get a phone alert when someone messages you.</span><button class="chip" data-a="pushon" style="background:#fff;color:#c0267a;font-weight:700">Turn on</button><button class="ib" data-a="pushhide" aria-label="Hide" style="color:#fff">✕</button></div>`;
+ if(st==='ios')return `<div class="nightban" style="background:linear-gradient(135deg,#ff6fae,#a64dff)"><b>📲</b><span style="flex:1"><strong>Get message alerts on iPhone</strong>In Safari tap Share, then “Add to Home Screen”. Open Pehchaan from there.</span><button class="ib" data-a="pushhide" aria-label="Hide" style="color:#fff">✕</button></div>`;
  return ''}
 function openLink(href){try{const q=new URL(href,location.href).searchParams,c=q.get('chat'),t=q.get('tab');
  const gq=q.get('game');if(gq&&/^\d+$/.test(gq)){openGame(gq);return}if(c&&/^[0-9a-f-]{36}$/i.test(c)){openChat(c);}else if(t&&['chats','rooms','discover','play','profile'].includes(t)){S.view=null;S.tab=t;render()}}catch(_){}}
@@ -552,8 +587,9 @@ function render(){
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room');
  if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
-  const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}<h1 class="${!uid||(!S.view&&S.tab==='chats')?'':'pl'}">${title}</h1>${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
+  const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&S.tab==='chats')?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
+ ab.classList.toggle('home',!uid||(!S.view&&S.tab==='chats'));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='chats');
  let h;
  if(!uid)h=vJoin();
  else if(S.view==='store')h=vStore();
@@ -613,14 +649,18 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
 function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=incoming().length,ut=unreadTotal();
  const all=friends().filter(listed).sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;
  if(q)f=f.filter(o=>((LIVE[o]||{}).nick||'').toLowerCase().includes(q));if(fl==='unread')f=f.filter(o=>(SUM[o]||{}).unread);if(fl==='online')f=f.filter(online);
- const fab=`<button class="fab" data-a="random" aria-label="Random chat">${sv('addchat')}</button>`;
- const head=`<div class="srch">${sv('search')}<input id="csearch" placeholder="Search" value="${esc(S.q||'')}" autocomplete="off" aria-label="Search chats"></div>
+ const fab=`<button class="fab" data-a="random" aria-label="Random chat"><b style="font-size:26px">💞</b></button>`;
+ const hr=new Date().getHours(),greet=hr<5?'Late night vibes':hr<12?'Good morning':hr<17?'Good afternoon':hr<22?'Good evening':'Good night';
+ const onl=livePeers.map(x=>x.id).filter(o=>!BLOCKED.has(o)&&gWanted(o)).sort((a,b)=>(((LIVE[b]||{}).st==='friend')-((LIVE[a]||{}).st==='friend'))).slice(0,15);
+ const stories=`<div class="greet">${greet}, <span translate="no">${esc(ME.nick)}</span> 💕<small>${livePeers.length?`${livePeers.length} ${livePeers.length===1?'person is':'people are'} online to talk right now`:'Invite friends so more people are online'}</small></div>
+  <div class="stories"><button class="story" data-a="random"><span class="ring rnd"><span class="av" style="background:var(--card)">🎲</span></span><span>Random</span></button>${onl.map(o=>{const u=LIVE[o]||{};return `<button class="story" data-${(u.st==='friend')?'chat':'sc'}="${esc(o)}"><span class="ring">${avh(o,u.av,'',true)}</span><span translate="no">${esc(u.nick||'Someone')}</span></button>`}).join('')}</div>`;
+ const head=`${stories}<div class="srch">${sv('search')}<input id="csearch" placeholder="Search your chats" value="${esc(S.q||'')}" autocomplete="off" aria-label="Search chats"></div>
   <div class="filt">${[['all','All'],['unread','Unread'+(ut?' '+ut:'')],['online','Online']].map(([k,l])=>`<button class="chip ${fl===k?'on':''}" data-filt="${k}">${l}</button>`).join('')}${inc?`<button class="chip on" data-tab="discover">💌 Requests ${inc}</button>`:''}</div>`;
  if(!all.length)return `<div class="clist">${head}${pushBanner()}<div class="empty">${sv('chat')}<b style="color:var(--ink);font-size:17px">No chats yet</b><span>Tap below and start talking to someone online. It's free!</span><button class="btn sm" data-a="random">🎲 Random chat</button></div></div>${fab}`;
  const nb=pushBanner()+(isNight()?`<button class="nightban" data-room="night"><b>🌙</b><span><strong>Can't sleep?</strong>${roomHere('night')?roomHere('night')+' awake in Night Owls · ':''}${livePeers.length+1} online · tap to join</span></button>`:'');
- return `<div class="clist">${head}${nb}${f.map(o=>{const u=LIVE[o]||{},s=SUM[o]||{},k=streak(o),ty=(TYPING[o]||0)>Date.now();
+ return `<div class="clist">${head}${nb}<div class="sectl">💌 Your chats</div>${f.map(o=>{const u=LIVE[o]||{},s=SUM[o]||{},k=streak(o),ty=(TYPING[o]||0)>Date.now();
   const pv=ty?'<span class="typing">typing…</span>':s.del?`${sv('block')}<i>${s.mine?'You deleted this message':'This message was deleted'}</i>`:s.last?`${s.mine?sv(s.lseen?'dcheck':'check',s.lseen?'seen':''):''}${esc(s.last)}`:'Say hi! 👋';
-  return `<button class="crow" data-chat="${esc(o)}">${avh(o,u.av,'',online(o))}<div class="pi"><div class="top"><span class="nm" translate="no">${esc(u.nick||'Friend')}${crown(u)}${gtag(u)}</span><span class="tm ${s.unread?'u':''}">${s.t?listTime(s.t):''}</span></div>
+  return `<button class="crow" data-chat="${esc(o)}">${avh(o,u.av,'',online(o))}<div class="pi"><div class="top"><span class="nm" translate="no">${esc(u.nick||'Friend')}${crown(u)}${gtag(u)}<i class="bondi" title="${bond(o).name}">${bond(o).em}</i></span><span class="tm ${s.unread?'u':''}">${s.t?listTime(s.t):''}</span></div>
    <div class="bot"><span class="prev"${trMsgs()?"":" translate=\"no\""}>${pv}</span><span class="meta">${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}</div>${fab}`}
 
 function earnCard(){const sp=spunToday();
@@ -1409,7 +1449,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2008';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-2013';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
