@@ -246,6 +246,8 @@ body{top:0!important;position:static!important}.goog-text-highlight{background:n
 .g-male{background:#3b82f6}.g-female{background:#ec4899}.g-other{background:#8b5cf6}.g-x{background:var(--mut)}
 .chip.gsel.on{color:#fff}.chip.gsel.on[data-jg=male],.chip.gsel.on[data-pgen=male],.chip.gsel.on[data-m='cpg:male']{background:#3b82f6}.chip.gsel.on[data-jg=female],.chip.gsel.on[data-pgen=female],.chip.gsel.on[data-m='cpg:female']{background:#ec4899}.chip.gsel.on[data-jg=other],.chip.gsel.on[data-pgen=other],.chip.gsel.on[data-m='cpg:other']{background:#8b5cf6}
 .empty svg{width:56px;height:56px;fill:var(--mut);opacity:.6}
+.randbar{display:flex;align-items:center;gap:8px;justify-content:space-between;background:linear-gradient(90deg,#7b2ff7,#ff4fa0);color:#fff;padding:6px 8px 6px 14px;font-size:13px;font-weight:600}
+.randbar button{background:#fff;color:#7b2ff7;font-weight:700;min-height:32px;padding:0 14px;font-size:13px}
 </style>
 </head>
 <body>
@@ -450,9 +452,9 @@ const PTS={points:0,today:0,cap:100,day:null,last_spin:null},OWN=new Set();
 const utcToday=()=>new Date().toISOString().slice(0,10);
 const spunToday=()=>PTS.last_spin===utcToday();
 const HOWTO=`<h2>How Pehchaan works</h2><ol class="small" style="margin:0;padding-left:20px;display:grid;gap:4px">
-  <li>Join with a nickname and avatar. No real name or photo on show.</li><li>Find a live match or add people who are online.</li>
+  <li>Join with a nickname and avatar. No real name or photo on show.</li><li>Everything is free. Tap 🎲 Random chat or 💬 Chat on anyone online. No requests, no limits.</li>
   <li>Chat, send voice notes and play games to earn points.</li><li>At 80 points you can ask to share photos. They open only if you both say yes.</li>
-  <li>Audio call any friend. Video calls open after you both share photos.</li><li>Play quick games in the Play tab to earn ⭐ points, and unlock sticker packs for chat.</li><li>Answer the 36 Get Closer questions together. Your answers open only when both of you answer.</li><li>Mark a secret crush. They find out only if they choose you too.</li><li>Join group Rooms to talk with everyone online, day or night.</li><li>Invite friends with your link: you get 50 ⭐ for each friend who joins.</li><li>Coins buy gifts, boosts and super requests. Premium gives unlimited matches and a daily free boost.</li><li>Report or block anyone who makes you uncomfortable. 18+ only.</li></ol><div class="dlg"><button data-m="no">OK</button></div>`;
+  <li>Audio call any friend. Video calls open after you both share photos.</li><li>All stickers and gifts are free. Play quick games for fun.</li><li>Answer the 36 Get Closer questions together. Your answers open only when both of you answer.</li><li>Mark a secret crush. They find out only if they choose you too.</li><li>Join group Rooms to talk with everyone online, day or night.</li><li>Invite friends with your link so more people are online to talk to.</li><li>Report or block anyone who makes you uncomfortable. 18+ only.</li></ol><div class="dlg"><button data-m="no">OK</button></div>`;
 const isPrem=()=>WALLET.premium_until&&Date.parse(WALLET.premium_until)>Date.now();
 const crown=u=>u&&u.premium?' 👑':'';
 let livePeers=[],DAILY={mine:null,counts:[],same:[]},presCh=null,pairCh=null,draftPhoto=null,lastTyping=0;
@@ -489,7 +491,7 @@ function render(){
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room');
  if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='closer'?'Get Closer 💞':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
-  const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':'back'}" aria-label="Back">${sv('back')}</button>`:''}<h1 class="${!uid||(!S.view&&S.tab==='chats')?'':'pl'}">${title}</h1>${uid?`<button class="coinchip" id="coinchip" data-a="store">${isPrem()?'👑 ':''}⭐ ${PTS.points} · 🪙 ${WALLET.coins}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
+  const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':'back'}" aria-label="Back">${sv('back')}</button>`:''}<h1 class="${!uid||(!S.view&&S.tab==='chats')?'':'pl'}">${title}</h1>${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  let h;
  if(!uid)h=vJoin();
@@ -525,7 +527,7 @@ function vJoin(){const ok=joinOk(),ay=ageOf(ME.dob);
   ${S.err?`<p class="small" style="color:var(--co)">${esc(S.err)}</p>`:''}</div>`}
 
 function personRow(o,extra){const u=LIVE[o]||{},st=u.st,on=online(o);
- const btn=st==='friend'?`<button class="btn te sm" data-chat="${esc(o)}">Chat</button>`:st==='in'?`<button class="btn te sm" data-acc="${esc(o)}">Accept</button>`:st==='sent'?`<button class="ghost sm" disabled>Sent…</button>`:`<div style="display:grid;gap:4px"><button class="btn sm" data-add="${esc(o)}">Add</button><button class="ghost sm" data-super="${esc(o)}">⭐ Super · 20🪙</button></div>`;
+ const btn=st==='friend'?`<button class="btn te sm" data-chat="${esc(o)}">💬 Chat</button>`:`<button class="btn sm" data-sc="${esc(o)}">💬 Chat</button>`;
  const tags=[u.boost>Date.now()?'<span class="tag">🚀 Boosted</span>':'',st==='in'&&u.super?'<span class="tag">⭐ Super request</span>':''].join(' ');extra=[extra,tags].filter(x=>x&&x.trim()).join(' ');
  return `<div class="it">${avh(o,u.av,'',on)}<div class="pi"><b>${esc(u.nick||'Player')}${crown(u)}${gtag(u)}</b>
   <span class="small">${esc([u.mood,(u.ints||[]).join(', ')].filter(Boolean).join(' · ')||'New here')}</span>${extra?`<span>${extra}</span>`:''}</div>${btn}</div>`}
@@ -537,9 +539,9 @@ function dailyCard(){const [q,opts]=DQ[dayIndex()%DQ.length],mine=DAILY.mine,tot
 
 function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(o)&&gWanted(o)),inc=incoming();
  const same=new Set(DAILY.same);
- return `<div class="card hero"><h2>Find a live match</h2><span>Meet a real person who is online right now. ${others.length?`<b>${others.length} online</b>`:''}</span><button class="btn" data-a="find">💘 Find a match${isPrem()?'':` <span style="font-weight:600">(${Math.max(0,FREE_MATCHES-matchesToday())} free left today)</span>`}</button>
-  <button class="btn" data-a="boost" style="background:rgb(255 255 255/.2);color:#fff">${myBoost()?'🚀 Boosted until '+new Date(myBoost()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'🚀 Boost me to the top · '+(isPrem()&&WALLET.last_free_boost!==today()?'free today':'50🪙')}</button></div>
-  ${inc.length?`<div class="card"><h2>Friend requests 💌</h2><div class="list">${inc.map(o=>personRow(o)).join('')}</div></div>`:''}
+ return `<div class="card hero"><h2>100% free chat 💬</h2><span>No limits, no requests. Talk to anyone online right now. ${others.length?`<b>${others.length} online</b>`:''}</span><button class="btn" data-a="random">🎲 Random chat · talk to a stranger now</button><button class="btn" data-a="find" style="background:rgb(255 255 255/.2);color:#fff">💘 Find a match</button>
+  <button class="btn" data-a="boost" style="background:rgb(255 255 255/.2);color:#fff">${myBoost()?'🚀 Boosted until '+new Date(myBoost()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'🚀 Boost me to the top · free'}</button></div>
+  ${inc.length?`<div class="card"><h2>Want to talk to you 💌</h2><div class="list">${inc.map(o=>personRow(o)).join('')}</div></div>`:''}
   ${dailyCard()}
   <div class="card"><h2>Online now <span class="small">(${others.length})</span></h2><div class="row"><span class="small" style="align-self:center">Show:</span>${[['all','Everyone'],['female','♀ Women'],['male','♂ Men']].map(([k,l])=>`<button class="chip ${gpref()===k?'on':''}" data-gp="${k}">${l}</button>`).join('')}</div>
    ${others.length?`<div class="list">${others.sort((a,b)=>((((LIVE[b]||{}).boost>Date.now())*2+same.has(b))-(((LIVE[a]||{}).boost>Date.now())*2+same.has(a)))).map(o=>personRow(o,same.has(o)?'<span class="tag">Same answer today</span>':'')).join('')}</div>`:'<div class="empty">No one else is online right now.<br>Share the app with friends!</div>'}
@@ -548,10 +550,10 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
 function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=incoming().length,ut=unreadTotal();
  const all=friends().filter(listed).sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;
  if(q)f=f.filter(o=>((LIVE[o]||{}).nick||'').toLowerCase().includes(q));if(fl==='unread')f=f.filter(o=>(SUM[o]||{}).unread);if(fl==='online')f=f.filter(online);
- const fab=`<button class="fab" data-a="find" aria-label="Find a new match">${sv('addchat')}</button>`;
+ const fab=`<button class="fab" data-a="random" aria-label="Random chat">${sv('addchat')}</button>`;
  const head=`<div class="srch">${sv('search')}<input id="csearch" placeholder="Search" value="${esc(S.q||'')}" autocomplete="off" aria-label="Search chats"></div>
   <div class="filt">${[['all','All'],['unread','Unread'+(ut?' '+ut:'')],['online','Online']].map(([k,l])=>`<button class="chip ${fl===k?'on':''}" data-filt="${k}">${l}</button>`).join('')}${inc?`<button class="chip on" data-tab="discover">💌 Requests ${inc}</button>`:''}</div>`;
- if(!all.length)return `<div class="clist">${head}${pushBanner()}<div class="empty">${sv('chat')}<b style="color:var(--ink);font-size:17px">No chats yet</b><span>Find a live match or add someone who is online.</span><button class="btn sm" data-a="find">💘 Find a match</button></div></div>${fab}`;
+ if(!all.length)return `<div class="clist">${head}${pushBanner()}<div class="empty">${sv('chat')}<b style="color:var(--ink);font-size:17px">No chats yet</b><span>Tap below and start talking to someone online. It's free!</span><button class="btn sm" data-a="random">🎲 Random chat</button></div></div>${fab}`;
  const nb=pushBanner()+(isNight()?`<button class="nightban" data-room="night"><b>🌙</b><span><strong>Can't sleep?</strong>${roomHere('night')?roomHere('night')+' awake in Night Owls · ':''}${livePeers.length+1} online · tap to join</span></button>`:'');
  return `<div class="clist">${head}${nb}${f.map(o=>{const u=LIVE[o]||{},s=SUM[o]||{},k=streak(o),ty=(TYPING[o]||0)>Date.now();
   const pv=ty?'<span class="typing">typing…</span>':s.del?`${sv('block')}<i>${s.mine?'You deleted this message':'This message was deleted'}</i>`:s.last?`${s.mine?sv(s.lseen?'dcheck':'check',s.lseen?'seen':''):''}${esc(s.last)}`:'Say hi! 👋';
@@ -559,15 +561,15 @@ function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=in
    <div class="bot"><span class="prev"${trMsgs()?"":" translate=\"no\""}>${pv}</span><span class="meta">${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}</div>${fab}`}
 
 function earnCard(){const sp=spunToday();
- return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Earn ⭐ points</h2><b class="ptsb">⭐ ${PTS.points}</b></div>
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Quick games ⭐</h2><b class="ptsb">⭐ ${PTS.points}</b></div>
   <div class="games3"><button class="gtile" data-mg="tap"><b>💘</b>Heart Tap<span>20 sec · up to 10 ⭐</span></button><button class="gtile" data-mg="mem"><b>🧠</b>Love Memory<span>match pairs · 10 ⭐</span></button><button class="gtile" data-mg="spin"><b>🎡</b>Daily Spin<span>${sp?'used · back tomorrow':'free 5–30 ⭐'}</span></button></div>
-  <div class="meter"><i style="width:${Math.min(PTS.today/PTS.cap*100,100)}%"></i></div><span class="small">Today ${PTS.today}/${PTS.cap} ⭐ from games. Spend points on sticker packs for chat.</span></div>`}
-function packsCard(){return `<div class="card"><h2>Sticker packs</h2><div class="list">${Object.entries(PACKS).map(([k,p])=>`<div class="it"><div class="stkc mini s-${k}"><b>${p.icon}</b></div><div class="pi"><b>${p.name}</b><span class="small">${p.items.map(x=>x[1]).join(' ')}</span></div>${k==='love'||OWN.has(k)?'<span class="tag">✓ Yours</span>':`<button class="btn sm" data-unl="${k}">🔓 ${p.cost} ⭐</button>`}</div>`).join('')}</div></div>`}
-function stkSheet(){const pk=S.stkPack||'love',P0=PACKS[pk],own=pk==='love'||OWN.has(pk);
- return `<div class="stabs">${Object.entries(PACKS).map(([k,p])=>`<button class="chip ${k===pk?'on':''}" data-m="sp:${k}">${p.icon} ${p.name}${k!=='love'&&!OWN.has(k)?' 🔒':''}</button>`).join('')}</div>
+  <div class="meter"><i style="width:${Math.min(PTS.today/PTS.cap*100,100)}%"></i></div><span class="small">Play for fun and collect stars. Today ${PTS.today}/${PTS.cap} ⭐</span></div>`}
+function packsCard(){return `<div class="card"><h2>Sticker packs</h2><div class="list">${Object.entries(PACKS).map(([k,p])=>`<div class="it"><div class="stkc mini s-${k}"><b>${p.icon}</b></div><div class="pi"><b>${p.name}</b><span class="small">${p.items.map(x=>x[1]).join(' ')}</span></div><span class="tag">✓ Free</span></div>`).join('')}</div></div>`}
+function stkSheet(){const pk=S.stkPack||'love',P0=PACKS[pk],own=true;
+ return `<div class="stabs">${Object.entries(PACKS).map(([k,p])=>`<button class="chip ${k===pk?'on':''}" data-m="sp:${k}">${p.icon} ${p.name}</button>`).join('')}</div>
   <div class="sgrid ${own?'':'locked'}">${P0.items.map(([id,e,t])=>`<button class="stkc s-${pk}" data-m="${own?'ss:'+id:'nolock'}" aria-label="${esc(t)} sticker"><b>${e}</b><span>${esc(t)}</span></button>`).join('')}</div>
   ${own?'':`<button class="btn" data-m="unl:${pk}">🔓 Unlock ${P0.name} for ${P0.cost} ⭐</button>`}
-  <div class="dlg" style="justify-content:space-between;align-items:center"><span class="small">You have ⭐ ${PTS.points}</span><button data-m="earn">Earn points</button></div>`}
+  <div class="dlg" style="justify-content:space-between;align-items:center"><span class="small">All stickers are free 🎉</span><button data-m="no">Close</button></div>`}
 function vCloser(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},A=ca(o),q=Math.max(0,Math.min(S.cq||0,35)),L=Math.floor(q/12),un=cUnlocked(o,L),mine=A.me[q],their=A.them[q],cb=cBoth(o);
  const lv=CLV.map(([n,e],i)=>`<button class="${i===L?'on':''}" data-cq="${cUnlocked(o,i)?i*12:-1}">${e} ${cUnlocked(o,i)?'':'🔒'}<span>${n}</span><span class="small">${cLevelBoth(o,i)}/12</span></button>`).join('');
  let body;
@@ -608,7 +610,7 @@ function vProfile(){
   <div><div class="small">Avatar</div><div class="row">${AV.map(a=>`<button class="av ${ME.av===a?'on':''}" data-pav="${a}" aria-label="avatar ${a}">${a}</button>`).join('')}</div></div>
   <div><div class="small">Interests (up to 3)</div><div class="row">${INT.map(t=>`<button class="chip ${ME.ints.includes(t)?'on':''}" data-pint="${t}">${t}</button>`).join('')}</div></div>
   <button class="btn" data-a="saveprof">Save profile</button></div>
- <div class="card plan"><h2>${isPrem()?'👑 You are Premium':'👑 Go Premium'}</h2><span class="small">${isPrem()?'Until '+esc(new Date(WALLET.premium_until).toLocaleDateString())+' · ':''}🪙 ${WALLET.coins} coins</span><button class="btn" data-a="store">Open Store</button></div>
+
  <div class="card"><h2>Privacy</h2>
   <div class="sw"><span><b>🌐 App language</b><br><span class="small" translate="no">${esc(langName(curLang()))}</span></span><button class="ghost sm" data-a="langs">Change</button></div>
   <div class="sw"><span><b>🔔 Message notifications</b><br><span class="small">${({granted:'On. Alerts come when the app is closed.',denied:'Blocked. Allow notifications for Pehchaan in your phone settings.',default:'Off',ios:'On iPhone, add Pehchaan to your Home Screen first.',no:'Not supported in this browser.'})[pushState()]}</span></span>${pushState()==='default'?'<button class="btn sm" data-a="pushon">Turn on</button>':pushState()==='granted'?'<span class="tag">✓ On</span>':''}</div>
@@ -655,7 +657,8 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  const bar=!fr?`<div class="pbox" style="margin:8px"><b>You are no longer connected</b><span class="small">You can't message ${esc(u.nick)} now.</span><button class="ghost" data-a="back">Back</button></div>`:
   REC&&REC.kind==='note'?`<div class="ch-bar"><div class="rec"><i></i>${REC.sec}s<span style="flex:1"></span><button type="button" class="ib" data-a="reccancel" aria-label="Cancel recording">${sv('trash')}</button></div><button type="button" class="go" data-a="recstop" aria-label="Send voice note">${sv('send')}</button></div>`:
   (isNight()?`<div class="qchips">${NIGHTQ.map(q=>`<button class="chip" data-qs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="chip" data-a="recnote">🎙️ Goodnight voice note</button></div>`:'')+`<form class="ch-bar" id="csend"><div class="inp"><button type="button" class="ib" data-a="stk" aria-label="Stickers">${sv('mood')}</button><input id="cmsg" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib" data-a="gift" aria-label="Send a gift">${sv('gift')}</button><button type="button" class="ib" data-a="games" aria-label="Play a game">${sv('game')}</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
- return `<div class="chatv">${top}${sel.size?'':strip}${info}<div class="msgs" id="msgs"${trMsgs()?"":" translate=\"no\""}>${body}</div>${bar}</div>`}
+ const rb=S.rand===o&&!sel.size?`<div class="randbar"><span>🎲 Random chat with a stranger. Be nice!</span><button data-a="rnext">Next ⏭</button></div>`:'';
+ return `<div class="chatv">${top}${rb}${sel.size?'':strip}${info}<div class="msgs" id="msgs"${trMsgs()?"":" translate=\"no\""}>${body}</div>${bar}</div>`}
 
 function vGame(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},g=S.lg,L=g==='tot'?Q.map(x=>[x[0]+' or '+x[1]+'?',x]):RQ,n=L.length,q=Math.min(S.lq,n-1),[title,opts]=L[q],A=ga(o),mine=A.me[g][q],their=A.them[g][q],both=mine&&their;
  const lbl=r=>r.answer===-1?'“'+r.own_text+'”':opts[r.answer];
@@ -673,7 +676,7 @@ function vMatch(){if(S.matching)return `<div class="card" style="text-align:cent
  return `<div class="card" style="text-align:center"><h2>It's a live match! 🟢</h2><div class="pair burst"><span>${esc(ME.av)}</span><span style="font-size:30px">❤️</span><span>${esc(okAv(u.av))}</span></div>
   <p><b>${esc(ME.nick)}</b> and <b>${esc(u.nick)}</b>${gtag(u)}<br><span class="small">${sh.length?'You both like '+esc(sh.join(', ')):'A real person online right now'}${u.mood?' · '+esc(u.mood):''}</span></p>
   ${u.bio?`<p class="small">“${esc(u.bio)}”</p>`:''}${u.voice?`<button class="ghost" data-play="${esc(o)}">▶ Hear their voice intro</button>`:''}
-  ${st==='friend'?`<button class="btn te" data-chat="${esc(o)}">Chat now</button>`:st==='in'?`<button class="btn te" data-acc="${esc(o)}">Accept their request</button>`:st==='sent'?`<button class="ghost" disabled>Request sent… waiting</button>`:`<button class="btn" data-add="${esc(o)}">💌 Send friend request</button>`}
+  <button class="btn" data-${st==='friend'?'chat':'sc'}="${esc(o)}">💬 Chat now</button>
   <div class="acts"><button class="ghost" data-a="find">🔄 Another</button><button class="ghost" data-a="back">Back</button></div></div>`}
 
 function matchesToday(){return (ls.get('pehchaan.m.'+today())||0)}
@@ -696,7 +699,7 @@ async function onReq(r){const x=applyReqRow(r);if(!x)return;await profilesFor([x
  if(x.st==='in'&&x.prev!=='in')toast((r.is_super?'⭐ SUPER request from ':'💌 Friend request from ')+n,()=>{S.view=null;S.tab='discover';render()});
  if(x.st==='friend'&&x.prev==='sent'){toast('🤝 '+n+' accepted your request!',()=>openChat(x.o));confetti()}
  render()}
-function track(){if(!presCh)return;if(ME.show)presCh.track({nick:ME.nick,av:ME.av,ints:ME.ints.slice(0,3),mood:ME.mood||'',room:S.view==='room'?S.room:''}).catch(()=>{});else presCh.untrack().catch(()=>{})}
+function track(){if(!presCh)return;if(ME.show)presCh.track({nick:ME.nick,av:ME.av,ints:ME.ints.slice(0,3),mood:ME.mood||'',room:S.view==='room'?S.room:'',lk:S.lookingRandom?1:0}).catch(()=>{});else presCh.untrack().catch(()=>{})}
 async function start(){
  if(!window.supabase){app.innerHTML='<div class="card"><h2>Cannot connect</h2><p class="small">Check your internet and reload.</p></div>';return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);
@@ -713,7 +716,7 @@ async function join(){S.err='';render();
   uid=session.user.id;ls.del('pehchaan.draft');if(draftPhoto){await uploadPhoto(draftPhoto);draftPhoto=null}
   try{const {data:pf}=await sb.from('profiles').select('ref_code').eq('id',uid).single();if(pf&&pf.ref_code)ME.ref=String(pf.ref_code)}catch(_){}
   const rc=ls.get('pehchaan.ref');if(rc){ls.del('pehchaan.ref');sb.rpc('claim_referral',{p_code:rc}).then(r=>{if(!r.error){confetti();toast('🎁 Welcome gift: +20 ⭐ for joining with a friend\'s link!');sync(true)}})}
-  await goLive();S.tab='discover';render();setTimeout(findMatch,300)}
+  await goLive();S.tab='discover';render()}
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
  presCh=sb.channel('online',{config:{presence:{key:uid}}});
@@ -787,7 +790,7 @@ function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)retur
   .on('broadcast',{event:'del'},m=>{const x=m.payload||{};if(x.from!==o||!Array.isArray(x.ids))return;(LMSG[o]||[]).forEach(r=>{if(x.ids.includes(+r[2])&&r[0]==='a'){r[1]='';r[4]='deleted';r[5]=null}});render();sync(true)})
   .on('broadcast',{event:'typing'},m=>{if((m.payload||{}).from!==o)return;TYPING[o]=Date.now()+3000;render();setTimeout(render,3100)}).subscribe()}
 function sendTyping(){if(!pairCh||Date.now()-lastTyping<2000)return;lastTyping=Date.now();pairCh.send({type:'broadcast',event:'typing',payload:{from:uid}}).catch(()=>{})}
-async function openChat(o){S.view='chat';S.lp=o;S.sel=new Set();S.info=false;render();joinPair(o);await profilesFor([o],true);LMSG[o]=LMSG[o]||[];await sync(true);if(SUM[o])SUM[o].unread=0;markSeen(o);render()}
+async function openChat(o){if(S.rand&&S.rand!==o)S.rand=null;S.view='chat';S.lp=o;S.sel=new Set();S.info=false;render();joinPair(o);await profilesFor([o],true);LMSG[o]=LMSG[o]||[];await sync(true);if(SUM[o])SUM[o].unread=0;markSeen(o);render()}
 async function sendMsg(o,body,kind,path){const row={sender_id:uid,receiver_id:o,body,kind:kind||'text',media_path:path||null};
  const {data,error}=await sb.from('messages').insert(row).select('id,created_at').single();if(error)throw error;
  (LMSG[o]=LMSG[o]||[]).push(['b',body,data.id,false,row.kind,row.media_path,data.created_at]);
@@ -848,8 +851,7 @@ async function sendSticker(id){closeModal();const {error}=await sb.rpc('send_sti
  if(error){toast(/pack_locked/.test(error.message)?'Unlock this pack first':'Could not send: '+error.message);return}
  if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});await sync(true)}
 function inviteCard(){const n=REFN||0;
- return `<div class="card love"><h2>🎁 Invite friends, win rewards</h2><span class="small">Each friend who joins with your link: <b>+50 ⭐ for you</b> and +20 ⭐ for them.</span>
-  <div class="miles"><div class="${n>=1?'done':''}">1 friend<br>+50 ⭐</div><div class="${n>=3?'done':''}">3 friends<br>🔥 Spicy pack</div><div class="${n>=5?'done':''}">5 friends<br>👑 7 days Premium</div></div>
+ return `<div class="card love"><h2>📤 Invite your friends</h2><span class="small">Pehchaan is 100% free. More friends online means more people to talk to, day and night! Each friend who joins with your link also gives you +50 ⭐.</span>
   <span class="small">${n?`${n} ${n===1?'friend has':'friends have'} joined with your link 💪`:'No one yet. Be the first to bring your friends!'}</span><button class="btn" data-a="invite">📤 Share my invite link</button></div>`}
 async function shareCard(o){const u=LIVE[o]||{nick:'Friend',av:'🙂'},b=bond(o),c=compat(o),mu=MUTUAL.has(o);
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1080;const g=cv.getContext('2d');
@@ -861,7 +863,7 @@ async function shareCard(o){const u=LIVE[o]||{nick:'Friend',av:'🙂'},b=bond(o)
  g.font='600 52px system-ui,sans-serif';g.fillText(`${b.em} ${b.name}${c?' · '+c.pct+'% match':''}`,540,730);
  if(mu){g.font='600 44px system-ui,sans-serif';g.fillText("It's a mutual crush! 💘",540,810)}
  g.font='42px system-ui,sans-serif';g.fillStyle='rgba(255,255,255,.92)';g.fillText('Talk first. Face later.',540,950);g.fillText('Find yours on Pehchaan 👉',540,1010);
- const text=`I found my ${b.name.toLowerCase()} on Pehchaan 💞 Talk first, see faces later. Join with my link and get 20 ⭐ free: ${refLink()}`;
+ const text=`I found my ${b.name.toLowerCase()} on Pehchaan 💞 100% free chat, talk first and see faces later: ${refLink()}`;
  const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));const file=new File([blob],'pehchaan-love-card.png',{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pehchaan-love-card.png';a.click();try{await navigator.clipboard.writeText(text);toast('Card saved. Invite text copied!')}catch(_){toast('Card saved')}}
@@ -887,21 +889,33 @@ function openRoom(r){S.view='room';S.room=r;track();if(roomCh)sb.removeChannel(r
 function leaveRoom(){if(roomCh){sb.removeChannel(roomCh);roomCh=null}S.view=null;S.tab='rooms';track();render()}
 function whoSheet(o){const m=(RM[S.room]||[]).slice().reverse().find(x=>x.user_id===o)||{},u=LIVE[o]||{},st=u.st;
  modal(`<div style="display:flex;gap:12px;align-items:center">${avh(o,m.avatar||u.av,'lg',online(o))}<div><h2>${esc(m.nick||u.nick||'Someone')}${gtag(u)}</h2><span class="small">${esc(u.mood||'From the room')}</span></div></div>
-  <div class="menu">${st==='friend'?`<button data-m="rchat" data-o="${esc(o)}">💬 Open chat</button>`:st==='sent'?'<button disabled>💌 Friend request sent</button>':st==='in'?`<button data-m="racc" data-o="${esc(o)}">🤝 Accept their friend request</button>`:`<button data-m="radd" data-o="${esc(o)}">💌 Send friend request</button>`}<button data-m="rblock" data-o="${esc(o)}" style="color:var(--red)">🚫 Block and report</button><button data-m="no">Close</button></div>`,'bot')}
+  <div class="menu">${st==='friend'?`<button data-m="rchat" data-o="${esc(o)}">💬 Open chat</button>`:st==='in'?`<button data-m="racc" data-o="${esc(o)}">💬 Chat with them</button>`:`<button data-m="radd" data-o="${esc(o)}">💬 Chat with them</button>`}<button data-m="rblock" data-o="${esc(o)}" style="color:var(--red)">🚫 Block and report</button><button data-m="no">Close</button></div>`,'bot')}
 // ---------- truth or dare ----------
 function deckSheet(){const k=S.deck||'truth',[e,t,L]=DECKS[k],i=(S.card||0)%L.length;
  return `<div class="stabs">${Object.entries(DECKS).map(([kk,[ee,tt]])=>`<button class="chip ${kk===k?'on':''}" data-m="dk:${kk}">${ee} ${tt==='LATE-NIGHT SECRET'?'Secrets':tt[0]+tt.slice(1).toLowerCase()}</button>`).join('')}</div>
   <div class="deck d-${k}"><small>${e} ${t}</small><p>${esc(L[i])}</p></div>
   <div class="acts"><button class="ghost" data-m="dshuf">🔀 Another</button><button class="btn" data-m="dsend">Send to ${esc((LIVE[S.lp]||{}).nick||'friend')}</button></div>`}
-function invite(){const t='Come talk to me on Pehchaan 💞 The dating game where you talk first and see faces later. Join with my link and get 20 ⭐ free: '+refLink();
+function invite(){const t='Come talk to me on Pehchaan 💞 100% free chat. Talk first, see faces later: '+refLink();
  if(navigator.share)navigator.share({title:'Pehchaan',text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t).then(()=>toast('Invite link copied'))}catch(_){toast(t)}}}
+async function startChat(o,rand){const {data,error}=await sb.rpc('start_chat',{p_to:o});
+ if(error){toast(/blocked/.test(error.message)?'You can not chat with this person':/slow_down/.test(error.message)?'Too many new chats. Try again in a while.':'Could not start chat: '+error.message);return false}
+ REQ[o]=data;LIVE[o]=Object.assign(LIVE[o]||{nick:'Player',av:'🙂'},{st:'friend'});if(HIDC[o]){delete HIDC[o];ls.set('pehchaan.hidc',HIDC)}
+ S.rand=rand?o:null;await profilesFor([o],true).catch(()=>{});openChat(o);return true}
+async function randomChat(){S.view='match';S.matching=true;S.lp=null;S.lookingRandom=true;track();render();
+ const tried=new Set(ls.get('pehchaan.rtried')||[]);if(S.rand)tried.add(S.rand);
+ const pick=()=>{let c=livePeers.filter(x=>!BLOCKED.has(x.id)&&gWanted(x.id)&&x.id!==S.rand);if(!c.length)return null;
+  const fresh=c.filter(x=>!tried.has(x.id)&&(LIVE[x.id]||{}).st!=='friend');if(fresh.length)c=fresh;
+  const sc=x=>(x.p.lk?5:0)+((LIVE[x.id]||{}).ints||[]).filter(i=>ME.ints.includes(i)).length+Math.random()*2;return c.sort((a,b)=>sc(b)-sc(a))[0].id};
+ let o=null;for(let i=0;i<8&&!o;i++){o=pick();if(!o)await new Promise(r=>setTimeout(r,600))}
+ S.lookingRandom=false;track();if(S.view!=='match')return;S.matching=false;
+ if(!o){S.lp=null;render();return}tried.add(o);ls.set('pehchaan.rtried',[...tried].slice(-50));confetti();await startChat(o,true)}
 async function addFriend(o){if((LIVE[o]||{}).st==='in')return acceptFriend(o);const {data,error}=await sb.from('friend_requests').insert({from_id:uid,to_id:o}).select().single();if(error)throw error;applyReqRow(data);render()}
 async function acceptFriend(o){if(HIDC[o]){delete HIDC[o];ls.set('pehchaan.hidc',HIDC)}const {data,error}=await sb.from('friend_requests').update({status:'accepted'}).eq('id',REQ[o]).select().single();if(error)throw error;applyReqRow(data);confetti();render()}
 async function answerGame(o,g,q,ans,txt){const {data,error}=await sb.from('game_answers').insert({user_id:uid,other_id:o,game:g,q,answer:ans,own_text:txt||null}).select().single();if(error)throw error;addAnswer(data);render()}
 async function blockUser(o,reason){await sb.from('reports').insert({reporter_id:uid,reported_id:o,reason});await sb.from('blocks').insert({blocker_id:uid,blocked_id:o});
  if(REQ[o])await sb.from('friend_requests').delete().eq('id',REQ[o]);await sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',o);
  BLOCKED.add(o);delete REQ[o];if(LIVE[o])LIVE[o].st=null;CONS.delete(uid+'>'+o)}
-async function findMatch(){if(!isPrem()&&matchesToday()>=FREE_MATCHES){modal(`<h2>Out of free matches today</h2><p class="small">Free users get ${FREE_MATCHES} live matches a day. Premium gets unlimited matches, a free daily boost and a 👑 badge.</p><div class="acts"><button class="ghost" data-m="invite">📤 Invite · +50 ⭐</button><button class="btn" data-m="store">👑 See Premium</button></div>`);return}
+async function findMatch(){if(false){modal(`<h2>Out of free matches today</h2><p class="small">Free users get ${FREE_MATCHES} live matches a day. Premium gets unlimited matches, a free daily boost and a 👑 badge.</p><div class="acts"><button class="ghost" data-m="invite">📤 Invite · +50 ⭐</button><button class="btn" data-m="store">👑 See Premium</button></div>`);return}
  ls.set('pehchaan.m.'+today(),matchesToday()+1);S.view='match';S.matching=true;S.lp=null;render();
  const pick=()=>{const c=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(o)&&gWanted(o)&&(LIVE[o]||{}).st!=='friend'&&o!==S.prev);if(!c.length)return null;
   const same=new Set(DAILY.same),sc=o=>((LIVE[o]||{}).ints||[]).filter(x=>ME.ints.includes(x)).length+(same.has(o)?2:0)+(((LIVE[o]||{}).boost||0)>Date.now()?3:0)+Math.random();return c.sort((a,b)=>sc(b)-sc(a))[0]};
@@ -952,8 +966,8 @@ async function buy(product){toast('Opening payment…');
 function rpcErr(e){const m=(e&&e.message)||'';return /not_enough_coins/.test(m)?'not_enough':m}
 function needCoins(){modal(`<h2>Not enough coins 🪙</h2><p class="small">You have ${WALLET.coins} coins. Get more in the Store.</p><div class="acts"><button class="ghost" data-m="no">Later</button><button class="btn" data-m="store">🪙 Open Store</button></div>`)}
 async function sendGift(k){closeModal();const {error}=await sb.rpc('send_gift',{p_to:S.lp,p_gift:k});
- if(error){rpcErr(error)==='not_enough'?needCoins():toast('Could not send gift: '+error.message);return}
- const g=GIFTS.find(x=>x[0]===k);WALLET.coins-=g[3];confetti();if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});await sync(true)}
+ if(error){toast(/slow_down/.test(error.message)?'Slow down a little 🙂':'Could not send gift: '+error.message);return}
+ confetti();if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});await sync(true)}
 async function boostMe(){if(myBoost()){toast('You are already boosted 🚀');return}const {data,error}=await sb.rpc('boost_profile');
  if(error){rpcErr(error)==='not_enough'?needCoins():toast('Could not boost: '+error.message);return}ME.boost_until=data;confetti();toast('🚀 You are at the top of Discover for 30 minutes!');await sync(true)}
 async function superReq(o){const {error}=await sb.rpc('super_request',{p_to:o});
@@ -1054,6 +1068,7 @@ $('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#call')||b.closest('#mod')||b.closest('#dd'))return;if(b.type==='submit'&&b.closest('form'))return;const d=b.dataset;
  if(d.tab){S.tab=d.tab;S.view=null;render();window.scrollTo(0,0);return}
  if(d.filt){S.filt=d.filt;render();return}
+ if(d.sc){b.disabled=true;startChat(d.sc).finally(()=>{b.disabled=false});return}
  if(d.jg){ME.gender=d.jg;saveDraft();render();return}
  if(d.pgen){ME.gender=d.pgen;render();return}
  if(d.gp){ls.set('pehchaan.gp'+'ref',d.gp);render();return}
@@ -1085,9 +1100,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='find')findMatch();
  if(a==='store'){S.prevView=S.view;S.view='store';render();window.scrollTo(0,0);return}
  if(a==='boost'){b.disabled=true;boostMe().finally(render);return}
- if(a==='gift'){modal(`<h2>Send a gift</h2><p class="small">You have 🪙 ${WALLET.coins} coins</p><div class="gifts">${GIFTS.map(([k,e,n,c])=>`<button data-m="g:${k}"><span>${e}</span>${n}<span class="small">${c} 🪙</span></button>`).join('')}</div><div class="dlg"><button data-m="store">Get coins</button><button data-m="no">Cancel</button></div>`,'bot');return}
+ if(a==='gift'){modal(`<h2>Send a gift 🎁</h2><p class="small">All gifts are free</p><div class="gifts">${GIFTS.map(([k,e,n])=>`<button data-m="g:${k}"><span>${e}</span>${n}<span class="small">Free</span></button>`).join('')}</div><div class="dlg"><button data-m="no">Cancel</button></div>`,'bot');return}
  if(a==='clback'){openChat(S.lp);return}
  if(a==='rback'){leaveRoom();return}
+ if(a==='random'||a==='rnext'){if(pairCh){sb.removeChannel(pairCh);pairCh=null}randomChat();return}
  if(a==='langs'){S.lq2='';S.lmode='app';modal(langSheet(),'bot');return}
  if(a==='pushon'){enablePush(true);return}
  if(a==='pushhide'){ls.set('pehchaan.pushhide',1);render();return}
@@ -1099,7 +1115,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='mgagain'){S.mg==='tap'?tapStart():memStart();return}
  if(a==='mgspin'){spinGo();return}
  if(a==='games'){modal(`<h2>Play with ${esc((LIVE[S.lp]||{}).nick)}</h2><div class="menu"><button data-m="tod">💋 Truth or Dare · late-night secrets</button><button data-m="closer">💞 Get Closer · 36 questions</button><button data-m="tot">🎮 This or That</button><button data-m="rq">💕 Romantic Q&amp;A</button></div>`,'bot');return}
- if(a==='menu'){dd([['langs',`🌐 Language: ${langName(curLang())}`],['night',`🌙 Night mode: ${({auto:'Auto',on:'On',off:'Off'})[ls.get('pehchaan.night')||'auto']}`],['store','🪙 Store & Premium'],['myprof','👤 Profile'],['invite','🔗 Invite friends'],['howto','❓ How Pehchaan works'],['privacy','🔒 Privacy policy']]);return}
+ if(a==='menu'){dd([['langs',`🌐 Language: ${langName(curLang())}`],['night',`🌙 Night mode: ${({auto:'Auto',on:'On',off:'Off'})[ls.get('pehchaan.night')||'auto']}`],['myprof','👤 Profile'],['invite','🔗 Invite friends'],['howto','❓ How Pehchaan works'],['privacy','🔒 Privacy policy']]);return}
  if(a==='info'){S.info=!S.info;render();return}
  if(a==='selx'){S.sel=new Set();render();return}
  if(a==='copy'){const m=(LMSG[S.lp]||[]).find(x=>String(x[2])===[...S.sel][0]);S.sel=new Set();render();if(m){try{navigator.clipboard.writeText(m[1]).then(()=>toast('Message copied'),()=>toast('Could not copy'))}catch(_){toast('Could not copy')}}return}
@@ -1151,8 +1167,8 @@ function act(m,b){const o=S.lp;
  if(m==='night'){const c=ls.get('pehchaan.night')||'auto',nx={auto:'on',on:'off',off:'auto'}[c];ls.set('pehchaan.night',nx);toast('🌙 Night mode: '+({auto:'Auto (10 PM to 5 AM)',on:'On',off:'Off'})[nx]);render();return}
  if(m==='mshare'){closeModal();shareCard(b.dataset.o);return}
  if(m==='rchat'){closeModal();if(roomCh){sb.removeChannel(roomCh);roomCh=null}openChat(b.dataset.o);track();return}
- if(m==='radd'){closeModal();addFriend(b.dataset.o).then(()=>toast('💌 Friend request sent'),er=>toast('Could not send: '+er.message));return}
- if(m==='racc'){closeModal();acceptFriend(b.dataset.o).catch(er=>toast('Could not accept: '+er.message));return}
+ if(m==='radd'){closeModal();if(roomCh){sb.removeChannel(roomCh);roomCh=null}startChat(b.dataset.o).then(()=>track());return}
+ if(m==='racc'){closeModal();if(roomCh){sb.removeChannel(roomCh);roomCh=null}startChat(b.dataset.o).then(()=>track());return}
  if(m==='rblock'){const x=b.dataset.o;closeModal();blockUser(x,'Blocked from a room').then(()=>{toast('🚫 Blocked. You will not see their messages.');render()},er=>toast('Could not block: '+er.message));return}
  if(m==='mchat'){closeModal();openChat(b.dataset.o);return}
  if(m==='myprof'){closeModal();S.view=null;S.tab='profile';render();window.scrollTo(0,0);return}
@@ -1177,7 +1193,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-1644';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-1734';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
