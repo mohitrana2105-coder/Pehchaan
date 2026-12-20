@@ -184,6 +184,31 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sw input{width:46px;height:26px;accent-color:var(--acd);flex:none}
 .sec{font-size:14px;font-weight:600;color:var(--gr)}
+.stkc{width:120px;height:120px;border-radius:24px;display:grid;place-items:center;align-content:center;gap:4px;color:#fff;padding:6px;min-height:0;text-align:center}
+.stkc b{font-size:52px;line-height:1}.stkc span{font-size:13px;font-weight:700;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+.s-love{background:linear-gradient(135deg,#ff8fab,#ff4d6d)}.s-flirty{background:linear-gradient(135deg,#c77dff,#ff6fb5)}.s-romance{background:linear-gradient(135deg,#ffafcc,#b388eb)}.s-hot{background:linear-gradient(135deg,#ff9e00,#e5243b)}
+.m.stk{background:none!important;box-shadow:none;padding:0}.m.stk .mt{float:none;display:flex;justify-content:flex-end;margin:3px 4px 0}
+.m.stk.sel .stkc{outline:3px solid var(--ac);outline-offset:2px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sgrid .stkc{width:100%;height:auto;aspect-ratio:1}.sgrid .stkc b{font-size:40px}
+.sgrid.locked .stkc{filter:grayscale(.5);opacity:.55}
+.stkc.mini{width:46px;height:46px;border-radius:14px;padding:0}.stkc.mini b{font-size:26px}
+.stabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.games3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gtile{background:var(--bg2);border-radius:16px;padding:12px 4px;display:grid;justify-items:center;gap:2px;font-weight:600;font-size:14px;text-align:center;min-height:0}
+.gtile b{font-size:32px;line-height:1.15}.gtile span{font-size:11px;color:var(--mut);font-weight:400}
+.ptsb{background:var(--pill);border-radius:999px;padding:2px 10px;font-size:14px}
+.mgh{display:flex;justify-content:space-between;font-size:18px}
+.tapa{position:relative;height:56dvh;border-radius:16px;background:var(--bg2);overflow:hidden;display:grid;touch-action:manipulation}
+.hrt{position:absolute;font-size:44px;font-style:normal;cursor:pointer;animation:pop .25s ease-out;-webkit-user-select:none;user-select:none;line-height:1;padding:6px}
+@keyframes pop{from{transform:scale(.3)}}
+.memg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(135deg,#00a884,#007a63);display:grid;place-items:center;font-style:normal;font-size:34px;cursor:pointer;transition:background .2s}
+.mc span{opacity:0;transition:opacity .2s}.mc.up{background:var(--bg2)}.mc.ok{background:var(--pill)}.mc.up span,.mc.ok span{opacity:1}
+.wheelw{position:relative;width:240px;height:240px;margin:14px auto 10px}
+.ptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;font-size:26px;color:var(--ink)}
+.wheel{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff8fab 0 60deg,#ffbe0b 60deg 120deg,#06d6a0 120deg 180deg,#4cc9f0 180deg 240deg,#9b5de5 240deg 300deg,#f15bb5 300deg 360deg);transition:transform 3.6s cubic-bezier(.17,.67,.21,1);box-shadow:0 0 0 6px var(--card),0 0 0 8px var(--line)}
+.wheel span{position:absolute;left:50%;top:50%;width:44px;margin:-12px 0 0 -22px;text-align:center;font-weight:800;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.4);font-size:18px}
+.mgres{display:grid;gap:6px;text-align:center;justify-items:center}.mgres b{font-size:18px}.mgres .acts{width:100%}
 </style>
 </head>
 <body>
@@ -262,6 +287,7 @@ addchat:'M22 4c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2L2 16c0 1.1.9 2 2 2h14l4 4-.
 block:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8z',
 check:'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
 dcheck:'M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z'};
+P.mood='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z';
 const sv=(k,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:''}><path d="${P[k]}"/></svg>`;
 const AVC=['#fde2e4','#d8f3dc','#fff1c1','#dfe7fd','#e8dff5','#ffe5d0','#d0f4f7'];
 function avh(id,av,cls,on){const c=AVC[[...String(id||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0)%AVC.length];return `<div class="av ${cls||''}" style="background:color-mix(in srgb,${c} 75%,var(--card))">${esc(okAv(av))}${on?'<i class="od"></i>':''}</div>`}
@@ -278,10 +304,19 @@ const WALLET={coins:0,premium_until:null,last_free_boost:null};
 const PRODUCTS=[['premium_month','👑 Premium','₹149','30 days + 100 coins'],['coins_100','🪙 100','₹49','coins'],['coins_300','🪙 300','₹129','coins · best value'],['coins_1000','🪙 1000','₹349','coins · save 29%']];
 const GIFTS=[['rose','🌹','Rose',10],['chocolate','🍫','Chocolate',20],['teddy','🧸','Teddy bear',50],['ring','💍','Ring',100]];
 const FREE_MATCHES=10;
+const PACKS={love:{name:'Love',icon:'💕',cost:0,items:[['l1','😘','Kiss kiss'],['l2','🥰','Crush on you'],['l3','💕','Miss you'],['l4','🤗','Big hug'],['l5','🌹','For you'],['l6','😍','Wow!']]},
+ flirty:{name:'Flirty',icon:'😉',cost:50,items:[['f1','😉','Hey you'],['f2','😏','I see you'],['f3','💋','Mwah!'],['f4','🫦','Tempting…'],['f5','🍷','Date tonight?'],['f6','😜','Catch me']]},
+ romance:{name:'Romance',icon:'💍',cost:100,items:[['r1','💍','Marry me?'],['r2','🌙','Good night'],['r3','☀️','Good morning'],['r4','💌','Love letter'],['r5','🧸','Cuddle?'],['r6','🥺','Talk to me']]},
+ hot:{name:'Spicy',icon:'🔥',cost:150,items:[['h1','🔥','Hot stuff'],['h2','🥵','Too hot!'],['h3','😈','Trouble'],['h4','🌶️','Spicy!'],['h5','💃','Dance with me'],['h6','🤤',"Can't stop staring"]]}};
+const stkById=id=>{for(const [k,p] of Object.entries(PACKS)){const x=p.items.find(i=>i[0]===id);if(x)return [k,...x]}return null};
+const msgLabel=(kind,body)=>{body=String(body||'');if(kind==='voice')return '🎙️ Voice note';if(kind==='gift')return '🎁 '+body;if(kind==='sticker'){const x=stkById(body);return (x?x[2]+' ':'')+'Sticker'}return body};
+const PTS={points:0,today:0,cap:100,day:null,last_spin:null},OWN=new Set();
+const utcToday=()=>new Date().toISOString().slice(0,10);
+const spunToday=()=>PTS.last_spin===utcToday();
 const HOWTO=`<h2>How Pehchaan works</h2><ol class="small" style="margin:0;padding-left:20px;display:grid;gap:4px">
   <li>Join with a nickname and avatar. No real name or photo on show.</li><li>Find a live match or add people who are online.</li>
   <li>Chat, send voice notes and play games to earn points.</li><li>At 80 points you can ask to share photos. They open only if you both say yes.</li>
-  <li>Audio call any friend. Video calls open after you both share photos.</li><li>Coins buy gifts, boosts and super requests. Premium gives unlimited matches and a daily free boost.</li><li>Report or block anyone who makes you uncomfortable. 18+ only.</li></ol><div class="dlg"><button data-m="no">OK</button></div>`;
+  <li>Audio call any friend. Video calls open after you both share photos.</li><li>Play quick games in the Play tab to earn ⭐ points, and unlock sticker packs for chat.</li><li>Coins buy gifts, boosts and super requests. Premium gives unlimited matches and a daily free boost.</li><li>Report or block anyone who makes you uncomfortable. 18+ only.</li></ol><div class="dlg"><button data-m="no">OK</button></div>`;
 const isPrem=()=>WALLET.premium_until&&Date.parse(WALLET.premium_until)>Date.now();
 const crown=u=>u&&u.premium?' 👑':'';
 let livePeers=[],DAILY={mine:null,counts:[],same:[]},presCh=null,pairCh=null,draftPhoto=null,lastTyping=0;
@@ -315,8 +350,8 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  const ab=$('appbar');ab.hidden=!!uid&&S.view==='chat';
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':({chats:'Pehchaan',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
-  const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':'back'}" aria-label="Back">${sv('back')}</button>`:''}<h1 class="${!uid||(!S.view&&S.tab==='chats')?'':'pl'}">${title}</h1>${uid?`<button class="coinchip" id="coinchip" data-a="store">${isPrem()?'👑 ':''}🪙 ${WALLET.coins}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
+  const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':'back'}" aria-label="Back">${sv('back')}</button>`:''}<h1 class="${!uid||(!S.view&&S.tab==='chats')?'':'pl'}">${title}</h1>${uid?`<button class="coinchip" id="coinchip" data-a="store">${isPrem()?'👑 ':''}⭐ ${PTS.points} · 🪙 ${WALLET.coins}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  let h;
  if(!uid)h=vJoin();
@@ -324,9 +359,10 @@ function render(){
  else if(S.view==='chat')h=vChat();
  else if(S.view==='game')h=vGame();
  else if(S.view==='match')h=vMatch();
+ else if(S.view==='mini')h=vMini();
  else h={discover:vDiscover,chats:vChats,play:vPlay,profile:vProfile}[S.tab]();
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
- const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='game';
+ const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='game'||S.view==='mini';
  if(!tb.hidden){const u=unreadTotal(),r=incoming().length;
   const th=[['chats','chat','Chats',u],['discover','explore','Discover',r],['play','game','Play',0],['profile','person','Profile',0]].map(([k,i,l,b])=>`<button data-tab="${k}" class="${S.tab===k&&!S.view?'on':''}"><span>${sv(i)}</span>${l}${b?`<i class="badge">${b>99?'99+':b}</i>`:''}</button>`).join('');if(th!==render.lastT){render.lastT=th;tb.innerHTML=th}}
  if(render.tabsOnly){render.tabsOnly=false;return}
@@ -379,8 +415,22 @@ function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=in
   return `<button class="crow" data-chat="${esc(o)}">${avh(o,u.av,'',online(o))}<div class="pi"><div class="top"><span class="nm">${esc(u.nick||'Friend')}${crown(u)}</span><span class="tm ${s.unread?'u':''}">${s.t?listTime(s.t):''}</span></div>
    <div class="bot"><span class="prev">${pv}</span><span class="meta">${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}</div>${fab}`}
 
+function earnCard(){const sp=spunToday();
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Earn ⭐ points</h2><b class="ptsb">⭐ ${PTS.points}</b></div>
+  <div class="games3"><button class="gtile" data-mg="tap"><b>💘</b>Heart Tap<span>20 sec · up to 10 ⭐</span></button><button class="gtile" data-mg="mem"><b>🧠</b>Love Memory<span>match pairs · 10 ⭐</span></button><button class="gtile" data-mg="spin"><b>🎡</b>Daily Spin<span>${sp?'used · back tomorrow':'free 5–30 ⭐'}</span></button></div>
+  <div class="meter"><i style="width:${Math.min(PTS.today/PTS.cap*100,100)}%"></i></div><span class="small">Today ${PTS.today}/${PTS.cap} ⭐ from games. Spend points on sticker packs for chat.</span></div>`}
+function packsCard(){return `<div class="card"><h2>Sticker packs</h2><div class="list">${Object.entries(PACKS).map(([k,p])=>`<div class="it"><div class="stkc mini s-${k}"><b>${p.icon}</b></div><div class="pi"><b>${p.name}</b><span class="small">${p.items.map(x=>x[1]).join(' ')}</span></div>${k==='love'||OWN.has(k)?'<span class="tag">✓ Yours</span>':`<button class="btn sm" data-unl="${k}">🔓 ${p.cost} ⭐</button>`}</div>`).join('')}</div></div>`}
+function stkSheet(){const pk=S.stkPack||'love',P0=PACKS[pk],own=pk==='love'||OWN.has(pk);
+ return `<div class="stabs">${Object.entries(PACKS).map(([k,p])=>`<button class="chip ${k===pk?'on':''}" data-m="sp:${k}">${p.icon} ${p.name}${k!=='love'&&!OWN.has(k)?' 🔒':''}</button>`).join('')}</div>
+  <div class="sgrid ${own?'':'locked'}">${P0.items.map(([id,e,t])=>`<button class="stkc s-${pk}" data-m="${own?'ss:'+id:'nolock'}" aria-label="${esc(t)} sticker"><b>${e}</b><span>${esc(t)}</span></button>`).join('')}</div>
+  ${own?'':`<button class="btn" data-m="unl:${pk}">🔓 Unlock ${P0.name} for ${P0.cost} ⭐</button>`}
+  <div class="dlg" style="justify-content:space-between;align-items:center"><span class="small">You have ⭐ ${PTS.points}</span><button data-m="earn">Earn points</button></div>`}
+function vMini(){const g=S.mg;
+ if(g==='tap')return `<div class="card"><div class="mgh"><b id="mgs">💘 0</b><b id="mgt">20s</b></div><div class="tapa" id="mga"><button class="btn" data-a="mgstart" style="width:auto;margin:auto">▶ Start</button></div><p class="small" style="text-align:center;margin:0">Tap the 💖 hearts fast. Avoid 💔 broken hearts (−2).</p><div id="mgr"></div></div>`;
+ if(g==='mem')return `<div class="card"><div class="mgh"><b id="mgs">Pairs 0/6</b><b id="mgt">0s</b></div><div class="memg" id="mga"></div><p class="small" style="text-align:center;margin:0">Find all matching pairs. Under 40 seconds = 10 ⭐</p><div id="mgr"></div></div>`;
+ return `<div class="card" style="text-align:center"><h2>Daily Spin 🎡</h2><span class="small">One free spin every day</span><div class="wheelw"><div class="ptr">▼</div><div class="wheel" id="wheel">${[5,10,15,20,25,30].map((v,i)=>`<span style="transform:rotate(${i*60+30}deg) translateY(-78px)">${v}</span>`).join('')}</div></div><button class="btn" data-a="mgspin" id="mgspin">Spin</button><div id="mgr"></div></div>`}
 function vPlay(){const f=friends();
- return `${dailyCard()}
+ return `${earnCard()}${packsCard()}
   <div class="card"><h2>Play with a friend</h2><p class="small">Games raise your points. Same answers = more points. 80 points unlocks photo sharing.</p>
   ${f.length?`<div class="list">${f.map(o=>{const u=LIVE[o]||{},c=compat(o),p=pts(o);return `<div class="it">${avh(o,u.av)}<div class="pi"><b>${esc(u.nick)}</b><span class="small">💗 ${p} points${c?` · ${c.pct}% match`:''}</span>
    <div class="meter"><i style="width:${Math.min(p/80*100,100)}%"></i></div></div>
@@ -419,6 +469,7 @@ function msgHtml(m,sel){const [side,body,id,seen,kind,path,at]=m,sc=sel&&sel.has
  const meta=`<span class="mt">${at?hm(at):''}${side==='b'&&kind!=='deleted'?sv(seen?'dcheck':'check',seen?'seen':''):''}</span>`,da=`data-mid="${esc(id)}"`;
  if(kind==='deleted')return `<div class="m ${side} del${sc}" ${da}>${sv('block','bl')}${side==='b'?'You deleted this message':'This message was deleted'}${meta}</div>`;
  if(kind==='gift')return `<div class="m g ${side}${sc}" ${da}>🎁 ${esc(body)}${meta}</div>`;
+ if(kind==='sticker'){const x=stkById(body);if(x)return `<div class="m stk ${side}${sc}" ${da}><div class="stkc s-${x[0]}"><b>${x[2]}</b><span>${esc(x[3])}</span></div>${meta}</div>`}
  const inner=kind==='voice'?(VURL[path]&&VURL[path]!=='loading'?`<audio controls preload="metadata" src="${esc(VURL[path])}"></audio>`:(loadVoice(path),'🎙️ Loading voice note…')):esc(body);
  return `<div class="m ${side}${sc}" ${da}>${inner}${meta}</div>`}
 let REC=null;
@@ -435,7 +486,7 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  if(!ms.length)body+='<div class="m s">Say hi! 👋</div>';
  const bar=!fr?`<div class="pbox" style="margin:8px"><b>You are no longer connected</b><span class="small">You can't message ${esc(u.nick)} now.</span><button class="ghost" data-a="back">Back</button></div>`:
   REC&&REC.kind==='note'?`<div class="ch-bar"><div class="rec"><i></i>${REC.sec}s<span style="flex:1"></span><button type="button" class="ib" data-a="reccancel" aria-label="Cancel recording">${sv('trash')}</button></div><button type="button" class="go" data-a="recstop" aria-label="Send voice note">${sv('send')}</button></div>`:
-  `<form class="ch-bar" id="csend"><div class="inp"><button type="button" class="ib" data-a="gift" aria-label="Send a gift">${sv('gift')}</button><input id="cmsg" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib" data-a="games" aria-label="Play a game">${sv('game')}</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
+  `<form class="ch-bar" id="csend"><div class="inp"><button type="button" class="ib" data-a="stk" aria-label="Stickers">${sv('mood')}</button><input id="cmsg" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib" data-a="gift" aria-label="Send a gift">${sv('gift')}</button><button type="button" class="ib" data-a="games" aria-label="Play a game">${sv('game')}</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
  return `<div class="chatv">${top}${sel.size?'':strip}${info}<div class="msgs" id="msgs">${body}</div>${bar}</div>`}
 
 function vGame(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},g=S.lg,L=g==='tot'?Q.map(x=>[x[0]+' or '+x[1]+'?',x]):RQ,n=L.length,q=Math.min(S.lq,n-1),[title,opts]=L[q],A=ga(o),mine=A.me[g][q],their=A.them[g][q],both=mine&&their;
@@ -514,7 +565,7 @@ async function goLive(){
 function clearPhotos(){Object.keys(PHOTO).forEach(k=>{if(PHOTO[k]!=='loading')delete PHOTO[k]})}
 function gotMsg(m){if(BLOCKED.has(m.sender_id))return;const o=m.sender_id,L=LMSG[o];
  if(L){if(L.some(x=>x[2]===m.id))return;L.push(['a',String(m.body||''),m.id,false,m.kind||'text',m.media_path||null,m.created_at])}
- const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=m.kind==='voice'?'🎙️ Voice note':m.kind==='gift'?'🎁 '+String(m.body||''):String(m.body||'');s.mine=false;s.del=false;s.lseen=false;s.t=Date.parse(m.created_at)||Date.now();s.count++;
+ const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=msgLabel(m.kind,m.body);s.mine=false;s.del=false;s.lseen=false;s.t=Date.parse(m.created_at)||Date.now();s.count++;
  TYPING[o]=0;
  if(S.view==='chat'&&S.lp===o&&!document.hidden)markSeen(o);else{s.unread=(s.unread||0)+1;toast('💬 '+((LIVE[o]||{}).nick||'New message')+': '+s.last.slice(0,40),()=>openChat(o))}
  render()}
@@ -524,13 +575,13 @@ async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;sy
  try{const inChat=(S.view==='chat'||S.view==='game')&&S.lp;
   const jobs=[sb.from('messages').select('id,sender_id,receiver_id,body,kind,media_path,created_at,seen_at').or(`sender_id.eq.${uid},receiver_id.eq.${uid}`).order('created_at',{ascending:false}).limit(500)];
   const full=force||Date.now()-lastFull>6000;
-  if(full)jobs.push(sb.from('game_answers').select('*').or(`user_id.eq.${uid},other_id.eq.${uid}`),sb.from('photo_consents').select('giver,receiver'),sb.from('friend_requests').select('*'),sb.from('daily_answers').select('user_id,answer').eq('day',today()),sb.from('wallets').select('coins,premium_until,last_free_boost').eq('user_id',uid));
-  const [mm,gg,cs,fr,dd,ww]=await Promise.all(jobs);
+  if(full)jobs.push(sb.from('game_answers').select('*').or(`user_id.eq.${uid},other_id.eq.${uid}`),sb.from('photo_consents').select('giver,receiver'),sb.from('friend_requests').select('*'),sb.from('daily_answers').select('user_id,answer').eq('day',today()),sb.from('wallets').select('coins,premium_until,last_free_boost').eq('user_id',uid),sb.from('points').select('*').eq('user_id',uid),sb.from('sticker_packs').select('pack'));
+  const [mm,gg,cs,fr,dd,ww,pp,sp]=await Promise.all(jobs);
   // summaries
   const sums={},rows=(mm.data||[]).slice().reverse();
   for(const m of rows){const mine=m.sender_id===uid,o=mine?m.receiver_id:m.sender_id;if(BLOCKED.has(o)||HID.has(String(m.id)))continue;
    const s=sums[o]=sums[o]||{count:0,unread:0,both:new Set(),days:{me:new Set(),them:new Set()},sentByMe:0,night:false};
-   s.count++;s.last=m.kind==='voice'?'🎙️ Voice note':m.kind==='gift'?'🎁 '+String(m.body||''):String(m.body||'');s.del=m.kind==='deleted';s.lseen=!!m.seen_at;s.mine=mine;s.t=Date.parse(m.created_at)||0;
+   s.count++;s.last=msgLabel(m.kind,m.body);s.del=m.kind==='deleted';s.lseen=!!m.seen_at;s.mine=mine;s.t=Date.parse(m.created_at)||0;
    const dk=dkey(m.created_at);(mine?s.days.me:s.days.them).add(dk);if(mine){s.sentByMe++;const h=new Date(m.created_at).getHours();if(h>=23||h<4)s.night=true}
    if(!mine&&!m.seen_at&&m.kind!=='deleted')s.unread++}
   for(const o in sums){const s=sums[o];s.days.me.forEach(d=>{if(s.days.them.has(d))s.both.add(d)})}
@@ -543,6 +594,8 @@ async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;sy
    const seen=new Set();for(const r of fr.data||[]){const x=applyReqRow(r);if(x){seen.add(x.o);if(x.prev!==x.st&&!force)await onReq(r)}}
    Object.keys(REQ).forEach(k=>{if(!seen.has(k)){delete REQ[k];if(LIVE[k])LIVE[k].st=null}});
    await profilesFor(Object.keys(REQ));await profilesFor(livePeers.map(p=>p.id),true);
+   if(pp&&!pp.error){const r=(pp.data||[])[0]||{};PTS.points=r.points||0;PTS.day=r.day||null;PTS.today=r.day===utcToday()?(r.today||0):0;PTS.last_spin=r.last_spin||null}
+   if(sp&&!sp.error){OWN.clear();(sp.data||[]).forEach(r=>OWN.add(String(r.pack)))}
    if(ww&&!ww.error){const w=(ww.data||[])[0]||{};WALLET.coins=w.coins||0;WALLET.premium_until=w.premium_until||null;WALLET.last_free_boost=w.last_free_boost||null}
    if(dd&&!dd.error){const rows2=dd.data||[],[,opts]=DQ[dayIndex()%DQ.length];DAILY.counts=opts.map((_,i)=>rows2.filter(r=>r.answer===i).length);
     const me=rows2.find(r=>r.user_id===uid);DAILY.mine=me?me.answer:null;DAILY.same=me?rows2.filter(r=>r.user_id!==uid&&r.answer===me.answer&&!BLOCKED.has(r.user_id)).map(r=>r.user_id):[]}}
@@ -570,6 +623,43 @@ async function delForAll(ids){const o=S.lp,L=LMSG[o]||[];S.sel=new Set();render(
   if(m[5])sb.storage.from('voice').remove([m[5]]).catch(()=>{});m[1]='';m[4]='deleted';m[5]=null;done.push(+id)}
  if(done.length&&pairCh)pairCh.send({type:'broadcast',event:'del',payload:{from:uid,ids:done}}).catch(()=>{});
  toast(bad?'Some messages could not be deleted':'Deleted for everyone');render();sync(true)}
+// ---------- points games ----------
+let MG=null;
+function mgStop(){if(MG){clearInterval(MG.iv);clearInterval(MG.sp);MG=null}}
+function tapStart(){mgStop();const A=$('mga');if(!A)return;A.innerHTML='';$('mgr').innerHTML='';const m=MG={g:'tap',score:0,left:20,ended:false};
+ const upd=()=>{$('mgs').textContent='💘 '+m.score;$('mgt').textContent=m.left+'s'};upd();
+ m.iv=setInterval(()=>{if(MG!==m)return;m.left--;upd();if(m.left<=0)tapEnd()},1000);
+ m.sp=setInterval(()=>{const A2=$('mga');if(MG!==m||!A2)return mgStop();const bad=Math.random()<.2,h=document.createElement('i');h.className='hrt';h.textContent=bad?'💔':['💖','💗','💘','❤️'][Math.floor(Math.random()*4)];h.dataset.v=bad?-2:1;
+  h.style.left=(4+Math.random()*78)+'%';h.style.top=(4+Math.random()*78)+'%';A2.append(h);setTimeout(()=>h.remove(),1100)},420)}
+function tapHit(h){const m=MG;if(!m||m.g!=='tap'||m.ended)return;m.score=Math.max(0,m.score+(+h.dataset.v));h.remove();$('mgs').textContent='💘 '+m.score;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
+function tapEnd(){const m=MG;m.ended=true;clearInterval(m.iv);clearInterval(m.sp);$('mga').innerHTML='';award('tap',m.score,`You tapped ${m.score} hearts!`)}
+function memStart(){mgStop();const A=$('mga');if(!A)return;$('mgr').innerHTML='';const E=['😘','💋','🌹','💍','🔥','🍫'],c=[...E,...E].sort(()=>Math.random()-.5);
+ const m=MG={g:'mem',t0:Date.now(),open:[],done:0,lock:false,ended:false};$('mgs').textContent='Pairs 0/6';
+ A.innerHTML=c.map(e=>`<i class="mc" data-e="${e}"><span>${e}</span></i>`).join('');
+ m.iv=setInterval(()=>{const t=$('mgt');if(MG!==m||!t)return;t.textContent=Math.floor((Date.now()-m.t0)/1000)+'s'},500)}
+function memFlip(el){const m=MG;if(!m||m.g!=='mem'||m.ended||m.lock||el.classList.contains('up')||el.classList.contains('ok'))return;el.classList.add('up');m.open.push(el);
+ if(m.open.length<2)return;const [a,b]=m.open;m.open=[];
+ if(a.dataset.e===b.dataset.e){a.classList.replace('up','ok');b.classList.replace('up','ok');m.done++;$('mgs').textContent='Pairs '+m.done+'/6';
+  if(m.done===6){m.ended=true;clearInterval(m.iv);const sec=Math.round((Date.now()-m.t0)/1000);award('mem',sec,`All pairs in ${sec} seconds!`)}}
+ else{m.lock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');m.lock=false},650)}}
+async function spinGo(){const b=$('mgspin');if(!b||b.disabled)return;b.disabled=true;
+ const {data,error}=await sb.rpc('earn_points',{p_game:'spin',p_score:0});
+ if(error){showResult('spin','Daily Spin',null,error);return}
+ const i=[5,10,15,20,25,30].indexOf(data.awarded),w=$('wheel');if(w)w.style.transform=`rotate(${360*6-(i*60+30)}deg)`;
+ setTimeout(()=>showResult('spin',`The wheel says ${data.awarded}!`,data,null),3700)}
+async function award(g,score,msg){$('mgr').innerHTML='<p class="small" style="text-align:center">Saving…</p>';const {data,error}=await sb.rpc('earn_points',{p_game:g,p_score:score});showResult(g,msg,data,error)}
+function showResult(g,msg,data,error){let t;
+ if(error){const e=error.message||'';t=/too_fast/.test(e)?'Too fast! Wait a few seconds, then play again.':/spin_used/.test(e)?'You already spun today. Come back tomorrow!':'Could not save points: '+e}
+ else{Object.assign(PTS,{points:data.points,today:data.today,cap:data.cap,day:utcToday()});if(g==='spin')PTS.last_spin=utcToday();
+  t=data.awarded?`+${data.awarded} ⭐ earned!`:data.today>=data.cap?'Daily game limit reached. Come back tomorrow!':'No points this round. Try again!';if(data.awarded)confetti()}
+ const R=$('mgr');if(R)R.innerHTML=`<div class="mgres"><b>${esc(msg)}</b><span>${esc(t)}</span><span class="small">You have ⭐ ${PTS.points} points</span><div class="acts"><button class="ghost" data-a="back">Back</button>${g==='spin'?'<button class="btn" data-a="back">Sticker packs</button>':'<button class="btn" data-a="mgagain">Play again</button>'}</div></div>`;
+ render()}
+async function unlockPack(k,again){const {data,error}=await sb.rpc('unlock_pack',{p_pack:k});
+ if(error){const e=error.message||'';toast(/not_enough_points/.test(e)?`You need ${PACKS[k].cost} ⭐. Play games in the Play tab to earn more!`:/already_owned/.test(e)?'You already have this pack':'Could not unlock: '+e);return}
+ PTS.points=data;OWN.add(k);confetti();toast(`🔓 ${PACKS[k].name} stickers unlocked!`);if(again)modal(stkSheet(),'bot');render()}
+async function sendSticker(id){closeModal();const {error}=await sb.rpc('send_sticker',{p_to:S.lp,p_sticker:id});
+ if(error){toast(/pack_locked/.test(error.message)?'Unlock this pack first':'Could not send: '+error.message);return}
+ if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});await sync(true)}
 function invite(){const t='Join me on Pehchaan, the dating game where you talk first and see faces later: '+location.href.split('?')[0];
  if(navigator.share)navigator.share({title:'Pehchaan',text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t).then(()=>toast('Invite link copied'))}catch(_){toast(t)}}}
 async function addFriend(o){if((LIVE[o]||{}).st==='in')return acceptFriend(o);const {data,error}=await sb.from('friend_requests').insert({from_id:uid,to_id:o}).select().single();if(error)throw error;applyReqRow(data);render()}
@@ -705,17 +795,21 @@ app.addEventListener('submit',e=>{e.preventDefault();const t=e.target;
  if(t.id==='lown'){const v=$('lownin').value.trim().slice(0,120);if(v)answerGame(S.lp,'rq',S.lq,-1,v).catch(er=>toast('Could not save: '+er.message))}});
 // long-press a message to select it (like WhatsApp)
 let lpT=null,lpX=0,lpY=0,lpFired=false;
-app.addEventListener('pointerdown',e=>{lpFired=false;const el=e.target.closest('.m[data-mid]');if(!el||e.target.closest('audio'))return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);
+app.addEventListener('pointerdown',e=>{const hh=e.target.closest('.hrt');if(hh){e.preventDefault();tapHit(hh);return}
+ lpFired=false;const el=e.target.closest('.m[data-mid]');if(!el||e.target.closest('audio'))return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);
  lpT=setTimeout(()=>{lpFired=true;selToggle(el.dataset.mid);try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}},450)});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>app.addEventListener(ev,()=>clearTimeout(lpT)));
 app.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>10)clearTimeout(lpT)});
 app.addEventListener('contextmenu',e=>{const el=e.target.closest('.m[data-mid]');if(!el)return;e.preventDefault();if(lpFired)return;clearTimeout(lpT);lpFired=true;selToggle(el.dataset.mid)});
-app.addEventListener('click',e=>{const el=e.target.closest('.m[data-mid]');if(!el)return;if(lpFired){lpFired=false;return}if(S.sel.size&&!e.target.closest('audio'))selToggle(el.dataset.mid)});
+app.addEventListener('click',e=>{const mc=e.target.closest('.mc');if(mc){memFlip(mc);return}
+ const el=e.target.closest('.m[data-mid]');if(!el)return;if(lpFired){lpFired=false;return}if(S.sel.size&&!e.target.closest('audio'))selToggle(el.dataset.mid)});
 $('ddbg').addEventListener('click',ddClose);
 $('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ddClose();act(b.dataset.m,b)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#call')||b.closest('#mod')||b.closest('#dd'))return;if(b.type==='submit'&&b.closest('form'))return;const d=b.dataset;
  if(d.tab){S.tab=d.tab;S.view=null;render();window.scrollTo(0,0);return}
  if(d.filt){S.filt=d.filt;render();return}
+ if(d.mg){mgStop();S.view='mini';S.mg=d.mg;render();window.scrollTo(0,0);if(d.mg==='mem')memStart();if(d.mg==='spin'&&spunToday()){$('mgspin').disabled=true;showResult('spin','Daily Spin',null,{message:'spin_used'})}return}
+ if(d.unl){b.disabled=true;unlockPack(d.unl).finally(render);return}
  if(d.av){ME.av=d.av;saveDraft();render();return}
  if(d.int){ME.ints=ME.ints.includes(d.int)?ME.ints.filter(x=>x!==d.int):[...ME.ints,d.int].slice(-3);saveDraft();render();return}
  if(d.pav){ME.av=d.pav;render();return}
@@ -737,6 +831,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='store'){S.prevView=S.view;S.view='store';render();window.scrollTo(0,0);return}
  if(a==='boost'){b.disabled=true;boostMe().finally(render);return}
  if(a==='gift'){modal(`<h2>Send a gift</h2><p class="small">You have 🪙 ${WALLET.coins} coins</p><div class="gifts">${GIFTS.map(([k,e,n,c])=>`<button data-m="g:${k}"><span>${e}</span>${n}<span class="small">${c} 🪙</span></button>`).join('')}</div><div class="dlg"><button data-m="store">Get coins</button><button data-m="no">Cancel</button></div>`,'bot');return}
+ if(a==='stk'){S.stkPack=S.stkPack||'love';modal(stkSheet(),'bot');return}
+ if(a==='mgstart'){tapStart();return}
+ if(a==='mgagain'){S.mg==='tap'?tapStart():memStart();return}
+ if(a==='mgspin'){spinGo();return}
  if(a==='games'){modal(`<h2>Play with ${esc((LIVE[S.lp]||{}).nick)}</h2><div class="menu"><button data-m="tot">🎮 This or That</button><button data-m="rq">💕 Romantic Q&amp;A</button></div>`,'bot');return}
  if(a==='menu'){dd([['store','🪙 Store & Premium'],['myprof','👤 Profile'],['invite','🔗 Invite friends'],['howto','❓ How Pehchaan works'],['privacy','🔒 Privacy policy']]);return}
  if(a==='info'){S.info=!S.info;render();return}
@@ -744,7 +842,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='copy'){const m=(LMSG[S.lp]||[]).find(x=>String(x[2])===[...S.sel][0]);S.sel=new Set();render();if(m){try{navigator.clipboard.writeText(m[1]).then(()=>toast('Message copied'),()=>toast('Could not copy'))}catch(_){toast('Could not copy')}}return}
  if(a==='delsel'){const ids=[...S.sel],L=LMSG[S.lp]||[],ms=ids.map(i=>L.find(x=>String(x[2])===i)).filter(Boolean),mine=ms.length&&ms.every(m=>m[0]==='b'&&m[4]!=='deleted');S.delIds=ids;
   modal(`<h2 style="font-weight:500">Delete ${ids.length>1?ids.length+' messages':'message'}?</h2>${mine?'':'<p class="small">Only your own messages can be deleted for everyone.</p>'}<div class="dlg col">${mine?'<button data-m="delall">Delete for everyone</button>':''}<button data-m="delme">Delete for me</button><button data-m="no">Cancel</button></div>`);return}
- if(a==='back'){S.sel=new Set();S.info=false;if(S.view==='store'){S.view=S.prevView==='chat'?'chat':null;render();return}const was=S.view;if(was==='chat'&&pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.matching=false;if(was==='chat')S.tab='chats';render()}
+ if(a==='back'){S.sel=new Set();S.info=false;if(S.view==='mini'){mgStop();S.view=null;S.tab='play';render();window.scrollTo(0,0);return}if(S.view==='store'){S.view=S.prevView==='chat'?'chat':null;render();return}const was=S.view;if(was==='chat'&&pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.matching=false;if(was==='chat')S.tab='chats';render()}
  if(a==='gback'){S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}
  if(a==='gprev'){S.lq=Math.max(0,S.lq-1);render()}
  if(a==='gnext'){const n=(S.lg==='tot'?Q:RQ).length;if(S.lq<n-1){S.lq++;render()}else{S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}}
@@ -760,6 +858,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
+ if(m&&m.startsWith('sp:')){S.stkPack=m.slice(3);modal(stkSheet(),'bot');return}
+ if(m&&m.startsWith('ss:')){sendSticker(m.slice(3));return}
+ if(m&&m.startsWith('unl:')){b.disabled=true;unlockPack(m.slice(4),true);return}
+ if(m==='nolock'){toast('Unlock this pack to send these stickers');return}
+ if(m==='earn'){closeModal();S.view=null;S.tab='play';if(pairCh){sb.removeChannel(pairCh);pairCh=null}render();window.scrollTo(0,0);return}
  if(m==='myprof'){closeModal();S.view=null;S.tab='profile';render();window.scrollTo(0,0);return}
  if(m==='invite'){invite();return}
  if(m==='howto'){modal(HOWTO);return}
@@ -782,7 +885,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-1357';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-1444';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
