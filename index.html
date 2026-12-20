@@ -56,6 +56,15 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .ghost{border:1px solid var(--line);padding:6px 14px;color:var(--gr);font-weight:600}
 .sm{width:auto;min-width:0;font-size:13px;padding:4px 14px;min-height:32px}
 .row{display:flex;flex-wrap:wrap;gap:6px}
+.vtick{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:10px;font-weight:800;margin-left:4px;vertical-align:1px;line-height:1}
+.vnudge{display:flex;gap:12px;align-items:center;margin:0 12px 10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;width:calc(100% - 24px)}
+.vnudge b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:18px;flex:none}.vnudge span{display:flex;flex-direction:column;font-size:12px;color:var(--mut,#777)}.vnudge strong{font-size:15px;color:var(--ink)}
+.posebox{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--grad);color:#fff}.posebox b{font-size:52px;line-height:1}.posebox div{display:flex;flex-direction:column}.posebox strong{font-size:17px}
+.posebox.sm{padding:8px 12px}.posebox.sm b{font-size:30px}
+.camwrap{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:3/4}.camwrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.camwrap .oval{position:absolute;inset:10% 18% 16%;border:3px dashed rgb(255 255 255/.8);border-radius:50%}
+.shutter{width:72px;height:72px;border-radius:50%;margin:4px auto;background:#fff;border:6px solid var(--ac);box-shadow:0 4px 18px rgb(255 79 154/.5)}
+.vshot{width:100%;border-radius:18px;max-height:60vh;object-fit:cover}
 .wtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 10px}
 .wtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgb(155 60 255/.10);text-align:left;min-height:96px}
 .wtile b{font-size:28px;line-height:1}.wtile strong{font-size:15px;color:var(--ink)}.wtile span{font-size:12px;color:var(--mut,#777)}
@@ -566,7 +575,7 @@ const HOWTO=`<h2>How Pehchaan works</h2><ol class="small" style="margin:0;paddin
   <li>Chat, send voice notes and play games to earn points.</li><li>At 80 points you can ask to share photos. They open only if you both say yes.</li>
   <li>Audio call any friend. Video calls open after you both share photos.</li><li>All stickers and gifts are free. The Play tab has live Ludo, Crazy Cards and more games with friends.</li><li>Answer the 36 Get Closer questions together. Your answers open only when both of you answer.</li><li>Mark a secret crush. They find out only if they choose you too.</li><li>Join group Rooms to talk with everyone online, day or night.</li><li>Invite friends with your link so more people are online to talk to.</li><li>Report or block anyone who makes you uncomfortable. 18+ only.</li></ol><div class="dlg"><button data-m="no">OK</button></div>`;
 const isPrem=()=>WALLET.premium_until&&Date.parse(WALLET.premium_until)>Date.now();
-const crown=u=>u&&u.premium?' 👑':'';
+const crown=u=>(u&&u.vf?'<span class="vtick" title="Verified" aria-label="Verified">✓</span>':'')+(u&&u.premium?' 👑':'');
 let livePeers=[],DAILY={mine:null,counts:[],same:[]},presCh=null,pairCh=null,draftPhoto=null,lastTyping=0;
 const draft=ls.get('pehchaan.draft')||{};Object.assign(ME,draft);
 // ---------- derived ----------
@@ -600,7 +609,7 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room');
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&S.tab==='chats')?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&S.tab==='chats'));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='chats');
@@ -615,9 +624,12 @@ function render(){
  else if(S.view==='room')h=vRoom();
  else if(S.view==='lgame')h=vLGame();
  else if(S.view==='nearby')h=vNearby();
+ else if(S.view==='verify')h=vVerify();
+ else if(S.view==='vadmin')h=vAdmin();
  else if(S.view==='world')h=vWorld();
  else h={discover:vDiscover,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
+ {const v=document.getElementById('vcam');if(v&&VF.stream&&v.srcObject!==VF.stream){v.srcObject=VF.stream;v.play().catch(()=>{})}}
  const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
  if(!tb.hidden){const u=unreadTotal(),r=incoming().length;
   const th=[['chats','chat','Chats',u],['rooms','forum','Rooms',0],['discover','explore','Discover',r],['play','game','Play',Object.values(GM).filter(g=>g.status==='playing'&&g.turn===uid).length],['profile','person','Profile',0]].map(([k,i,l,b])=>`<button data-tab="${k}" class="${S.tab===k&&!S.view?'on':''}"><span>${sv(i)}</span>${l}${b?`<i class="badge">${b>99?'99+':b}</i>`:''}</button>`).join('');if(th!==render.lastT){render.lastT=th;tb.innerHTML=th}}
@@ -656,6 +668,7 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
  const same=new Set(DAILY.same);
  return `<div class="card hero"><h2>100% free chat 💬</h2><span>No limits, no requests. Talk to anyone online right now. ${others.length?`<b>${others.length} online</b>`:''}</span><button class="btn" data-a="random">🎲 Random chat · talk to a stranger now</button><button class="btn" data-a="find" style="background:rgb(255 255 255/.2);color:#fff">💘 Find a match</button>
   <button class="btn" data-a="boost" style="background:rgb(255 255 255/.2);color:#fff">${myBoost()?'🚀 Boosted until '+new Date(myBoost()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'🚀 Boost me to the top · free'}</button></div>
+  ${ME.vf?'':`<button class="vnudge" data-a="verify"><b>✓</b><span><strong>Get the blue tick</strong>Verified people get more chats</span></button>`}
   <div class="wtiles"><button class="wtile" data-a="nearby"><b>📍</b><strong>Nearby</strong><span>People in your city</span></button><button class="wtile" data-a="world"><b>🌍</b><strong>Country chat</strong><span>Talk to the world</span></button></div>
   ${inc.length?`<div class="card"><h2>Want to talk to you 💌</h2><div class="list">${inc.map(o=>personRow(o)).join('')}</div></div>`:''}
   ${dailyCard()}
@@ -666,7 +679,7 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
 const NEAR={on:null,list:null,km:+(ls.get('pehchaan.km')||50),busy:false,err:''};
 async function loadNear(){NEAR.busy=true;render();try{if(NEAR.on===null){const r=await sb.rpc('has_my_location');NEAR.on=!!r.data}
  if(NEAR.on){const r=await sb.rpc('nearby_people',{p_max_km:NEAR.km});if(r.error)throw r.error;NEAR.list=(r.data||[]).filter(x=>!BLOCKED.has(x.id));
-  NEAR.list.forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc:x.country||''})})}}
+  NEAR.list.forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc:x.country||''})});profilesFor(NEAR.list.map(x=>x.id)).then(render)}}
  catch(e){NEAR.err=e.message||String(e)}NEAR.busy=false;render()}
 function nearOn(){if(!navigator.geolocation){toast('Location is not available on this phone');return}NEAR.busy=true;NEAR.err='';render();
  navigator.geolocation.getCurrentPosition(async pos=>{const r=await sb.rpc('set_my_location',{p_lat:pos.coords.latitude,p_lng:pos.coords.longitude});
@@ -684,10 +697,52 @@ function vNearby(){if(NEAR.on===null&&!NEAR.busy){loadNear()}
   ${NEAR.busy&&!NEAR.list?'<div class="empty">Looking around you…</div>':L.length?`<div class="list">${L.sort((a,b)=>online(b.id)-online(a.id)||a.km-b.km).map(x=>personRow(x.id,`<span class="tag">📍 ${x.km>=500?'100+ km':'within '+x.km+' km'}</span>`)).join('')}</div>`:`<div class="empty">Nobody nearby yet within ${NEAR.km} km.<br>Share the app with people in your city!</div><button class="btn sm" data-a="invite">📤 Invite friends</button>`}
   <div class="acts"><button class="ghost sm" data-a="nearref">↻ Update my place</button><button class="ghost sm" data-a="nearoff">Turn off</button></div></div>`}
 
+const POSES={peace:['✌️','Show a peace sign next to your face'],thumbs:['👍','Show a thumbs up next to your face'],ear:['👂','Touch your ear with one hand'],nose:['☝️','Touch your nose with one finger'],heart:['🫶','Make a heart with your hands'],wave:['👋','Show your open hand, like waving'],chin:['🤔','Put your hand under your chin'],three:['🤟','Show three fingers next to your face']};
+const VF={row:undefined,job:null,stream:null,shot:null,blob:null,busy:false,err:''};let ADMIN=false,VPEND=[];
+async function loadVf(){const r=await sb.from('verifications').select('id,status,reason,pose,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(1);VF.row=(r.data||[])[0]||null;render();return VF.row}
+function camStop(){if(VF.stream){VF.stream.getTracks().forEach(t=>t.stop());VF.stream=null}}
+async function vfStart(){VF.busy=true;VF.err='';render();const r=await sb.rpc('start_verification');VF.busy=false;
+ if(r.error){VF.err=({already_verified:'You are already verified.',already_pending:'Your selfie is already waiting for review.',too_many_tries:'Too many tries today. Please try again tomorrow.'})[r.error.message]||r.error.message;render();return}
+ VF.job=r.data;VF.shot=null;VF.blob=null;await camOpen()}
+async function camOpen(){VF.err='';try{camStop();VF.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:960}},audio:false});render.lastH='';render()}
+ catch(e){VF.err='Camera not available. Allow camera for this app in phone settings, then try again.';render()}}
+function camShot(){const v=document.getElementById('vcam');if(!v||!v.videoWidth)return;const W=Math.min(720,v.videoWidth),H=Math.round(v.videoHeight*W/v.videoWidth),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.translate(W,0);x.scale(-1,1);x.drawImage(v,0,0,W,H);
+ c.toBlob(b=>{VF.blob=b;VF.shot=URL.createObjectURL(b);camStop();render()},'image/jpeg',.85)}
+async function vfSend(){if(!VF.blob||!VF.job)return;VF.busy=true;render();
+ const up=await sb.storage.from('verify').upload(uid+'/'+VF.job.id+'.jpg',VF.blob,{upsert:true,contentType:'image/jpeg'});
+ if(up.error){VF.busy=false;VF.err='Upload failed: '+up.error.message;render();return}
+ const r=await sb.rpc('submit_verification',{p_id:VF.job.id});VF.busy=false;
+ if(r.error){VF.err=r.error.message==='expired'?'This try expired. Please start again.':r.error.message;VF.job=null;render();return}
+ VF.job=null;VF.shot=null;VF.blob=null;toast('📨 Selfie sent! We will check it soon.');loadVf()}
+function vVerify(){const hero=`<div class="card hero"><h2>✅ Get the blue tick</h2><span>Show people you are real. Verified profiles get more chats and more trust 💕</span></div>`;
+ if(ME.vf)return hero+`<div class="card" style="text-align:center"><div style="font-size:54px">✅</div><h2>You are verified</h2><span class="small">Your blue tick <span class="vtick">✓</span> shows next to your name everywhere.</span></div>`;
+ if(VF.job){const [e,t]=POSES[VF.job.pose]||['🙂','Look at the camera'];
+  return `<div class="card vfc"><div class="posebox"><b>${e}</b><div><strong>Copy this pose</strong><span>${esc(t)}</span></div></div>
+  ${VF.shot?`<img class="vshot" src="${esc(VF.shot)}" alt="Your selfie"><div class="acts"><button class="ghost" data-a="vfre">↺ Retake</button><button class="btn" data-a="vfsend" ${VF.busy?'disabled':''}>${VF.busy?'Sending…':'Send selfie'}</button></div>`
+   :VF.stream?`<div class="camwrap"><video id="vcam" playsinline muted autoplay></video><i class="oval"></i></div><button class="shutter" data-a="vfshot" aria-label="Take selfie"></button>`
+   :`<button class="btn" data-a="vfcam">📷 Open camera</button>`}
+  ${VF.err?`<span class="small" style="color:var(--co)">${esc(VF.err)}</span>`:''}
+  <span class="small">🔒 Only the Pehchaan team sees this selfie. It is deleted after checking and is never shown on your profile.</span></div>`}
+ const r=VF.row;if(r===undefined){loadVf();return hero+'<div class="empty">Loading…</div>'}
+ if(r&&r.status==='pending')return hero+`<div class="card" style="text-align:center"><div style="font-size:48px">⏳</div><h2>Checking your selfie</h2><span class="small">Usually within 24 hours. You will see the blue tick when it is approved.</span></div>`;
+ return hero+(r&&r.status==='rejected'?`<div class="card"><b>❌ Last try was not approved</b><span class="small">${esc(r.reason||'')}</span></div>`:'')+`<div class="card"><h2>How it works</h2>
+  <span class="small">1. We show you a pose, like ✌️ or 👍<br>2. Take a live selfie copying the pose<br>3. Our team checks it and you get the blue tick <span class="vtick">✓</span></span>
+  <button class="btn" data-a="vfgo" ${VF.busy?'disabled':''}>${r&&r.status==='rejected'?'Try again':'Start verification'}</button>${VF.err?`<span class="small" style="color:var(--co)">${esc(VF.err)}</span>`:''}
+  <span class="small">🔒 The selfie is private and deleted after checking.</span></div>`}
+async function loadPend(){const r=await sb.from('verifications').select('id,user_id,pose,submitted_at').eq('status','pending').order('submitted_at',{ascending:true}).limit(30);
+ VPEND=(r.data||[]).map(x=>Object.assign(x,{url:null}));await profilesFor(VPEND.map(x=>x.user_id),true);
+ await Promise.all(VPEND.map(async x=>{const u=await sb.storage.from('verify').createSignedUrl(x.user_id+'/'+x.id+'.jpg',900);x.url=u.data&&u.data.signedUrl}));render()}
+function vAdmin(){if(!VPEND.loaded){VPEND.loaded=true;loadPend()}
+ return `<div class="card"><h2>🛡️ Selfie checks (${VPEND.length})</h2><span class="small">Approve only if it is a real live person clearly doing the pose. Not a photo of a screen, not a celebrity, not a child.</span></div>`+
+ (VPEND.length?VPEND.map(x=>{const u=LIVE[x.user_id]||{},[e,t]=POSES[x.pose]||['?',''];return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${avh(x.user_id,u.av,'sm')}<b>${esc(u.nick||'User')} ${gtag(u)}</b></div>
+  <div class="posebox sm"><b>${e}</b><span>${esc(t)}</span></div>${x.url?`<img class="vshot" src="${esc(x.url)}" alt="Selfie">`:'<div class="empty">No photo</div>'}
+  <div class="acts"><button class="btn" data-vok="${x.id}">✅ Approve</button><button class="ghost" data-vno="${x.id}" style="color:var(--co);border-color:var(--co)">❌ Reject</button></div></div>`}).join(''):'<div class="empty">No selfies waiting 🎉</div>')}
+async function vReview(id,ok,reason){const x=VPEND.find(v=>v.id==id);const r=await sb.rpc('admin_review',{p_id:+id,p_ok:ok,p_reason:reason||null});
+ if(r.error){toast('Error: '+r.error.message);return}if(x)sb.storage.from('verify').remove([x.user_id+'/'+x.id+'.jpg']);VPEND=VPEND.filter(v=>v.id!=id);VPEND.loaded=true;toast(ok?'✅ Approved':'❌ Rejected');render()}
 const WORLD={cc:null,list:{},counts:null};
 async function loadWorld(cc){if(!WORLD.counts){sb.rpc('country_counts').then(r=>{WORLD.counts=Object.fromEntries((r.data||[]).map(x=>[x.country,+x.n]));render()})}
  if(!cc||WORLD.list[cc])return;WORLD.list[cc]='loading';const r=await sb.rpc('country_people',{p_cc:cc});WORLD.list[cc]=(r.data||[]).filter(x=>!BLOCKED.has(x.id));
- WORLD.list[cc].forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc,last:x.last_active})});render()}
+ WORLD.list[cc].forEach(x=>{LIVE[x.id]=Object.assign(LIVE[x.id]||{},{nick:String(x.nickname||'Player'),av:okAv(x.avatar),gender:G[x.gender]?x.gender:'',age:x.age||null,cc,last:x.last_active})});profilesFor(WORLD.list[cc].map(x=>x.id)).then(render);render()}
 function seenAgo(t){const m=(Date.now()-Date.parse(t))/60000;return !t?'':m<10?'active now':m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
 function vWorld(){const cc=WORLD.cc||ls.get('pehchaan.wcc')||(ME.cc==='BR'?'IN':'BR');WORLD.cc=cc;loadWorld(cc);
  const cnt=WORLD.counts||{},top=[...new Set([cc,...Object.keys(cnt).filter(c=>c!==ME.cc),'BR','US','PT','AO','PH','ID','GB','NG','MX'])].filter(c=>CCN[c]).slice(0,12);
@@ -780,6 +835,8 @@ function vProfile(){
   <div><div class="small">Interests (up to 3)</div><div class="row">${INT.map(t=>`<button class="chip ${ME.ints.includes(t)?'on':''}" data-pint="${t}">${t}</button>`).join('')}</div></div>
   <button class="btn" data-a="saveprof">Save profile</button></div>
 
+ <div class="card vfcard"><div class="sw"><span><b>${ME.vf?'✅ Verified':'✅ Get the blue tick'}</b><br><span class="small">${ME.vf?'People can see you are real.':'Take a quick selfie so people know you are real.'}</span></span><button class="${ME.vf?'ghost':'btn'} sm" data-a="verify">${ME.vf?'View':'Verify'}</button></div>
+  ${ADMIN?`<div class="sw"><span><b>🛡️ Selfie checks</b><br><span class="small">${VPEND.n||0} waiting</span></span><button class="btn sm" data-a="vadmin">Open</button></div>`:''}</div>
  <div class="card"><h2>Privacy</h2>
   <div class="sw"><span><b>🌍 My country</b><br><span class="small">${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'Not set'}</span></span><button class="ghost sm" data-a="mycc">Change</button></div>
   <div class="sw"><span><b>📍 Nearby</b><br><span class="small">Let people in your city find you (rough distance only)</span></span><button class="ghost sm" data-a="nearby">Open</button></div>
@@ -866,8 +923,8 @@ function vStore(){const p=isPrem();
  <div class="card"><span class="small">Payments are processed securely by Razorpay (UPI, cards, wallets). Coins and Premium have no cash value. See our refund rules.</span><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span></div>`}
 // ---------- server ----------
 async function profilesFor(ids,force){ids=[...new Set(ids)].filter(i=>i&&i!==uid&&(force||!(LIVE[i]&&LIVE[i].loaded)));if(!ids.length)return;
- const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,photo_url,bio,mood,voice_url,premium_until,boost_until,gender,age,country').in('id',ids);
- (data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{loaded:true,nick:String(r.nickname||'Player'),av:okAv(r.avatar),ints:Array.isArray(r.interests)?r.interests.map(String):[],photo:!!r.photo_url,bio:r.bio?String(r.bio):'',mood:r.mood?String(r.mood):'',voice:!!r.voice_url,gender:G[r.gender]?r.gender:'',age:r.age||null,cc:r.country||'',premium:!!r.premium_until&&Date.parse(r.premium_until)>Date.now(),boost:r.boost_until&&Date.parse(r.boost_until)>Date.now()?Date.parse(r.boost_until):0})})}
+ const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,photo_url,bio,mood,voice_url,premium_until,boost_until,gender,age,country,verified').in('id',ids);
+ (data||[]).forEach(r=>{LIVE[r.id]=Object.assign(LIVE[r.id]||{},{loaded:true,nick:String(r.nickname||'Player'),av:okAv(r.avatar),ints:Array.isArray(r.interests)?r.interests.map(String):[],photo:!!r.photo_url,bio:r.bio?String(r.bio):'',mood:r.mood?String(r.mood):'',voice:!!r.voice_url,gender:G[r.gender]?r.gender:'',age:r.age||null,cc:r.country||'',vf:!!r.verified,premium:!!r.premium_until&&Date.parse(r.premium_until)>Date.now(),boost:r.boost_until&&Date.parse(r.boost_until)>Date.now()?Date.parse(r.boost_until):0})})}
 function applyReqRow(r){const o=r.from_id===uid?r.to_id:r.from_id;if(!o||BLOCKED.has(o))return null;const prev=(LIVE[o]||{}).st,st=r.status==='accepted'?'friend':r.status==='declined'?null:(r.from_id===uid?'sent':'in');
  REQ[o]=r.id;LIVE[o]=Object.assign(LIVE[o]||{nick:'Player',av:'🙂'},{st,super:!!r.is_super});return {o,prev,st}}
 async function onReq(r){const x=applyReqRow(r);if(!x)return;await profilesFor([x.o]);const n=(LIVE[x.o]||{}).nick;
@@ -879,11 +936,11 @@ async function start(){
  if(!window.supabase){app.innerHTML='<div class="card"><h2>Cannot connect</h2><p class="small">Check your internet and reload.</p></div>';return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);
  const {data:{session}}=await sb.auth.getSession();
- if(session){const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,age,bio,mood,show_online,boost_until,photo_url,voice_url,ref_code,chat_lang,gender,country').eq('id',session.user.id);
+ if(session){const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,age,bio,mood,show_online,boost_until,photo_url,voice_url,ref_code,chat_lang,gender,country,verified').eq('id',session.user.id);
   const prof=Array.isArray(data)?data[0]:data;
   if(prof){uid=session.user.id;loadMe(prof);try{const {data:bd}=await sb.rpc('my_birth_date');if(bd)ME.dob=String(bd)}catch(_){}await goLive();return}}
  render()}
-function loadMe(p){Object.assign(ME,{nick:String(p.nickname||''),av:okAv(p.avatar),ints:Array.isArray(p.interests)?p.interests.map(String):[],bio:p.bio?String(p.bio):'',mood:p.mood?String(p.mood):'',show:p.show_online!==false,boost_until:p.boost_until||null,photo:!!p.photo_url,voice:!!p.voice_url,ref:p.ref_code?String(p.ref_code):'',gender:G[p.gender]?p.gender:'',ageY:p.age||null,cc:p.country||'',age:true})}
+function loadMe(p){Object.assign(ME,{nick:String(p.nickname||''),av:okAv(p.avatar),ints:Array.isArray(p.interests)?p.interests.map(String):[],bio:p.bio?String(p.bio):'',mood:p.mood?String(p.mood):'',show:p.show_online!==false,boost_until:p.boost_until||null,photo:!!p.photo_url,voice:!!p.voice_url,ref:p.ref_code?String(p.ref_code):'',gender:G[p.gender]?p.gender:'',ageY:p.age||null,cc:p.country||'',vf:!!p.verified,age:true})}
 async function join(){S.err='';render();
  try{let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
@@ -895,11 +952,13 @@ async function join(){S.err='';render();
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
  sb.rpc('touch_active').then(()=>{});setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
+ sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
+ loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
  if(!ME.cc){const g=guessCC();if(g){ME.cc=g;sb.from('profiles').update({country:g}).eq('id',uid).then(()=>{})}}
  presCh=sb.channel('online',{config:{presence:{key:uid}}});
  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();
    livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,a])=>({id:k,p:a[0]||{}})).filter(x=>typeof x.p.nick==='string');
-   livePeers.forEach(({id,p})=>{LIVE[id]=Object.assign(LIVE[id]||{},{nick:String(p.nick).slice(0,16),av:okAv(p.av),ints:Array.isArray(p.ints)?p.ints.map(String).slice(0,3):[],mood:typeof p.mood==='string'?p.mood.slice(0,40):'',cc:/^[A-Z]{2}$/.test(p.cc||'')?p.cc:((LIVE[id]||{}).cc||'')})});render()})
+   livePeers.forEach(({id,p})=>{LIVE[id]=Object.assign(LIVE[id]||{},{nick:String(p.nick).slice(0,16),av:okAv(p.av),ints:Array.isArray(p.ints)?p.ints.map(String).slice(0,3):[],mood:typeof p.mood==='string'?p.mood.slice(0,40):'',cc:/^[A-Z]{2}$/.test(p.cc||'')?p.cc:((LIVE[id]||{}).cc||'')})});render();profilesFor(livePeers.map(x=>x.id)).then(render)})
   .subscribe(x=>{if(x==='SUBSCRIBED')track()});
  const [fr,bl,cs]=await Promise.all([sb.from('friend_requests').select('*'),sb.from('blocks').select('blocked_id'),sb.from('photo_consents').select('giver,receiver')]);
  (bl.data||[]).forEach(r=>BLOCKED.add(r.blocked_id));(cs.data||[]).forEach(r=>CONS.add(r.giver+'>'+r.receiver));
@@ -1377,6 +1436,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.sc){b.disabled=true;startChat(d.sc).finally(()=>{b.disabled=false});return}
  if(d.jg){ME.gender=d.jg;saveDraft();render();return}
  if(d.pgen){ME.gender=d.pgen;render();return}
+ if(d.vok){b.disabled=true;vReview(d.vok,true);return}
+ if(d.vno){modal(`<h2>Reject why?</h2>${['Pose does not match','Face is not clear','Photo of a screen or picture','Looks under 18'].map(t=>`<button class="ghost" data-m="vno:${d.vno}:${t}">${t}</button>`).join('')}<button class="ghost" data-m="no">Cancel</button>`,'bot');return}
  if(d.km){NEAR.km=+d.km;ls.set('pehchaan.km',NEAR.km);NEAR.list=null;loadNear();return}
  if(d.wcc){WORLD.cc=d.wcc;ls.set('pehchaan.wcc',d.wcc);render();return}
  if(d.gp){ls.set('pehchaan.gp'+'ref',d.gp);render();return}
@@ -1411,6 +1472,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
+ if(a==='verify'){S.view='verify';VF.row=undefined;VF.err='';render();window.scrollTo(0,0);return}
+ if(a==='vfgo'){vfStart();return}
+ if(a==='vfcam'){camOpen();return}
+ if(a==='vfshot'){camShot();return}
+ if(a==='vfre'){VF.shot=null;VF.blob=null;camOpen();return}
+ if(a==='vfsend'){vfSend();return}
+ if(a==='vadmin'){S.view='vadmin';VPEND=[];render();window.scrollTo(0,0);return}
  if(a==='nearoff'){nearOff();return}
  if(a==='wall'){worldSheet();return}
  if(a==='mycc'){modal(`<h2>🌍 My country</h2><div class="flags all">${CC.map(([c,n])=>`<button class="fchip ${ME.cc===c?'on':''}" data-m="mycc:${c}"><b>${flag(c)}</b><span>${esc(n)}</span></button>`).join('')}</div><button class="ghost" data-m="no">Close</button>`,'bot');return}
@@ -1445,7 +1513,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='copy'){const m=(LMSG[S.lp]||[]).find(x=>String(x[2])===[...S.sel][0]);S.sel=new Set();render();if(m){try{navigator.clipboard.writeText(m[1]).then(()=>toast('Message copied'),()=>toast('Could not copy'))}catch(_){toast('Could not copy')}}return}
  if(a==='delsel'){const ids=[...S.sel],L=LMSG[S.lp]||[],ms=ids.map(i=>L.find(x=>String(x[2])===i)).filter(Boolean),mine=ms.length&&ms.every(m=>m[0]==='b'&&m[4]!=='deleted');S.delIds=ids;
   modal(`<h2 style="font-weight:500">Delete ${ids.length>1?ids.length+' messages':'message'}?</h2>${mine?'':'<p class="small">Only your own messages can be deleted for everyone.</p>'}<div class="dlg col">${mine?'<button data-m="delall">Delete for everyone</button>':''}<button data-m="delme">Delete for me</button><button data-m="no">Cancel</button></div>`);return}
- if(a==='back'){S.sel=new Set();S.info=false;if(S.view==='mini'){mgStop();S.view=null;S.tab='play';render();window.scrollTo(0,0);return}if(S.view==='store'){S.view=S.prevView==='chat'?'chat':null;render();return}const was=S.view;if(was==='chat'&&pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.matching=false;if(was==='chat')S.tab='chats';render()}
+ if(a==='back'){camStop();VF.job=null;S.sel=new Set();S.info=false;if(S.view==='mini'){mgStop();S.view=null;S.tab='play';render();window.scrollTo(0,0);return}if(S.view==='store'){S.view=S.prevView==='chat'?'chat':null;render();return}const was=S.view;if(was==='chat'&&pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.matching=false;if(was==='chat')S.tab='chats';render()}
  if(a==='gback'){S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}
  if(a==='gprev'){S.lq=Math.max(0,S.lq-1);render()}
  if(a==='gnext'){const n=(S.lg==='tot'?Q:RQ).length;if(S.lq<n-1){S.lq++;render()}else{S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}}
@@ -1464,6 +1532,7 @@ $('mod').addEventListener('change',e=>{if(e.target.id==='autotr'){ls.set('pehcha
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
+ if(m&&m.startsWith('vno:')){const [,id,...t]=m.split(':');closeModal();vReview(id,false,t.join(':'));return}
  if(m&&m.startsWith('mycc:')){ME.cc=m.slice(5);closeModal();sb.from('profiles').update({country:ME.cc}).eq('id',uid).then(r=>toast(r.error?'Could not save: '+r.error.message:'✅ Country saved: '+flag(ME.cc)+' '+ccName(ME.cc)));track();render();return}
  if(m&&m.startsWith('wcc:')){WORLD.cc=m.slice(4);ls.set('pehchaan.wcc',WORLD.cc);closeModal();render();window.scrollTo(0,0);return}
  if(m&&m.startsWith('sp:')){S.stkPack=m.slice(3);modal(stkSheet(),'bot');return}
@@ -1525,7 +1594,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2059';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-2116';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
