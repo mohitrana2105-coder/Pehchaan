@@ -241,6 +241,7 @@ body{top:0!important;position:static!important}.goog-text-highlight{background:n
 .langs button{display:flex;justify-content:space-between;align-items:center;padding:0 6px;min-height:48px;border-radius:0;text-align:start;font-size:16px}
 .langs button+button{border-top:1px solid var(--line)}.langs button.on{color:var(--gr);font-weight:700}
 .lchip{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:6;background:var(--pill);font-weight:600;font-size:13px;min-height:32px;padding:0 12px}
+.trl{display:block;font-size:11.5px;color:var(--gr);min-height:0;padding:3px 0 0;border-radius:0;font-weight:600;text-align:start}
 </style>
 </head>
 <body>
@@ -331,7 +332,7 @@ const HID=new Set((ls.get('pehchaan.hid')||[]).map(String));
 
 // ---------- state ----------
 let sb=null,uid=null,ME={nick:'',av:'',ints:[],bio:'',mood:'',show:true,age:false,photo:false,voice:false};
-let S={tab:'chats',sel:new Set(),view:null,lp:null,lg:'tot',lq:0,matching:false};
+let S={tab:'chats',sel:new Set(),orig:new Set(),view:null,lp:null,lg:'tot',lq:0,matching:false};
 const LIVE={},REQ={},LMSG={},SUM={},GA={},CONS=new Set(),PHOTO={},VURL={},BLOCKED=new Set(),TYPING={};
 const WALLET={coins:0,premium_until:null,last_free_boost:null};
 const PRODUCTS=[['premium_month','👑 Premium','₹149','30 days + 100 coins'],['coins_100','🪙 100','₹49','coins'],['coins_300','🪙 300','₹129','coins · best value'],['coins_1000','🪙 1000','₹349','coins · save 29%']];
@@ -342,18 +343,34 @@ const LANGS=[['en','English'],['hi','हिन्दी','Hindi'],['bn','বা�
  ['es','Español','Spanish'],['fr','Français','French'],['de','Deutsch','German'],['pt','Português','Portuguese'],['it','Italiano','Italian'],['ru','Русский','Russian'],['ar','العربية','Arabic'],['fa','فارسی','Persian'],['tr','Türkçe','Turkish'],['id','Bahasa Indonesia','Indonesian'],['ms','Bahasa Melayu','Malay'],['fil','Filipino','Filipino'],['vi','Tiếng Việt','Vietnamese'],['th','ไทย','Thai'],['zh-CN','中文 (简体)','Chinese'],['ja','日本語','Japanese'],['ko','한국어','Korean'],['sw','Kiswahili','Swahili'],['pt-PT','Português (Portugal)','Portuguese, Portugal'],['si','සිංහල','Sinhala'],['my','မြန်မာ','Burmese']];
 const curLang=()=>ls.get('pehchaan.lang')||'en';
 const langName=c=>{const l=LANGS.find(x=>x[0]===c);return l?l[1]:c};
-const trMsgs=()=>!!ls.get('pehchaan.trmsg');
+const trMsgs=()=>false;
+// ---------- chat translation: runs on the reader's phone, language detected automatically ----------
+const chatLang=()=>{const c=ls.get('pehchaan.clang');if(c)return c;if(curLang()!=='en')return curLang();const d=(navigator.language||'en').toLowerCase(),m=LANGS.find(l=>d===l[0].toLowerCase()||d.split('-')[0]===l[0]);return m?m[0]:'en'};
+const autoTr=()=>ls.get('pehchaan.autotr')!==0;
+const TRC=ls.get('pehchaan.trc')||{},TRP=new Set();let trFail=0;
+const trKey=t=>chatLang()+'|'+t,trGet=t=>TRC[trKey(t)];
+async function gtx(t,to){const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(to)+'&dt=t&q='+encodeURIComponent(t.slice(0,1500)));
+ if(!r.ok)throw new Error('http '+r.status);const j=await r.json(),src=String(j[2]||''),o=(j[0]||[]).map(x=>x&&x[0]||'').join('').trim();
+ return !o||src.split('-')[0]===to.split('-')[0]||o.toLowerCase()===t.trim().toLowerCase()?'':o}
+function queueTr(texts){if(!autoTr()||Date.now()-trFail<60000)return;const to=chatLang();
+ const need=[...new Set(texts)].filter(t=>t&&/\p{L}/u.test(t)&&trGet(t)===undefined&&!TRP.has(trKey(t))).slice(0,25);if(!need.length)return;need.forEach(t=>TRP.add(trKey(t)));
+ (async()=>{let got=0;for(let i=0;i<need.length;i+=4)await Promise.all(need.slice(i,i+4).map(async t=>{try{TRC[to+'|'+t]=await gtx(t,to);got++}catch(_){trFail=Date.now()}finally{TRP.delete(to+'|'+t)}}));
+  const ks=Object.keys(TRC);if(ks.length>1500)ks.slice(0,ks.length-1500).forEach(k=>delete TRC[k]);ls.set('pehchaan.trc',TRC);if(got)render()})()}
+function trView(key,text){if(!autoTr())return [esc(text),''];const t=trGet(text);if(!t)return [esc(text),''];const orig=S.orig.has(key);
+ return [esc(orig?text:t),`<button class="trl" data-tro="${key}">🌐 ${orig?'Show translation':'Translated · see original'}</button>`]}
 function gtCookie(code){const host=location.hostname,parts=host.split('.'),doms=['',host,'.'+host];if(parts.length>2)doms.push('.'+parts.slice(-2).join('.'));
  for(const d of doms){const dm=d?';domain='+d:'';if(code==='en')document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+dm;else document.cookie=`googtrans=/en/${code};path=/${dm}`}}
 function startTranslate(){const c=curLang();document.documentElement.lang=c;if(c==='en'){gtCookie('en');return}gtCookie(c);
  window.gtInit=()=>{try{new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gt')}catch(_){}};
  const sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=gtInit';sc.onerror=()=>toast('Could not load translation. Check your internet.');document.head.append(sc)}
 function setLang(c){ls.set('pehchaan.lang',c);gtCookie(c);location.reload()}
-function langSheet(){const q=(S.lq2||'').toLowerCase(),c=curLang(),L=LANGS.filter(l=>!q||l.join(' ').toLowerCase().includes(q));
- return `<h2>🌐 App language</h2><input id="lsearch" placeholder="Search language" value="${esc(S.lq2||'')}" autocomplete="off" translate="no">
-  <div class="langs" translate="no">${L.map(([k,n,e])=>`<button data-m="lang:${k}" class="${k===c?'on':''}"><span>${n}${e?` <span class="small">· ${e}</span>`:''}</span>${k===c?'✓':''}</button>`).join('')||'<div class="empty">No match</div>'}</div>
-  ${c!=='en'?`<label class="sw"><span><b>Also translate chat messages</b><br><span class="small">Messages are sent to Google Translate to show them in ${esc(langName(c))}.</span></span><input type="checkbox" id="trmsg" ${trMsgs()?'checked':''}></label>`:''}
-  <div class="dlg"><button data-m="no">Close</button></div>`}
+function langSheet(){const q=(S.lq2||'').toLowerCase(),cm=S.lmode==='chat',c=cm?chatLang():curLang(),L=LANGS.filter(l=>!q||l.join(' ').toLowerCase().includes(q));
+ return `<h2>${cm?'💬 Show messages in':'🌐 App language'}</h2><input id="lsearch" placeholder="Search language" value="${esc(S.lq2||'')}" autocomplete="off" translate="no">
+   <div class="langs" translate="no">${L.map(([k,n,e])=>`<button data-m="${cm?'clang':'lang'}:${k}" class="${k===c?'on':''}"><span>${n}${e?` <span class="small">· ${e}</span>`:''}</span>${k===c?'✓':''}</button>`).join('')||'<div class="empty">No match</div>'}</div>
+  ${cm?'':`<div class="sec">💬 Chat translation</div>
+  <label class="sw"><span><b>Translate messages I receive</b><br><span class="small">Messages in any other language show in ${esc(langName(chatLang()))}. Tap “see original” any time. Text is sent to Google Translate.</span></span><input type="checkbox" id="autotr" ${autoTr()?'checked':''}></label>
+  <div class="sw"><span><b>Show messages in</b></span><button class="ghost sm" data-m="clpick" translate="no">${esc(langName(chatLang()))}</button></div>`}
+  <div class="dlg"><button data-m="${cm?'langs':'no'}">${cm?'Back':'Close'}</button></div>`}
 // ---------- phone notifications (web push) ----------
 const VAPID_PUB='BLrP0sT0hz45l1mJ1MUxdLfwjppCIbmFMXVCtR6AyfZVgDn8E5exbRHjkONXaADRt7fP1gYmpzre707SKHgSSUg';
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
@@ -593,8 +610,9 @@ function msgHtml(m,sel){const [side,body,id,seen,kind,path,at]=m,sc=sel&&sel.has
  if(kind==='deleted')return `<div class="m ${side} del${sc}" ${da}>${sv('block','bl')}${side==='b'?'You deleted this message':'This message was deleted'}${meta}</div>`;
  if(kind==='gift')return `<div class="m g ${side}${sc}" ${da}>🎁 ${esc(body)}${meta}</div>`;
  if(kind==='sticker'){const x=stkById(body);if(x)return `<div class="m stk ${side}${sc}" ${da}><div class="stkc s-${x[0]}"><b>${x[2]}</b><span>${esc(x[3])}</span></div>${meta}</div>`}
- const inner=kind==='voice'?(VURL[path]&&VURL[path]!=='loading'?`<audio controls preload="metadata" src="${esc(VURL[path])}"></audio>`:(loadVoice(path),'🎙️ Loading voice note…')):esc(body);
- return `<div class="m ${side}${sc}" ${da}>${inner}${meta}</div>`}
+ const [tx,tl]=side==='a'&&kind==='text'?trView('m'+id,body):[esc(body),''];
+ const inner=kind==='voice'?(VURL[path]&&VURL[path]!=='loading'?`<audio controls preload="metadata" src="${esc(VURL[path])}"></audio>`:(loadVoice(path),'🎙️ Loading voice note…')):tx;
+ return `<div class="m ${side}${sc}" ${da}>${inner}${tl}${meta}</div>`}
 let REC=null;
 function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]||0)>Date.now(),p=pts(o),c=compat(o),k=streak(o),fr=u.st==='friend',ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))),sel=S.sel;
  const one=sel.size===1?ms.find(m=>String(m[2])===[...sel][0]):null;
@@ -606,6 +624,7 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  const cb=cBoth(o),crushBtn=MUTUAL.has(o)?`<div class="pbox love"><b>💘 It's mutual!</b><span class="small">You both have a secret crush on each other.</span></div>`:CRUSH.has(o)?`<div class="pbox"><b>💘 You have a secret crush</b><span class="small">${esc(u.nick)} won't know unless they choose you too.</span><button class="ghost sm" data-a="uncrush" style="margin:auto">Take it back</button></div>`:`<div class="pbox"><button class="btn" data-a="crush">💘 Mark as secret crush</button><span class="small">They find out only if they choose you too.</span></div>`;
  const info=S.info?`<div class="ch-info"><div class="bond"><b>${bd.em}</b><div class="pi"><span><b style="font-size:15px">${bd.name}</b> <span class="small">· 💗 ${p} pts</span></span><div class="meter"><i style="width:${bd.next?Math.min((p-bd.from)/(bd.next-bd.from)*100,100):100}%"></i></div><span class="small">${bd.next?`${bd.next-p} more to ${bd.nextName}. Chat, play and Get Closer to grow.`:'The highest level. 💞'}</span></div></div>
   <button class="btn" data-cl="${esc(o)}">💞 Get Closer · ${cb}/36 answered together</button><button class="ghost" data-a="lovecard">📤 Share our love card</button>${crushBtn}<div class="small">📸 ${p>=80?'Photos can unlock now':'Photos can unlock at 80 pts'}</div>${u.mood?`<span class="small">${esc(u.mood)}</span>`:''}${u.bio?`<span class="small">“${esc(u.bio)}”</span>`:''}${u.voice?`<button class="ghost sm" data-play="${esc(o)}">▶ Hear ${esc(u.nick)}'s voice intro</button>`:''}${pb}</div>`:urgent?`<div class="ch-info">${pb}</div>`:'';
+ queueTr(ms.filter(m=>m[0]==='a'&&m[4]==='text').slice(-30).map(m=>m[1]));
  let last='',body='<div class="m s">🔒 Be kind. Never share phone numbers, addresses or money details.</div>';
  for(const m of ms){const d=dkey(m[6]||Date.now());if(d!==last){last=d;body+=`<div class="day">${dayLabel(m[6])}</div>`}body+=msgHtml(m,sel)}
  if(!ms.length)body+='<div class="m s">Say hi! 👋</div>';
@@ -821,7 +840,8 @@ function vRooms(){const nightNow=isNight(),on=livePeers.length+1;
 function vRoom(){const r=S.room,R=ROOMS.find(x=>x[0]===r)||ROOMS[0],L=(RM[r]||[]).filter(m=>!BLOCKED.has(m.user_id));
  let last='',body=`<div class="m s">${R[1]} Welcome to ${R[2]}! Be kind and respectful. 💞</div>`;
  for(const m of L){const d=dkey(m.created_at);if(d!==last){last=d;body+=`<div class="day">${dayLabel(m.created_at)}</div>`}const mine=m.user_id===uid;
-  body+=mine?`<div class="m b">${esc(m.body)}<span class="mt">${hm(m.created_at)}</span></div>`:`<div class="m a rm"><button class="rn" data-who="${esc(m.user_id)}" style="color:${nickCol(m.user_id)}">${esc(okAv(m.avatar))} ${esc(m.nick)}</button>${esc(m.body)}<span class="mt">${hm(m.created_at)}</span></div>`}
+  body+=mine?`<div class="m b">${esc(m.body)}<span class="mt">${hm(m.created_at)}</span></div>`:`<div class="m a rm"><button class="rn" data-who="${esc(m.user_id)}" style="color:${nickCol(m.user_id)}">${esc(okAv(m.avatar))} ${esc(m.nick)}</button>${trView('r'+m.id,m.body).join('')}<span class="mt">${hm(m.created_at)}</span></div>`}
+ queueTr(L.filter(m=>m.user_id!==uid).slice(-30).map(m=>m.body));
  if(!L.length)body+='<div class="m s">No messages yet. Say hi first! 👋</div>';
  return `<div class="chatv"><div class="ch-top"><button class="ib" data-a="rback" aria-label="Back">${sv('back')}</button><span class="av sm" style="background:var(--pill)">${R[1]}</span><div class="who"><b>${R[2]}</b><span>🟢 ${roomHere(r)} here now</span></div></div>
   <div class="msgs" id="msgs"${trMsgs()?"":" translate=\"no\""}>${body}</div><form class="ch-bar" id="rsend"><div class="inp"><input id="rmsg" placeholder="Message everyone" maxlength="300" autocomplete="off" enterkeyhint="send"></div><button class="go" aria-label="Send">${sv('send')}</button></form></div>`}
@@ -997,6 +1017,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.cl){openCloser(d.cl);return}
  if(d.room){openRoom(d.room);return}
  if(d.who){whoSheet(d.who);return}
+ if(d.tro){S.orig.has(d.tro)?S.orig.delete(d.tro):S.orig.add(d.tro);render();return}
  if(d.qs){sendMsg(S.lp,d.qs).catch(er=>toast('Could not send: '+er.message));return}
  if(d.cq!=null){const n=+d.cq;if(n<0){toast('Answer 10 questions of the level before it to open this one');return}S.cq=n;render();window.scrollTo(0,0);return}
  if(d.unl){b.disabled=true;unlockPack(d.unl).finally(render);return}
@@ -1023,7 +1044,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='gift'){modal(`<h2>Send a gift</h2><p class="small">You have 🪙 ${WALLET.coins} coins</p><div class="gifts">${GIFTS.map(([k,e,n,c])=>`<button data-m="g:${k}"><span>${e}</span>${n}<span class="small">${c} 🪙</span></button>`).join('')}</div><div class="dlg"><button data-m="store">Get coins</button><button data-m="no">Cancel</button></div>`,'bot');return}
  if(a==='clback'){openChat(S.lp);return}
  if(a==='rback'){leaveRoom();return}
- if(a==='langs'){S.lq2='';modal(langSheet(),'bot');return}
+ if(a==='langs'){S.lq2='';S.lmode='app';modal(langSheet(),'bot');return}
  if(a==='pushon'){enablePush(true);return}
  if(a==='pushhide'){ls.set('pehchaan.pushhide',1);render();return}
  if(a==='lovecard'){shareCard(S.lp);return}
@@ -1047,14 +1068,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='recnote')recStart('note');if(a==='recintro')recStart('intro');if(a==='recstop')recStop(false);if(a==='reccancel')recStop(true);
  if(a==='consent'){b.disabled=true;sb.from('photo_consents').insert({giver:uid,receiver:S.lp}).then(r=>{if(r.error&&r.error.code!=='23505')toast('Could not save: '+r.error.message);else CONS.add(uid+'>'+S.lp);clearPhotos();render()});return}
  if(a==='unshare'){sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',S.lp).then(()=>{CONS.delete(uid+'>'+S.lp);clearPhotos();render()});return}
- if(a==='cmenu'){const u=LIVE[S.lp]||{};dd([['info',S.info?'Hide contact info':'View contact info'],['closer','💞 Get Closer'],['tod','💋 Truth or Dare'],['tot','🎮 This or That'],['rq','💕 Romantic Q&amp;A'],u.voice&&['intro','▶ Hear voice intro'],['gift','🎁 Send a gift'],['clearchat','🧹 Clear chat'],['report','🚫 Report / Block']]);return}
+ if(a==='cmenu'){const u=LIVE[S.lp]||{};dd([['info',S.info?'Hide contact info':'View contact info'],['closer','💞 Get Closer'],['tod','💋 Truth or Dare'],['tot','🎮 This or That'],['rq','💕 Romantic Q&amp;A'],u.voice&&['intro','▶ Hear voice intro'],['gift','🎁 Send a gift'],['langs',`🌐 Translate: ${autoTr()?langName(chatLang()):'Off'}`],['clearchat','🧹 Clear chat'],['report','🚫 Report / Block']]);return}
  if(a==='saveprof'){const bio=($('bio')||{}).value??ME.bio;ME.bio=bio.replace(/\s+/g,' ').trim().slice(0,160);b.disabled=true;
   sb.from('profiles').update({bio:ME.bio,mood:ME.mood||null,avatar:ME.av,interests:ME.ints.slice(0,3)}).eq('id',uid).then(r=>{toast(r.error?'Could not save: '+r.error.message:'✅ Profile saved');track();render()});return}
  if(a==='invite')invite();
  if(a==='delacc')modal(`<h2>Delete your account?</h2><p class="small">This removes your profile, friends, chats, game answers and photo consents. It cannot be undone.</p><div class="acts"><button class="ghost" data-m="no">Cancel</button><button class="btn" data-m="delyes">Delete</button></div>`);
 });
 $('mod').addEventListener('input',e=>{if(e.target.id==='lsearch'){S.lq2=e.target.value;const pos=e.target.selectionStart;modal(langSheet(),'bot');const i=$('lsearch');i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}});
-$('mod').addEventListener('change',e=>{if(e.target.id==='trmsg'){ls.set('pehchaan.trmsg',e.target.checked?1:0);location.reload()}});
+$('mod').addEventListener('change',e=>{if(e.target.id==='autotr'){ls.set('pehchaan.autotr',e.target.checked?1:0);S.orig=new Set();render();toast(e.target.checked?'🌐 Messages will be translated':'Translation off')}});
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
@@ -1064,7 +1085,9 @@ function act(m,b){const o=S.lp;
  if(m==='nolock'){toast('Unlock this pack to send these stickers');return}
  if(m==='earn'){closeModal();S.view=null;S.tab='play';if(pairCh){sb.removeChannel(pairCh);pairCh=null}render();window.scrollTo(0,0);return}
  if(m&&m.startsWith('lang:')){const c=m.slice(5);closeModal();if(c!==curLang())setLang(c);return}
- if(m==='langs'){S.lq2='';modal(langSheet(),'bot');return}
+ if(m==='langs'){S.lq2='';S.lmode='app';modal(langSheet(),'bot');return}
+ if(m==='clpick'){S.lq2='';S.lmode='chat';modal(langSheet(),'bot');return}
+ if(m&&m.startsWith('clang:')){const c=m.slice(6);ls.set('pehchaan.clang',c);ls.set('pehchaan.autotr',1);S.lmode='app';S.orig=new Set();closeModal();if(uid)sb.from('profiles').update({chat_lang:c}).eq('id',uid).then(()=>{});toast('💬 Messages will show in '+langName(c));render();return}
  if(m==='closer'){closeModal();openCloser(o);return}
  if(m==='tod'){S.deck=S.deck||'truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(m&&m.startsWith('dk:')){S.deck=m.slice(3);S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
@@ -1099,7 +1122,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-1556';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-1627';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
