@@ -440,7 +440,9 @@ const crown=u=>u&&u.premium?' 👑':'';
 let livePeers=[],DAILY={mine:null,counts:[],same:[]},presCh=null,pairCh=null,draftPhoto=null,lastTyping=0;
 const draft=ls.get('pehchaan.draft')||{};Object.assign(ME,draft);
 // ---------- derived ----------
+const HIDC=ls.get('pehchaan.hidc')||{};
 const friends=()=>Object.keys(LIVE).filter(k=>LIVE[k].st==='friend'&&!BLOCKED.has(k));
+const listed=o=>!HIDC[o]||((SUM[o]||{}).t||0)>HIDC[o];
 const online=o=>livePeers.some(p=>p.id===o);
 const ga=o=>GA[o]=GA[o]||{me:{tot:[],rq:[]},them:{tot:[],rq:[]}};
 function addAnswer(r){const mine=r.user_id===uid,o=mine?r.other_id:r.user_id,A=ga(o);(mine?A.me:A.them)[r.game][r.q]={answer:r.answer,own_text:r.own_text?String(r.own_text):''}}
@@ -524,7 +526,7 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
    </div>${inviteCard()}`}
 
 function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=incoming().length,ut=unreadTotal();
- const all=friends().sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;
+ const all=friends().filter(listed).sort((a,b)=>((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0));let f=all;
  if(q)f=f.filter(o=>((LIVE[o]||{}).nick||'').toLowerCase().includes(q));if(fl==='unread')f=f.filter(o=>(SUM[o]||{}).unread);if(fl==='online')f=f.filter(online);
  const fab=`<button class="fab" data-a="find" aria-label="Find a new match">${sv('addchat')}</button>`;
  const head=`<div class="srch">${sv('search')}<input id="csearch" placeholder="Search" value="${esc(S.q||'')}" autocomplete="off" aria-label="Search chats"></div>
@@ -769,6 +771,16 @@ async function sendMsg(o,body,kind,path){const row={sender_id:uid,receiver_id:o,
  (LMSG[o]=LMSG[o]||[]).push(['b',body,data.id,false,row.kind,row.media_path,data.created_at]);
  const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=kind==='voice'?'🎙️ Voice note':body;s.mine=true;s.del=false;s.lseen=false;s.t=Date.now();s.count++;
  if(pairCh)pairCh.send({type:'broadcast',event:'msg',payload:{from:uid,id:data.id,body,kind:row.kind,media_path:row.media_path}}).catch(()=>{});render()}
+function rowSheet(o){const u=LIVE[o]||{};
+ modal(`<div style="display:flex;gap:12px;align-items:center">${avh(o,u.av,'',online(o))}<div><h2 translate="no">${esc(u.nick||'Friend')}</h2><span class="small">${esc(u.mood||'')}</span></div></div>
+  <div class="menu"><button data-m="rowopen" data-o="${esc(o)}">💬 Open chat</button><button data-m="delchat" data-o="${esc(o)}">🗑️ Delete chat</button><button data-m="unfriend" data-o="${esc(o)}" style="color:var(--red)">👋 Remove friend</button><button data-m="rowblock" data-o="${esc(o)}" style="color:var(--red)">🚫 Block</button><button data-m="no">Cancel</button></div>`,'bot')}
+function deleteChat(o){(LMSG[o]||[]).forEach(m=>HID.add(String(m[2])));ls.set('pehchaan.hid',[...HID].slice(-3000));HIDC[o]=Math.max(Date.now(),((SUM[o]||{}).t||0));ls.set('pehchaan.hidc',HIDC);
+ if(S.view==='chat'&&S.lp===o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.tab='chats'}toast('🗑️ Chat deleted');render()}
+async function unfriend(o){const id=REQ[o];if(id){const {error}=await sb.from('friend_requests').delete().eq('id',id);if(error){toast('Could not remove: '+error.message);return}}
+ await Promise.all([sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',o),sb.from('crushes').delete().eq('from_id',uid).eq('to_id',o)]).catch(()=>{});
+ delete REQ[o];if(LIVE[o])LIVE[o].st=null;CONS.delete(uid+'>'+o);CRUSH.delete(o);MUTUAL.delete(o);
+ HIDC[o]=Date.now()+1;ls.set('pehchaan.hidc',HIDC);if(S.view==='chat'&&S.lp===o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.tab='chats'}
+ toast(`👋 ${(LIVE[o]||{}).nick||'Friend'} removed`);render();sync(true)}
 function selToggle(id){id=String(id);S.sel.has(id)?S.sel.delete(id):S.sel.add(id);render()}
 function delForMe(ids){ids.forEach(i=>HID.add(String(i)));ls.set('pehchaan.hid',[...HID].slice(-3000));S.sel=new Set();toast(ids.length>1?ids.length+' messages deleted':'Message deleted');render();sync(true)}
 async function delForAll(ids){const o=S.lp,L=LMSG[o]||[];S.sel=new Set();render();let bad=0;const done=[];
@@ -862,7 +874,7 @@ function deckSheet(){const k=S.deck||'truth',[e,t,L]=DECKS[k],i=(S.card||0)%L.le
 function invite(){const t='Come talk to me on Pehchaan 💞 The dating game where you talk first and see faces later. Join with my link and get 20 ⭐ free: '+refLink();
  if(navigator.share)navigator.share({title:'Pehchaan',text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t).then(()=>toast('Invite link copied'))}catch(_){toast(t)}}}
 async function addFriend(o){if((LIVE[o]||{}).st==='in')return acceptFriend(o);const {data,error}=await sb.from('friend_requests').insert({from_id:uid,to_id:o}).select().single();if(error)throw error;applyReqRow(data);render()}
-async function acceptFriend(o){const {data,error}=await sb.from('friend_requests').update({status:'accepted'}).eq('id',REQ[o]).select().single();if(error)throw error;applyReqRow(data);confetti();render()}
+async function acceptFriend(o){if(HIDC[o]){delete HIDC[o];ls.set('pehchaan.hidc',HIDC)}const {data,error}=await sb.from('friend_requests').update({status:'accepted'}).eq('id',REQ[o]).select().single();if(error)throw error;applyReqRow(data);confetti();render()}
 async function answerGame(o,g,q,ans,txt){const {data,error}=await sb.from('game_answers').insert({user_id:uid,other_id:o,game:g,q,answer:ans,own_text:txt||null}).select().single();if(error)throw error;addAnswer(data);render()}
 async function blockUser(o,reason){await sb.from('reports').insert({reporter_id:uid,reported_id:o,reason});await sb.from('blocks').insert({blocker_id:uid,blocked_id:o});
  if(REQ[o])await sb.from('friend_requests').delete().eq('id',REQ[o]);await sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',o);
@@ -1008,6 +1020,11 @@ app.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.cli
 app.addEventListener('contextmenu',e=>{const el=e.target.closest('.m[data-mid]');if(!el)return;e.preventDefault();if(lpFired)return;clearTimeout(lpT);lpFired=true;selToggle(el.dataset.mid)});
 app.addEventListener('click',e=>{const mc=e.target.closest('.mc');if(mc){memFlip(mc);return}
  const el=e.target.closest('.m[data-mid]');if(!el)return;if(lpFired){lpFired=false;return}if(S.sel.size&&!e.target.closest('audio'))selToggle(el.dataset.mid)});
+let rowT=null,rowFired=false,rowX=0,rowY=0;
+app.addEventListener('pointerdown',e=>{const r=e.target.closest('.crow[data-chat]');rowFired=false;if(!r)return;rowX=e.clientX;rowY=e.clientY;clearTimeout(rowT);rowT=setTimeout(()=>{rowFired=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}rowSheet(r.dataset.chat)},500)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>app.addEventListener(ev,()=>clearTimeout(rowT)));
+app.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-rowX)+Math.abs(e.clientY-rowY)>10)clearTimeout(rowT)});
+app.addEventListener('contextmenu',e=>{const r=e.target.closest('.crow[data-chat]');if(!r)return;e.preventDefault();if(rowFired)return;clearTimeout(rowT);rowFired=true;rowSheet(r.dataset.chat)});
 $('ddbg').addEventListener('click',ddClose);
 $('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ddClose();act(b.dataset.m,b)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#call')||b.closest('#mod')||b.closest('#dd'))return;if(b.type==='submit'&&b.closest('form'))return;const d=b.dataset;
@@ -1030,7 +1047,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.super){b.disabled=true;superReq(d.super).finally(render);return}
  if(d.add){b.disabled=true;addFriend(d.add).catch(er=>{toast('Could not send request: '+er.message);render()});return}
  if(d.acc){b.disabled=true;acceptFriend(d.acc).catch(er=>{toast('Could not accept: '+er.message);render()});return}
- if(d.chat){openChat(d.chat);return}
+ if(d.chat){if(rowFired&&b.classList.contains('crow')){rowFired=false;return}openChat(d.chat);return}
  if(d.play){d.play===uid?playIntro(uid):playIntro(d.play);return}
  if(d.dq!=null){b.disabled=true;sb.from('daily_answers').insert({user_id:uid,day:today(),answer:+d.dq}).then(r=>{if(r.error&&r.error.code!=='23505')toast('Could not save: '+r.error.message);DAILY.mine=+d.dq;sync(true)});return}
  if(d.pg){S.lp=d.o;S.lg=d.pg;S.lq=0;const A=ga(S.lp),n=(d.pg==='tot'?Q:RQ).length;while(A.me[d.pg][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(S.lp);render();return}
@@ -1068,7 +1085,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='recnote')recStart('note');if(a==='recintro')recStart('intro');if(a==='recstop')recStop(false);if(a==='reccancel')recStop(true);
  if(a==='consent'){b.disabled=true;sb.from('photo_consents').insert({giver:uid,receiver:S.lp}).then(r=>{if(r.error&&r.error.code!=='23505')toast('Could not save: '+r.error.message);else CONS.add(uid+'>'+S.lp);clearPhotos();render()});return}
  if(a==='unshare'){sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',S.lp).then(()=>{CONS.delete(uid+'>'+S.lp);clearPhotos();render()});return}
- if(a==='cmenu'){const u=LIVE[S.lp]||{};dd([['info',S.info?'Hide contact info':'View contact info'],['closer','💞 Get Closer'],['tod','💋 Truth or Dare'],['tot','🎮 This or That'],['rq','💕 Romantic Q&amp;A'],u.voice&&['intro','▶ Hear voice intro'],['gift','🎁 Send a gift'],['langs',`🌐 Translate: ${autoTr()?langName(chatLang()):'Off'}`],['clearchat','🧹 Clear chat'],['report','🚫 Report / Block']]);return}
+ if(a==='cmenu'){const u=LIVE[S.lp]||{};dd([['info',S.info?'Hide contact info':'View contact info'],['closer','💞 Get Closer'],['tod','💋 Truth or Dare'],['tot','🎮 This or That'],['rq','💕 Romantic Q&amp;A'],u.voice&&['intro','▶ Hear voice intro'],['gift','🎁 Send a gift'],['langs',`🌐 Translate: ${autoTr()?langName(chatLang()):'Off'}`],['clearchat','🧹 Clear chat'],['delchat','🗑️ Delete chat'],['unfriend','👋 Remove friend'],['report','🚫 Report / Block']]);return}
  if(a==='saveprof'){const bio=($('bio')||{}).value??ME.bio;ME.bio=bio.replace(/\s+/g,' ').trim().slice(0,160);b.disabled=true;
   sb.from('profiles').update({bio:ME.bio,mood:ME.mood||null,avatar:ME.av,interests:ME.ints.slice(0,3)}).eq('id',uid).then(r=>{toast(r.error?'Could not save: '+r.error.message:'✅ Profile saved');track();render()});return}
  if(a==='invite')invite();
@@ -1088,6 +1105,12 @@ function act(m,b){const o=S.lp;
  if(m==='langs'){S.lq2='';S.lmode='app';modal(langSheet(),'bot');return}
  if(m==='clpick'){S.lq2='';S.lmode='chat';modal(langSheet(),'bot');return}
  if(m&&m.startsWith('clang:')){const c=m.slice(6);ls.set('pehchaan.clang',c);ls.set('pehchaan.autotr',1);S.lmode='app';S.orig=new Set();closeModal();if(uid)sb.from('profiles').update({chat_lang:c}).eq('id',uid).then(()=>{});toast('💬 Messages will show in '+langName(c));render();return}
+ if(m==='rowopen'){closeModal();openChat(b.dataset.o);return}
+ if(m==='delchat'){const x=b.dataset.o||o;modal(`<h2 style="font-weight:500">Delete chat with ${esc((LIVE[x]||{}).nick||'friend')}?</h2><p class="small">Messages are removed from this phone. ${esc((LIVE[x]||{}).nick||'They')} stays your friend, and the chat comes back if they message you.</p><div class="dlg"><button data-m="no">Cancel</button><button data-m="delchatyes" data-o="${esc(x)}">Delete chat</button></div>`);return}
+ if(m==='delchatyes'){closeModal();deleteChat(b.dataset.o);return}
+ if(m==='unfriend'){const x=b.dataset.o||o;modal(`<h2 style="font-weight:500">Remove ${esc((LIVE[x]||{}).nick||'this friend')}?</h2><p class="small">You will no longer be friends. They can't message or call you, and the chat is removed from your list. You can add each other again later.</p><div class="dlg"><button data-m="no">Cancel</button><button data-m="unfriendyes" data-o="${esc(x)}" style="color:var(--red)">Remove</button></div>`);return}
+ if(m==='unfriendyes'){closeModal();unfriend(b.dataset.o);return}
+ if(m==='rowblock'){S.lp=b.dataset.o;act('report',b);return}
  if(m==='closer'){closeModal();openCloser(o);return}
  if(m==='tod'){S.deck=S.deck||'truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(m&&m.startsWith('dk:')){S.deck=m.slice(3);S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
@@ -1122,7 +1145,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-1627';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.20-1638';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
