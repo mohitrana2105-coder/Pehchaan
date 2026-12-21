@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&text=Pehchaan&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap">
 <meta name="theme-color" content="#111b21" media="(prefers-color-scheme: dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111b21);--bg2:light-dark(#f0f2f5,#0b141a);--card:light-dark(#ffffff,#111b21);--ink:light-dark(#111b21,#e9edef);--mut:light-dark(#667781,#8696a0);
@@ -723,6 +724,78 @@ body.night{--card:#1d1330;--bg2:#120a1f;--line:#2e2142}
 .ch-bar .inp{border-radius:26px;box-shadow:0 4px 14px rgb(60 10 80/.08)}
 .go,.micb{background:var(--grad)!important;box-shadow:0 6px 16px rgb(196 60 240/.35)}
 body.night .tabs{background:rgb(29 19 48/.85)}
+
+/* ===== CLASSIC ROYAL GAME THEME ===== */
+.gfs{--gold:#e7c66b;--gold2:#b8862b;--goldd:#7a5512;--cf:'Cinzel','Cormorant Garamond',Georgia,'Times New Roman',serif;
+ background:radial-gradient(110% 60% at 50% 0%,#5a1638 0%,#2c0a20 48%,#12040d 100%);}
+.gfs::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background:
+ radial-gradient(circle at 50% 50%,transparent 38%,var(--gold) 39%,transparent 41%) 0 0/56px 56px,
+ radial-gradient(circle at 0 0,transparent 26%,var(--gold) 27%,transparent 29%) 0 0/56px 56px,
+ radial-gradient(circle at 50% 50%,var(--gold) 0 2px,transparent 3px) 28px 28px/56px 56px}
+.gfs::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #000c}
+.gfs>.gtop,.gfs>.gmain,.gfs>.ebar{position:relative;z-index:1}
+.gfs.snakes{background:radial-gradient(110% 60% at 50% 0%,#0f5a43 0%,#073426 50%,#021510 100%)}
+.gfs.cards{background:radial-gradient(90% 70% at 50% 45%,#1b7a46 0%,#0e5230 55%,#05240f 100%)}
+.gfs .gtop{border-bottom:1px solid #e7c66b55;background:linear-gradient(#0008,#0000);padding:8px 10px}
+.gfs .gtop .gtt{font-family:var(--cf);font-weight:900;letter-spacing:.02em;font-size:16px;color:var(--gold);text-shadow:0 2px 0 #0008,0 0 14px #e7c66b55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfs .botb{font-family:var(--cf);background:#e7c66b22;border:1px solid #e7c66b88;color:var(--gold);letter-spacing:.04em}
+.gfs .gtop .ib{background:radial-gradient(circle at 35% 30%,#3a1a2c,#14060f);box-shadow:inset 0 0 0 1.5px var(--gold),0 3px 8px #0008;color:var(--gold)}
+.gfs .pcard{background:linear-gradient(160deg,#3b1530,#1a0814);border:1.5px solid var(--gold2);box-shadow:inset 0 1px 0 #ffffff22,0 6px 14px #0009;padding:6px 16px 6px 6px}
+.gfs.snakes .pcard{background:linear-gradient(160deg,#12503c,#052419)}.gfs.cards .pcard{background:linear-gradient(160deg,#145c36,#06301a)}
+.gfs .pcard.on{box-shadow:0 0 0 2px var(--gold),0 0 26px #e7c66b99,inset 0 1px 0 #ffffff22;transform:scale(1.04)}
+.gfs .pav{box-shadow:0 0 0 2px var(--gold),inset 0 -3px 0 #0004,0 3px 8px #0008}
+.gfs .pav .ring{border-color:var(--gold);border-right-color:transparent}
+.gfs .pnm b{font-family:var(--cf);font-weight:700;letter-spacing:.03em;font-size:14.5px;color:#fff6dc}
+.gfs .pnm small{font-family:var(--cf);color:var(--gold);opacity:1;letter-spacing:.05em;font-size:11px}
+.gfs .ltip{font-family:var(--cf);font-weight:700;letter-spacing:.04em;color:#fff3cf;text-shadow:0 2px 6px #000a}
+.gfs .ltip small{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.02em;opacity:1}
+.gfs .dice3.go{background:radial-gradient(circle,#e7c66b33,transparent 70%);box-shadow:0 0 0 2px var(--gold),0 0 22px #e7c66baa}
+/* boards in a wooden frame with gold trim */
+.gfs .lboard,.gfs .sboard{border:9px solid #5b3216;border-radius:14px;box-shadow:0 0 0 2px var(--gold),0 0 0 6px #2a1406,0 0 0 8px var(--gold2),0 28px 44px #000c,inset 0 0 0 1px #0006}
+.gfs .sboard{background:#fdf6e3}
+.gfs .gtable.cards{position:relative}
+/* bottom bar */
+.gfs .ebar{background:linear-gradient(#0000,#000a 40%);border-top:1px solid #e7c66b44;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.gfs .ebar button{background:radial-gradient(circle at 35% 30%,#3a1a2c,#14060f);box-shadow:inset 0 0 0 1px #e7c66b66}
+.gfs.snakes .ebar button{background:radial-gradient(circle at 35% 30%,#16533f,#04170f)}
+.gfs .ebar .ecb,.gfs .ebar .esk{background:linear-gradient(145deg,#f3d98b,#b8862b)!important;box-shadow:0 0 0 1.5px #fff3,0 3px 8px #0008}
+.gfs .ebar .esk.on{box-shadow:0 0 0 2px #fff,0 0 16px var(--gold)}
+/* sticker tray */
+.gstray{position:absolute;left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:16;background:linear-gradient(160deg,#2a0f22f2,#10040cf5);border:1.5px solid var(--gold2);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px #000a;animation:sheet .22s ease-out;padding:6px 6px 4px}
+.gfs.snakes .gstray{background:linear-gradient(160deg,#0d3f2ff2,#03160ef5)}
+.gstabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;border-bottom:1px solid #e7c66b33}
+.gstabs button{flex:none;width:38px;height:38px;border-radius:12px;border:0;background:#ffffff10;font-size:20px;padding:0;min-height:0}
+.gstabs button.on{background:#e7c66b33;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.gsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:min(34vh,220px);overflow:auto;padding:6px 2px}
+.gsgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:14px;background:#ffffff0c;padding:6px 2px;min-height:0;color:#fff3cf}
+.gsgrid button:active{transform:scale(.92)}.gsgrid b{font-size:30px;line-height:1.1}.gsgrid span{font-family:var(--cf);font-size:9.5px;letter-spacing:.03em;line-height:1.1;text-align:center;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* flying sticker */
+.fstk{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px 8px;border-radius:22px;background:linear-gradient(160deg,#fffaf0,#f3e1b0);border:2px solid #b8862b;box-shadow:0 10px 26px #000a;min-width:96px}
+.fstk b{font-size:58px;line-height:1}.fstk span{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:13px;color:#5a2a10;letter-spacing:.03em;white-space:nowrap}
+.fstk.me{left:10%;bottom:150px;animation:stkme 3s cubic-bezier(.2,.9,.3,1) forwards}.fstk.op{right:10%;top:120px;animation:stkop 3s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes stkme{0%{transform:translate(0,40px) scale(.2) rotate(-12deg);opacity:0}14%{transform:translate(0,0) scale(1.08) rotate(4deg);opacity:1}24%{transform:scale(1) rotate(-3deg)}80%{transform:translate(var(--dx),-140px) scale(1) rotate(2deg);opacity:1}100%{transform:translate(var(--dx),-200px) scale(.8);opacity:0}}
+@keyframes stkop{0%{transform:translate(0,-40px) scale(.2) rotate(12deg);opacity:0}14%{transform:translate(0,0) scale(1.08) rotate(-4deg);opacity:1}24%{transform:scale(1) rotate(3deg)}80%{transform:translate(var(--dx),140px) scale(1) rotate(-2deg);opacity:1}100%{transform:translate(var(--dx),200px) scale(.8);opacity:0}}
+/* chat sheet in the game */
+.gfs .gchatbox{background:linear-gradient(170deg,#2a0f22,#12050e);color:#fff3cf;border-top:1.5px solid var(--gold2);box-shadow:0 -12px 40px #000c}
+.gfs.snakes .gchatbox{background:linear-gradient(170deg,#0f3d2e,#03150e)}
+.gfs .gch-h b{font-family:var(--cf);color:var(--gold);letter-spacing:.04em}
+.gfs .gchatbox .ib{color:var(--gold)}.gfs .gchatbox .trnote{color:#e7c66bcc}
+.gfs .gchatbox .m.a{background:#ffffff14;color:#fff6e0;border:1px solid #e7c66b33}
+.gfs .gchatbox .m.b{background:linear-gradient(135deg,#f3d98b,#b8862b);color:#2a1406}
+.gfs .gchatbox .m.s{background:#ffffff10;color:#e7c66b}.gfs .gchatbox .gchat{background:transparent!important}.gfs .gtable.cards{font-family:var(--cf)}.gfs .pnm b{max-width:132px}
+.gfs .qchat button{background:#ffffff10;border-color:#e7c66b55;color:#fff3cf;font-family:var(--cf);font-size:12px;letter-spacing:.02em}
+.gfs .gchatbox .bar2 input{background:#ffffff12;color:#fff;border:1px solid #e7c66b55}
+.gfs .gchatbox .bar2 button{background:linear-gradient(145deg,#f3d98b,#b8862b);color:#2a1406}
+.gfs .trtog{background:#ffffff10!important;color:var(--gold)!important;border-color:#e7c66b55!important}
+/* win / lose */
+.gfs .gob{background:linear-gradient(165deg,#3b1530,#14060f);border:2px solid var(--gold);box-shadow:0 0 0 6px #14060f,0 0 0 7px var(--gold2),0 24px 60px #000c}
+.gfs .gob h2{font-family:var(--cf);font-weight:900;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.gfs .gob .btn{background:linear-gradient(145deg,#f3d98b,#b8862b);color:#2a1406;font-family:var(--cf);font-weight:700}
+.gfs .gob .ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold2);font-family:var(--cf)}
+.gfs .gob .small,.gfs .gob .linkb{color:#e7c66bcc}
+#gfxl .lfx{font-family:'Cinzel',Georgia,serif;font-weight:900;letter-spacing:.04em;-webkit-text-stroke:1px #5a2a10;text-shadow:0 3px 0 #000a,0 0 20px #e7c66b}
+#gfxl .lfx:not(.cap):not(.home):not(.six){color:#f3d98b}
+.sbub{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600}
 </style>
 </head>
 <body>
@@ -737,7 +810,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-1819"></script>
+<script src="pt.js?v=2026.12.21-1837"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1748,6 +1821,7 @@ async function markSeen(o){await sb.from('messages').update({seen_at:new Date().
 function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)return;
  pairCh=sb.channel('pair-'+[uid,o].sort().join('-'));
  pairCh.on('broadcast',{event:'gemo'},m=>{const x=m.payload||{};if(x.from!==o||!GEMOJ.includes(x.e))return;if(S.view==='lgame')flyEmo(x.e,false)});
+ pairCh.on('broadcast',{event:'gstk'},m=>{const x=m.payload||{};if(x.from!==o||typeof x.id!=='string'||!stkById(x.id))return;if(S.view==='lgame')flyStk(x.id,false)});
  pairCh.on('broadcast',{event:'p1seen'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='b')r[4]='photo1d'});render()});
  pairCh.on('broadcast',{event:'vseen'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='b'){r[4]='vanished';r[1]=''}});render()});
  pairCh.on('broadcast',{event:'msg'},m=>{const x=m.payload||{};if(x.from!==o)return;gotMsg({id:x.id,sender_id:o,receiver_id:uid,body:String(x.body||'').slice(0,1000),kind:['voice','vanish','photo','photo1'].includes(x.kind)?x.kind:'text',media_path:x.media_path||null,reply_to:+x.reply_to||null,forwarded:!!x.fw,created_at:new Date().toISOString()})})
@@ -2036,6 +2110,16 @@ function flyEmo(e,mine){fxLayer();const L=$('gemo');if(!L)return;const x=documen
 let emoT=0;function sendEmo(e){if(Date.now()-emoT<600)return;emoT=Date.now();flyEmo(e,true);const g=GM[S.gid];
  if(g&&g.bot){if(Math.random()<.55)setTimeout(()=>flyEmo(['😂','😜','😎','🔥','🙈','😍'][Math.floor(Math.random()*6)],false),900+Math.random()*600)}
  else if(pairCh)pairCh.send({type:'broadcast',event:'gemo',payload:{from:uid,e}}).catch(()=>{})}
+// ---------- stickers inside games (fly across the board for both players) ----------
+function gStkTray(){const rec=STKR(),pk=S.gsp||(rec.length?'recent':'love'),items=pk==='recent'?rec.map(id=>stkById(id)).filter(Boolean).map(x=>[x[1],x[2],x[3]]):PACKS[pk].items;
+ return `<div class="gstray"><div class="gstabs">${rec.length?`<button class="${pk==='recent'?'on':''}" data-gsp="recent">🕘</button>`:''}${Object.entries(PACKS).map(([k,p])=>`<button class="${k===pk?'on':''}" data-gsp="${k}" aria-label="${esc(p.name)}">${p.icon}</button>`).join('')}</div>
+ <div class="gsgrid">${items.map(([id,e,t])=>`<button data-gst="${id}" aria-label="${esc(t)}"><b>${e}</b><span>${esc(t)}</span></button>`).join('')}</div></div>`}
+function flyStk(id,mine){const x0=stkById(id);if(!x0)return;fxLayer();const L=$('gemo');if(!L)return;const el=document.createElement('div');el.className='fstk '+(mine?'me':'op');
+ el.innerHTML=`<b>${x0[2]}</b><span>${esc(x0[3])}</span>`;el.style.setProperty('--dx',(Math.random()*80-40)+'px');L.append(el);setTimeout(()=>el.remove(),3200);
+ if(SND.on){tone(mine?660:520,.1,{type:'triangle',vol:.1});tone(mine?990:780,.16,{at:.09,type:'sine',vol:.08})}}
+let stkT=0;function sendGameStk(id){if(!stkById(id)||Date.now()-stkT<1200)return;stkT=Date.now();flyStk(id,true);const r=STKR().filter(x=>x!==id);r.unshift(id);ls.set('pehchaan.stkr',r.slice(0,12));S.gstk=false;render();const g=GM[S.gid];
+ if(g&&g.bot){if(Math.random()<.6)setTimeout(()=>{const P=['j1','j2','c6','m8','s2','s10','n4','y6'];flyStk(P[Math.floor(Math.random()*P.length)],false)},1300+Math.random()*700)}
+ else if(pairCh)pairCh.send({type:'broadcast',event:'gstk',payload:{from:uid,id}}).catch(()=>{})}
 function botEmo(e,ms){setTimeout(()=>{const g=GM[S.gid];if(g&&g.bot&&S.view==='lgame')flyEmo(e,false)},ms||700)}
 function dpop(n){fxLayer();const el=$('dpop');if(!el)return;el.textContent=n;el.className='dpop show d'+n;clearTimeout(dpop.t);dpop.t=setTimeout(()=>{const e=$('dpop');if(e)e.className='dpop'},1200)}
 function lfx(txt,cls){fxLayer();let el=$('lfx');if(!el)return;el.textContent=txt;el.className='lfx show '+(cls||'');clearTimeout(lfx.t);lfx.t=setTimeout(()=>{const e=$('lfx');if(e)e.className='lfx'},1300)}
@@ -2177,9 +2261,9 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="gfs"><div class="e
  const o=gOther(g),u=o===BOT?LIVE[BOT]:(LIVE[o]||{nick:'Friend',av:'🙂'}),st=g.state||{};
  const ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))&&m[4]!=='game').slice(-8),unread=g.bot?0:((SUM[o]||{}).unread||0);
  const done=g.status==='done'?`<div class="gover"><div class="gob"><div class="goe">${g.winner===uid?'🏆':'😢'}</div><h2>${g.winner===uid?'You won!':esc(u.nick)+' won'}</h2>${st.quit?'<span class="small">Someone left the game</span>':''}<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>${g.bot?'<span class="small">Real people are more fun: <button class="linkb" data-a="invite">invite a friend</button></span>':''}</div></div>`:'';
- return `<div class="gfs ${g.kind}"><div class="gtop"><button class="ib" data-a="gleave" aria-label="Back">${sv('back')}</button><b>${gTitle(g.kind)}${g.bot?' <span class="botb">vs 🤖</span>':''}</b><span class="gtr"><button class="ib" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button>${g.status==='playing'?'<button class="ib" data-a="gquit" aria-label="Leave game">🚪</button>':''}</span></div>
+ return `<div class="gfs ${g.kind}"><div class="gtop"><button class="ib" data-a="gleave" aria-label="Back">${sv('back')}</button><b class="gtt">${gTitle(g.kind)}${g.bot?' <span class="botb">vs 🤖</span>':''}</b><span class="gtr">${document.documentElement.requestFullscreen&&matchMedia('(pointer:coarse)').matches?`<button class="ib" data-a="gfull" aria-label="Full screen">⛶</button>`:''}<button class="ib" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button>${g.status==='playing'?'<button class="ib" data-a="gquit" aria-label="Leave game">🚪</button>':''}</span></div>
  <div class="gmain">${g.kind==='snakes'?vSnakes(g):g.kind==='ludo'?vLudo(g):`<div class="gtable cards">${vCards(g)}</div><div class="ltip">${g.status==='playing'?(g.turn===uid?'⭐ Your turn':(o===BOT?'🤖 Bot is thinking…':'⏳ Waiting for '+esc(u.nick))):''}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}</div>
- <div class="ebar"><button class="ecb" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button>${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
+ ${S.gstk?gStkTray():''}<div class="ebar"><button class="ecb" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button><button class="esk ${S.gstk?'on':''}" data-a="gstk" aria-label="Stickers">🎴</button>${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
  ${done}
  ${S.gchat?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 ${esc(u.nick)}</b><span><button class="trtog" data-m="clpick">🌐 ${autoTr()?esc(langName(chatLang())||chatLang()):'Translate off'}</button><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></span></div><div class="small trnote">${autoTr()?'Messages are translated into your language automatically ✨':'Turn on to read every language'}</div><div class="qchat">${(queueTr(QCHAT.concat(g.bot?BOTCHAT.filter(x=>x[0]==='a').map(x=>x[1]):ms.filter(m=>m[0]==='a'&&m[4]==='text').map(m=>m[1]))),QCHAT).map(q=>{const t=chatLang()==='en'?q:(trGet(q)||q);return `<button data-qc="${esc(t)}">${esc(t)}</button>`}).join('')}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${g.bot?(BOTCHAT.slice(-20).map(([sd,t])=>{const tr=sd==='a'&&autoTr()?trGet(t):'';return `<div class="m ${sd}"><span translate="no">${esc(tr||t)}</span>${tr?`<span class="trl">🌐 ${esc(t)}</span>`:''}</div>`}).join('')||'<div class="m s">Say something to the bot! 🤖</div>'):(ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>')}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
 function myGamesCard(){const L0=Object.values(GM).filter(g=>g.status==='playing');if(!L0.length)return '';const L=L0.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)).slice(0,6);
@@ -2424,6 +2508,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.unban){sb.rpc('admin_unban',{p_user:d.unban}).then(r=>{toast(r.error?'Error: '+r.error.message:'♻️ Unbanned');REPS=null;render()});return}
  if(d.ban){modal(`<h2>🚫 Ban this person?</h2><span class="small">They will not be able to chat, play or post. You can unban later.</span>${['Rude or abusive messages','Sexual messages without consent','Spam or scam','Fake profile','Looks under 18'].map(t=>`<button class="ghost" data-m="banr:${d.ban}:${t}">${t}</button>`).join('')}<button class="ghost" data-m="no">Cancel</button>`,'bot');return}
  if(d.emo){sendEmo(d.emo);return}
+ if(d.gst){sendGameStk(d.gst);return}
+ if(d.gsp){S.gsp=d.gsp;render();return}
  if(d.qc){S.gchat=false;render();gameSay(d.qc);return}
  if(d.nudge){sendNudge(d.nudge,b);return}
  if(d.vopen){openVanish(d.vopen,b);return}
@@ -2463,7 +2549,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
- if(a==='gchat'){S.gchat=!S.gchat;render();if(S.gchat)setTimeout(()=>{const x=$('gmsgs');if(x)x.scrollTop=x.scrollHeight},30);return}
+ if(a==='gchat'){S.gchat=!S.gchat;S.gstk=false;render();if(S.gchat)setTimeout(()=>{const x=$('gmsgs');if(x)x.scrollTop=x.scrollHeight},30);return}
  if(a==='reports'){S.view='reports';REPS=null;render();window.scrollTo(0,0);return}
  if(a==='help'){S.view='help';FBS.sent=false;render();window.scrollTo(0,0);return}
  if(a==='fbsend'){fbSend();return}
@@ -2521,6 +2607,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='rcancel'){S.reply=null;render();return}
  if(a==='lroll'){b.disabled=true;lroll();return}
  if(a==='sroll'){b.disabled=true;sroll();return}
+ if(a==='gstk'){S.gstk=!S.gstk;if(S.gstk)S.gchat=false;render();return}
+ if(a==='gfull'){goFull(!document.fullscreenElement);return}
  if(a==='gleave'){leaveGame();return}
  if(a==='gquit'){modal(`<h2 style="font-weight:500">Leave this game?</h2><p class="small">${GM[S.gid]&&GM[S.gid].bot?'The game will end.':'Your friend will win.'}</p><div class="dlg"><button data-m="no">Stay</button><button data-m="gquityes" style="color:var(--red)">Leave</button></div>`);return}
  if(a==='cdraw'){const g=GM[S.gid];if(!g||g.turn!==uid||g.state.drew)return;b.disabled=true;const st=JSON.parse(JSON.stringify(g.state));cdraw(st,uid,1);st.drew=true;st.last='Drew a card.';gSubmit(g,{st,next:uid,winner:null});return}
@@ -2664,7 +2752,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1819';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1837';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
