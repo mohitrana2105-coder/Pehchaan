@@ -205,6 +205,9 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .gchatbox{position:absolute;left:0;right:0;bottom:0;z-index:17;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;max-height:55%;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0008;animation:sheet .25s ease-out}
 @keyframes sheet{from{transform:translateY(100%)}}.gch-h{display:flex;justify-content:space-between;align-items:center}.gchatbox .gchat{flex:1;overflow:auto;min-height:120px}
 .gfs .ucard.back.big{color:#fff}
+.sbub small{display:block;font-size:11px;font-weight:500;opacity:.6;margin-top:2px}
+.trtog{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-size:12px;min-height:0;color:var(--ink);margin-right:6px}
+.gch-h span{display:flex;align-items:center}.trnote{margin:-2px 0 2px}
 .sbub{position:fixed;max-width:62vw;background:#fff;color:#222;font-size:14px;font-weight:600;padding:8px 12px;border-radius:16px;box-shadow:0 6px 18px #0006;z-index:16;animation:bubin .35s cubic-bezier(.2,1.5,.4,1);transition:opacity .4s,transform .4s;word-break:break-word}
 .sbub.me{border-bottom-left-radius:4px;background:linear-gradient(135deg,#ffe2f0,#fff)}.sbub.op{border-top-right-radius:4px}.sbub.out{opacity:0;transform:translateY(-10px)}
 @keyframes bubin{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
@@ -354,7 +357,7 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .menu button{text-align:start;padding:0 4px;min-height:50px;border-radius:0;font-size:15px}
 .menu button+button{border-top:1px solid var(--line)}
 /* dialogs, sheets, dropdown, toast */
-.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:24px;z-index:12}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:24px;z-index:50}
 .modal.on{display:grid}
 .modal .card{max-width:380px;width:100%;margin:0;max-height:85dvh;overflow:auto;border-radius:24px;padding:20px 22px 14px;box-shadow:0 8px 30px rgb(0 0 0/.25)}
 .modal.bot{place-items:end center;padding:0}
@@ -367,7 +370,7 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .dd button{display:block;width:100%;text-align:start;padding:0 20px;min-height:48px;border-radius:0;font-size:15px}
 .dd button:active{background:var(--bg2)}
 .ddbg{position:fixed;inset:0;z-index:10;display:none}.ddbg.on{display:block}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:13;background:light-dark(#323739,#e9edef);color:light-dark(#fff,#111b21);padding:10px 16px;border-radius:8px;font-size:14px;max-width:92vw;display:none;cursor:pointer;box-shadow:0 3px 12px rgb(0 0 0/.25)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;background:light-dark(#323739,#e9edef);color:light-dark(#fff,#111b21);padding:10px 16px;border-radius:8px;font-size:14px;max-width:92vw;display:none;cursor:pointer;box-shadow:0 3px 12px rgb(0 0 0/.25)}
 .toast.on{display:block;animation:b .25s}
 /* calls */
 .call{position:fixed;inset:0;z-index:14;background:#0b141a;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
@@ -691,6 +694,8 @@ const trKey=t=>chatLang()+'|'+t,trGet=t=>TRC[trKey(t)];
 async function gtx(t,to){const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(to)+'&dt=t&q='+encodeURIComponent(t.slice(0,1500)));
  if(!r.ok)throw new Error('http '+r.status);const j=await r.json(),src=String(j[2]||''),o=(j[0]||[]).map(x=>x&&x[0]||'').join('').trim();
  return !o||src.split('-')[0]===to.split('-')[0]||o.toLowerCase()===t.trim().toLowerCase()?'':o}
+async function trNow(t){t=String(t||'');if(!autoTr()||!/\p{L}/u.test(t))return '';const c=trGet(t);if(c!==undefined)return c;if(Date.now()-trFail<60000)return '';
+ try{const to=chatLang(),r=await Promise.race([gtx(t,to),new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),3000))]);TRC[to+'|'+t]=r;ls.set('pehchaan.trc',TRC);return r}catch(_){trFail=Date.now();return ''}}
 function queueTr(texts){if(!autoTr()||Date.now()-trFail<60000)return;const to=chatLang();
  const need=[...new Set(texts)].filter(t=>t&&/\p{L}/u.test(t)&&trGet(t)===undefined&&!TRP.has(trKey(t))).slice(0,25);if(!need.length)return;need.forEach(t=>TRP.add(trKey(t)));
  (async()=>{let got=0;for(let i=0;i<need.length;i+=4)await Promise.all(need.slice(i,i+4).map(async t=>{try{TRC[to+'|'+t]=await gtx(t,to);got++}catch(_){trFail=Date.now()}finally{TRP.delete(to+'|'+t)}}));
@@ -1397,7 +1402,7 @@ function gotMsg(m){if(BLOCKED.has(m.sender_id))return;const o=m.sender_id,L=LMSG
  if(L){if(L.some(x=>x[2]===m.id))return;L.push(['a',String(m.body||''),m.id,false,m.kind||'text',m.media_path||null,m.created_at,m.reply_to||null,null,!!m.forwarded]);markNew(m.id);if(S.view==='chat'&&S.lp===m.sender_id&&m.kind==='text'&&LOVE.test(String(m.body||'')))loveRain()}
  const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=msgLabel(m.kind,m.body);s.mine=false;s.del=false;s.lseen=false;s.t=Date.parse(m.created_at)||Date.now();s.count++;
  TYPING[o]=0;
- if(S.view==='chat'&&S.lp===o&&!document.hidden)markSeen(o);else{s.unread=(s.unread||0)+1;toast('💬 '+((LIVE[o]||{}).nick||'New message')+': '+s.last.slice(0,40),()=>openChat(o))}
+ if(S.view==='chat'&&S.lp===o&&!document.hidden)markSeen(o);else{s.unread=(s.unread||0)+1;if(!(S.view==='lgame'&&S.lp===o))toast('💬 '+((LIVE[o]||{}).nick||'New message')+': '+s.last.slice(0,40),()=>openChat(o))}
  render()}
 // periodic sync: summaries, game answers, consents, requests, daily
 let syncing=false,lastFull=0;
@@ -1627,10 +1632,10 @@ function fxLayer(){let L=document.getElementById('gfxl');if(!L){L=document.creat
 const QCHAT=['Hi! 👋','Good luck 🍀','Nice move! 👏','Oops 😅','Hurry up ⏰','You are good 😍','Not fair 😭','Well played 🤝','Rematch? 🔁','Bye 👋'];
 const BOTSAY=['Haha 😄','Thanks! 🤖','Watch me now 😎','Good luck to you too 🍀','Beep boop 🤖💕','Not bad, human 😜','I am learning from you 🤓','Let\'s go! 🚀'];
 let BOTCHAT=[];
-function gameBubble(t,mine){fxLayer();const L=$('gemo');if(!L)return;const pc=document.querySelector(mine?'.lpan.bot .pcard':'.lpan.top .pcard'),b=document.createElement('div');b.className='sbub '+(mine?'me':'op');b.textContent=String(t).slice(0,120);
+async function gameBubble(t,mine){t=String(t||'');let tr='';if(!mine){tr=await trNow(t)}fxLayer();const L=$('gemo');if(!L)return;const pc=document.querySelector(mine?'.lpan.bot .pcard':'.lpan.top .pcard'),b=document.createElement('div');b.className='sbub '+(mine?'me':'op');b.textContent=(tr||t).slice(0,120);if(tr){const k=document.createElement('small');k.textContent='🌐 '+t.slice(0,60);b.append(k)}
  if(pc){const r=pc.getBoundingClientRect();if(mine){b.style.left=Math.max(8,r.left)+'px';b.style.bottom=(innerHeight-r.top+8)+'px'}else{b.style.right=Math.max(8,innerWidth-r.right)+'px';b.style.top=(r.bottom+8)+'px'}}
  else if(mine){b.style.left='12px';b.style.bottom='150px'}else{b.style.right='12px';b.style.top='90px'}
- L.querySelectorAll('.sbub.'+(mine?'me':'op')).forEach(x=>x.remove());L.append(b);setTimeout(()=>b.classList.add('out'),3800);setTimeout(()=>b.remove(),4300);if(SND.on)tone(mine?880:660,.08,{type:'sine',vol:.08})}
+ L.querySelectorAll('.sbub.'+(mine?'me':'op')).forEach(x=>x.remove());L.append(b);const life=tr?5500:3800;setTimeout(()=>b.classList.add('out'),life);setTimeout(()=>b.remove(),life+500);if(SND.on)tone(mine?880:660,.08,{type:'sine',vol:.08})}
 function gameSay(t){t=String(t||'').trim().slice(0,300);if(!t)return;const g=GM[S.gid];if(!g)return;gameBubble(t,true);
  if(g.bot){BOTCHAT.push(['b',t]);setTimeout(()=>{const r=BOTSAY[Math.floor(Math.random()*BOTSAY.length)];BOTCHAT.push(['a',r]);gameBubble(r,false);if(S.gchat)render()},1100+Math.random()*700);if(S.gchat)render();return}
  sendMsg(S.lp,t).catch(er=>toast('Could not send: '+er.message))}
@@ -1728,7 +1733,7 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="gfs"><div class="e
  <div class="gmain">${g.kind==='ludo'?vLudo(g):`<div class="gtable cards">${vCards(g)}</div><div class="ltip">${g.status==='playing'?(g.turn===uid?'⭐ Your turn':(o===BOT?'🤖 Bot is thinking…':'⏳ Waiting for '+esc(u.nick))):''}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}</div>
  <div class="ebar"><button class="ecb" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button>${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
  ${done}
- ${S.gchat?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 Chat with ${esc(u.nick)}</b><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></div><div class="qchat">${QCHAT.map(q=>`<button data-qc="${esc(q)}">${esc(q)}</button>`).join('')}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${g.bot?(BOTCHAT.slice(-20).map(([sd,t])=>`<div class="m ${sd}">${esc(t)}</div>`).join('')||'<div class="m s">Say something to the bot! 🤖</div>'):(ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>')}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
+ ${S.gchat?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 ${esc(u.nick)}</b><span><button class="trtog" data-m="clpick">🌐 ${autoTr()?esc(langName(chatLang())||chatLang()):'Translate off'}</button><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></span></div><div class="small trnote">${autoTr()?'Messages are translated into your language automatically ✨':'Turn on to read every language'}</div><div class="qchat">${(queueTr(QCHAT.concat(g.bot?BOTCHAT.filter(x=>x[0]==='a').map(x=>x[1]):ms.filter(m=>m[0]==='a'&&m[4]==='text').map(m=>m[1]))),QCHAT).map(q=>{const t=chatLang()==='en'?q:(trGet(q)||q);return `<button data-qc="${esc(t)}">${esc(t)}</button>`}).join('')}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${g.bot?(BOTCHAT.slice(-20).map(([sd,t])=>{const tr=sd==='a'&&autoTr()?trGet(t):'';return `<div class="m ${sd}">${esc(tr||t)}${tr?`<span class="trl">🌐 ${esc(t)}</span>`:''}</div>`}).join('')||'<div class="m s">Say something to the bot! 🤖</div>'):(ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>')}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
 function myGamesCard(){const L0=Object.values(GM).filter(g=>g.status==='playing');if(!L0.length)return '';const L=L0.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)).slice(0,6);
  return `<div class="card"><h2>🎲 Live Ludo & 🃏 Cards</h2><span class="small">Your live games. You can chat inside every game.</span>
   ${L.length?`<div class="list">${L.map(g=>{const o=gOther(g),u=LIVE[o]||{};return `<button class="it" data-game="${g.id}">${avh(o,u.av,'sm')}<span class="pi"><b>${g.kind==='ludo'?'🎲 Ludo':'🃏 Cards'} with ${esc(u.nick||'friend')}</b><span class="small">${g.turn===uid?'⭐ Your turn':'Their turn'}</span></span>${g.turn===uid?'<span class="pill">!</span>':''}</button>`}).join('')}</div>`:''}</div>`}
@@ -2179,7 +2184,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1022';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1026';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
