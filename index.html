@@ -141,6 +141,25 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .gtable .opp{padding:6px 0 6px 18px}.opp .ucard{margin-left:-18px;transform:rotate(var(--r));transform-origin:50% -60%;width:34px;height:50px}
 .gtable button:disabled{opacity:1}.gtable .ucard.back.big:disabled{filter:brightness(.8)}
 .gtable.cards .cdot{width:34px!important;height:34px!important;border:3px solid #fff;box-shadow:0 3px 8px #0008}
+.yard.pg{background:linear-gradient(145deg,#3ccf6e,#148a3c);box-shadow:inset 0 0 0 3px rgb(255 255 255/.25)}
+.yard.py{background:linear-gradient(145deg,#ffd84d,#e0a800);box-shadow:inset 0 0 0 3px rgb(255 255 255/.25)}
+.gtable .lc.pg{background:linear-gradient(145deg,#6ee79a,#1fa553)}.gtable .lc.py{background:linear-gradient(145deg,#ffe680,#f0b400)}
+.gtable .lc.st::after{content:'➤';color:#fff;font-size:12px;text-shadow:0 1px 2px #0006}
+.gtable .lc.p1.st::after{content:'▶'}.gtable .lc.pg.st::after{content:'▼'}.gtable .lc.p2.st::after{content:'◀'}.gtable .lc.py.st::after{content:'▲'}
+.lctr{background:conic-gradient(from 45deg,#1fa553 0 90deg,#1f4fd0 90deg 180deg,#f0b400 180deg 270deg,#d81b4a 270deg)!important;display:grid;place-items:center}
+.lctr span{font-size:20px;filter:drop-shadow(0 2px 2px #0007);animation:bob 2.4s ease-in-out infinite}
+.lem{position:absolute;width:40%;height:40%;display:grid;place-items:center;align-content:center;pointer-events:none;z-index:1}
+.lem b{font-size:40px;opacity:.35;filter:saturate(1.3)}.lem small{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;background:#0005;border-radius:8px;padding:0 6px;max-width:86%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lem.e1{left:0;top:0}.lem.e2{right:0;bottom:0}.lem.eg{right:0;top:0}.lem.ey{left:0;bottom:0}
+.yard i{inset:18%}
+.gtable .tok b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;line-height:1;z-index:1;filter:drop-shadow(0 1px 1px #0008)}
+.gtable .tok.mv{z-index:5;transition:left .15s ease-out,top .15s ease-out;animation:step .17s ease-out}
+@keyframes step{50%{transform:translate(-50%,-110%) scale(1.15)}}
+.lfx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;z-index:9;pointer-events:none;font-size:30px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 3px 0 #0005,0 0 18px #ff4f9a;-webkit-text-stroke:1px #0003}
+.lfx.show{animation:fxpop 1.3s cubic-bezier(.2,1.4,.4,1) forwards}.lfx.six{color:#ffe14d}.lfx.cap{color:#ff4d4d}.lfx.home{color:#7dffb0}.lfx.win{color:#ffd700;font-size:36px}
+@keyframes fxpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-10deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}75%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) scale(.9)}}
+.lboard.shake{animation:shk .45s}@keyframes shk{20%{transform:rotateX(24deg) translateX(-7px)}40%{transform:rotateX(24deg) translateX(7px)}60%{transform:rotateX(24deg) translateX(-4px)}80%{transform:rotateX(24deg) translateX(3px)}}
+.sndb{background:none;border:0;padding:0 2px;min-height:0;font-size:15px;vertical-align:middle}
 .fwl{display:block;font-size:11px;font-style:italic;opacity:.7;margin-bottom:2px}
 mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .srchtop #srchn{margin:0 4px;white-space:nowrap}.srchtop input{flex:1;border:0;background:rgb(255 255 255/.18);color:inherit;border-radius:18px;padding:8px 12px;min-width:0}
@@ -1492,11 +1511,11 @@ const LTRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
 const LSAFE=new Set([0,8,13,21,26,34,39,47]);
 const LHOME={0:[[7,1],[7,2],[7,3],[7,4],[7,5]],26:[[7,13],[7,12],[7,11],[7,10],[7,9]]};
 const LYARD={0:[[2,2],[2,4],[4,2],[4,4]],26:[[11,11],[11,13],[13,11],[13,13]]};
-const LBOARD=(()=>{let h='<div class="yard p1" style="grid-area:1/1/7/7"><i></i></div><div class="yard n" style="grid-area:1/10/7/16"><i></i></div><div class="yard n" style="grid-area:10/1/16/7"><i></i></div><div class="yard p2" style="grid-area:10/10/16/16"><i></i></div><div class="lctr" style="grid-area:7/7/10/10"></div>';
- LTRACK.forEach(([r,c],i)=>{h+=`<div class="lc ${i===0?'p1':i===26?'p2':''} ${LSAFE.has(i)?'safe':''}" style="grid-area:${r+1}/${c+1}"></div>`});
+const LBOARD=(()=>{let h='<div class="yard p1" style="grid-area:1/1/7/7"><i></i></div><div class="yard pg" style="grid-area:1/10/7/16"><i></i></div><div class="yard py" style="grid-area:10/1/16/7"><i></i></div><div class="yard p2" style="grid-area:10/10/16/16"><i></i></div><div class="lctr" style="grid-area:7/7/10/10"><span>🏆</span></div>';
+ LTRACK.forEach(([r,c],i)=>{h+=`<div class="lc ${i===0?'p1 st':i===26?'p2 st':i===13?'pg st':i===39?'py st':''} ${LSAFE.has(i)&&![0,13,26,39].includes(i)?'safe':''}" style="grid-area:${r+1}/${c+1}"></div>`});
  LHOME[0].forEach(([r,c])=>{h+=`<div class="lc p1" style="grid-area:${r+1}/${c+1}"></div>`});LHOME[26].forEach(([r,c])=>{h+=`<div class="lc p2" style="grid-area:${r+1}/${c+1}"></div>`});
  [[0,7],[7,0],[14,7],[7,14]].forEach(([r,c])=>{if(!LTRACK.some(x=>x[0]===r&&x[1]===c))h+=`<div class="lc" style="grid-area:${r+1}/${c+1}"></div>`});
- [[1,7],[2,7],[3,7],[4,7],[5,7],[13,7],[12,7],[11,7],[10,7],[9,7]].forEach(([r,c])=>{h+=`<div class="lc" style="grid-area:${r+1}/${c+1}"></div>`});return h})();
+ [[1,7],[2,7],[3,7],[4,7],[5,7],[13,7],[12,7],[11,7],[10,7],[9,7]].forEach(([r,c],k)=>{h+=`<div class="lc ${k<5?'pg':'py'}" style="grid-area:${r+1}/${c+1}"></div>`});return h})();
 const GM={};let gCh=null;
 const gOther=g=>g.p1===uid?g.p2:g.p1;
 const loff=(g,u)=>u===g.p1?0:26;
@@ -1520,6 +1539,40 @@ function cplayAs(g,me,idx,color){const st=JSON.parse(JSON.stringify(g.state)),o=
  let next=o;const v=cval(c);st.last='';const who=me===uid?'your friend':'you';
  if(v==='S'){next=me;st.last=me===uid?'⊘ Skip! Play again.':'⊘ Skipped you!'}else if(v==='D'){cdraw(st,o,2);next=me;st.last='+2 cards for '+who+'.'}else if(c==='F'){cdraw(st,o,4);next=me;st.last='+4 cards for '+who+'.'}
  st.drew=false;const won=!st.hands[me].length;if(st.hands[me].length===1)st.last+=' One card left!';return {st,next:won?me:next,winner:won?me:null}}
+const SND={on:ls.get('pehchaan.snd')!==false,ctx:null};
+function actx(){if(!SND.ctx){try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(_){return null}}if(SND.ctx.state==='suspended')SND.ctx.resume().catch(()=>{});return SND.ctx}
+document.addEventListener('pointerdown',()=>{if(SND.on&&(S.view==='lgame'))actx()},{passive:true});
+function tone(f,d,o){const c=actx();if(!c||!SND.on)return;o=o||{};const t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.18,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);os.connect(g).connect(c.destination);os.start(t);os.stop(t+d+.02)}
+function noise(d,o){const c=actx();if(!c||!SND.on)return;o=o||{};const t=c.currentTime+(o.at||0),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,o.decay||2);
+ const src=c.createBufferSource();src.buffer=b;const f=c.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.value=o.freq||2500;f.Q.value=o.q||1;const g=c.createGain();g.gain.value=o.vol||.3;src.connect(f).connect(g).connect(c.destination);src.start(t)}
+const sfx={
+ dice(){for(let i=0;i<7;i++)noise(.035,{at:i*.055+Math.random()*.02,freq:1800+Math.random()*1800,q:3,vol:.35});noise(.08,{at:.42,freq:600,q:1.5,vol:.45});tone(140,.12,{at:.42,type:'triangle',vol:.2})},
+ step(){tone(720,.06,{type:'triangle',vol:.14});tone(1080,.05,{at:.025,type:'sine',vol:.07})},
+ cap(){tone(900,.35,{to:120,type:'sawtooth',vol:.12});noise(.3,{freq:900,q:.7,vol:.25,at:.05});tone(220,.25,{at:.32,to:440,type:'square',vol:.08})},
+ home(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,{at:i*.08,type:'triangle',vol:.15}))},
+ six(){[1319,1568,2093].forEach((f,i)=>tone(f,.15,{at:i*.06,vol:.1}))},
+ turn(){tone(880,.12,{vol:.12});tone(1320,.18,{at:.1,vol:.1})},
+ win(){[[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(([f,a])=>tone(f,.28,{at:a,type:'square',vol:.07}));tone(1047,.7,{at:.8,type:'triangle',vol:.14})},
+ lose(){[392,370,349,294].forEach((f,i)=>tone(f,.35,{at:i*.28,type:'triangle',vol:.13,to:i===3?220:undefined}))},
+ card(){noise(.12,{freq:3500,q:.6,vol:.22,ft:'highpass'})},
+ draw(){noise(.18,{freq:1800,q:.5,vol:.2});tone(300,.08,{at:.1,type:'triangle',vol:.06})}};
+function lfx(txt,cls){let el=$('lfx');if(!el)return;el.textContent=txt;el.className='lfx show '+(cls||'');clearTimeout(lfx.t);lfx.t=setTimeout(()=>{const e=$('lfx');if(e)e.className='lfx'},1300)}
+const LPREV={},LANIM={};
+function ludoWatch(g){const st=g.state,P=LPREV[g.id];const snap={pos:JSON.parse(JSON.stringify(st.pos)),dice:st.dice,phase:st.phase,turn:g.turn,status:g.status,v:g.version};
+ if(!P){LPREV[g.id]=snap;return}if(P.v===snap.v&&P.dice===snap.dice&&P.phase===snap.phase&&P.turn===snap.turn&&P.status===snap.status&&JSON.stringify(P.pos)===JSON.stringify(snap.pos))return;
+ LPREV[g.id]=snap;let delay=0;
+ if(snap.phase==='move'&&(P.phase!=='move'||P.dice!==snap.dice)&&snap.dice){sfx.dice();if(snap.dice===6)setTimeout(()=>{sfx.six();lfx('SIX! 🎲','six')},450)}
+ for(const u of [g.p1,g.p2])(snap.pos[u]||[]).forEach((to,i)=>{const from=((P.pos||{})[u]||[])[i];if(from===undefined||from===to)return;const key=g.id+':'+u+':'+i;
+  if(to===-1&&from>=0){setTimeout(()=>{sfx.cap();lfx('💥 Captured!','cap');const b=document.querySelector('.lboard');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}},200);return}
+  if(to>from){const a=LANIM[key];if(a){a.to=to}else{LANIM[key]={cur:from,to};const run=()=>{const A=LANIM[key];if(!A)return;A.cur=A.cur<0?0:A.cur+1;sfx.step();render();
+    if(A.cur>=A.to){delete LANIM[key];if(A.to===56){sfx.home();lfx('🏠 Home!','home')}render()}else setTimeout(run,170)};setTimeout(run,60)}delay=Math.max(delay,(to-Math.max(0,from)+1)*170)}});
+ if(snap.status==='done'&&P.status!=='done')setTimeout(()=>{if(g.winner===uid){sfx.win();lfx('🏆 You win!','win')}else{sfx.lose();lfx('😢 You lost','lose')}},delay+200);
+ else if(snap.turn===uid&&P.turn!==uid&&snap.status==='playing')setTimeout(()=>sfx.turn(),delay+250)}
+let CPREV={};
+function cardsWatch(g){const st=g.state,o=gOther(g),P=CPREV[g.id],snap={top:st.top,mine:(st.hands[uid]||[]).length,opp:(st.hands[o]||[]).length,status:g.status,turn:g.turn};CPREV[g.id]=snap;if(!P)return;
+ if(P.top!==snap.top)sfx.card();else if(snap.mine>P.mine||snap.opp>P.opp)sfx.draw();
+ if(snap.status==='done'&&P.status!=='done')setTimeout(()=>{if(g.winner===uid)sfx.win();else sfx.lose()},300);else if(snap.turn===uid&&P.turn!==uid&&snap.status==='playing')setTimeout(()=>sfx.turn(),350)}
 const BOT='pehchaan-bot';LIVE[BOT]={nick:'Pehchaan Bot',av:'🤖'};
 const rnd6=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%6;
 function newBotGame(kind){closeModal();const id=-Date.now(),st=kind==='cards'?cardsInit(uid,BOT):{pos:{[uid]:[-1,-1,-1,-1],[BOT]:[-1,-1,-1,-1]},phase:'roll',dice:null,sixes:0,last:''};
@@ -1564,13 +1617,14 @@ async function lroll(){let g=GM[S.gid];if(!g||g.turn!==uid||g.state.phase!=='rol
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 const DROT={1:'rotateX(0deg) rotateY(0deg)',6:'rotateY(180deg)',3:'rotateY(-90deg)',4:'rotateY(90deg)',2:'rotateX(-90deg)',5:'rotateX(90deg)'};
 function dice3(v){return `<span class="dscene"><span class="cube" style="--rot:${DROT[v]}">${[1,6,3,4,2,5].map(n=>`<span class="f f${n}">${[1,2,3,4,5,6,7,8,9].map(k=>`<i${PIPS[n].includes(k)?' class="p"':''}></i>`).join('')}</span>`).join('')}</span><span class="dsh"></span></span>`}
-function vLudo(g){const st=g.state,mine=g.turn===uid&&g.status==='playing',d=st.dice,seen={};let toks='';
- for(const u of [g.p1,g.p2])(st.pos[u]||[]).forEach((s,i)=>{let [r,c]=lcell(g,u,s,i);const k=r+','+c;seen[k]=(seen[k]||0)+1;if(s>=0&&s<56&&seen[k]>1){r+=.18*(seen[k]-1);c+=.18*(seen[k]-1)}
-  const can=mine&&st.phase==='move'&&u===uid&&lcan(st,u,i,d);toks+=`<button class="tok ${u===g.p1?'p1':'p2'} ${can?'can':''}" ${can?`data-tok="${i}"`:'disabled'} style="left:${c/15*100}%;top:${r/15*100}%" aria-label="token ${i+1}"><i></i></button>`});
+function vLudo(g){ludoWatch(g);const st=g.state,mine=g.turn===uid&&g.status==='playing',d=st.dice,seen={};let toks='';const avs={[g.p1]:g.p1===uid?ME.av:(LIVE[g.p1]||{}).av,[g.p2]:g.p2===uid?ME.av:(LIVE[g.p2]||{}).av};
+ for(const u of [g.p1,g.p2])(st.pos[u]||[]).forEach((s0,i)=>{const A=LANIM[g.id+':'+u+':'+i],s=A?A.cur:s0;let [r,c]=lcell(g,u,s,i);const k=r+','+c;seen[k]=(seen[k]||0)+1;if(s>=0&&s<56&&seen[k]>1){r+=.18*(seen[k]-1);c+=.18*(seen[k]-1)}
+  const can=!A&&mine&&st.phase==='move'&&u===uid&&lcan(st,u,i,d);toks+=`<button class="tok ${u===g.p1?'p1':'p2'} ${can?'can':''} ${A?'mv':''}" ${can?`data-tok="${i}"`:'disabled'} style="left:${c/15*100}%;top:${r/15*100}%" aria-label="token ${i+1}"><b>${esc(okAv(avs[u]))}</b><i></i></button>`});
  const home=u=>(st.pos[u]||[]).filter(s=>s===56).length;
- return `<div class="lwrap"><div class="lboard">${LBOARD}${toks}</div></div>
+ const em=(cls,e,n)=>`<span class="lem ${cls}"><b>${e}</b>${n?`<small translate="no">${esc(n)}</small>`:''}</span>`;
+ return `<div class="lwrap"><div class="lboard">${LBOARD}${em('e1',okAv(avs[g.p1]),g.p1===uid?'You':(LIVE[g.p1]||{}).nick)}${em('e2',okAv(avs[g.p2]),g.p2===uid?'You':(LIVE[g.p2]||{}).nick)}${em('eg','🍀')}${em('ey','⭐')}${toks}<div id="lfx" class="lfx"></div></div></div>
   <div class="gbar" style="margin-top:8px"><span class="small">🏁 You ${home(uid)}/4 · Them ${home(gOther(g))}/4</span><button class="dice3 ${S.rolled&&Date.now()-S.rolled<700?'roll':''} ${mine&&st.phase==='roll'?'go':''}" data-a="lroll" ${mine&&st.phase==='roll'?'':'disabled'} aria-label="${d?'Dice shows '+d+'. ':''}Roll dice">${dice3(d||5)}</button><span class="small" style="max-width:30%">${mine?(st.phase==='roll'?'Tap the dice!':'Tap a glowing token'):''}</span></div>`}
-function vCards(g){const st=g.state,o=gOther(g),u=LIVE[o]||{nick:'Friend'},mine=g.turn===uid&&g.status==='playing',hand=(st.hands||{})[uid]||[],oh=((st.hands||{})[o]||[]).length;
+function vCards(g){cardsWatch(g);const st=g.state,o=gOther(g),u=LIVE[o]||{nick:'Friend'},mine=g.turn===uid&&g.status==='playing',hand=(st.hands||{})[uid]||[],oh=((st.hands||{})[o]||[]).length;
  return `<div class="opp">${Array.from({length:Math.min(oh,14)},(_,i)=>`<div class="ucard back" style="--r:${((i-(Math.min(oh,14)-1)/2)*-4).toFixed(1)}deg"></div>`).join('')}</div><div class="small" style="text-align:center">${esc(u.nick)} has ${oh} card${oh===1?'':'s'}</div>
   <div class="ctable"><button class="ucard back big" data-a="cdraw" ${mine&&!st.drew?'':'disabled'} aria-label="Draw a card">Draw<br>${(st.deck||[]).length}</button><div class="ucard big top c-${ccol(st.top)}" style="--t:${([...String(st.top)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%13)-6}deg"><small>${clab(st.top)}</small><em>${clab(st.top)}</em><small class="br">${clab(st.top)}</small></div><div style="display:grid;justify-items:center;gap:4px"><span class="small">Colour</span><i class="cdot" style="width:32px;height:32px;background:${CHEX[st.color]}"></i></div></div>
   ${mine&&st.drew?'<button class="ghost sm" data-a="cpass" style="display:block;margin:0 auto">Pass ⏭</button>':''}
@@ -1581,7 +1635,7 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="card"><div class="
  const dot=x=>g.kind==='ludo'?`<i class="cdot" style="background:${x===g.p1?'#be123c':'#1e40af'};width:14px;height:14px"></i>`:'';
  const status=g.status==='done'?(g.winner===uid?'🏆 You won!':`😢 ${esc(u.nick)} won`)+(st.quit?' · someone left':''):(mine?'⭐ Your turn':`Waiting for ${esc(u.nick)}…`);
  const ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))&&m[4]!=='game').slice(-6);
- return `<div class="card" style="padding:10px 12px;gap:6px"><div class="gbar"><span class="gplayer ${g.turn===uid&&g.status==='playing'?'on':''}">${dot(uid)}${esc(ME.av)} You</span><b style="font-size:14px">${g.kind==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'}</b><span class="gplayer ${g.turn===o&&g.status==='playing'?'on':''}" translate="no">${dot(o)}${esc(okAv(u.av))} ${esc(u.nick)}</span></div>
+ return `<div class="card" style="padding:10px 12px;gap:6px"><div class="gbar"><span class="gplayer ${g.turn===uid&&g.status==='playing'?'on':''}">${dot(uid)}${esc(ME.av)} You</span><b style="font-size:14px">${g.kind==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'} <button class="sndb" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button></b><span class="gplayer ${g.turn===o&&g.status==='playing'?'on':''}" translate="no">${dot(o)}${esc(okAv(u.av))} ${esc(u.nick)}</span></div>
   <div style="text-align:center;font-weight:700">${status}</div>${st.last?`<div class="small" style="text-align:center">${esc(st.last)}</div>`:''}</div>
  <div class="card gtable ${g.kind}">${g.kind==='ludo'?vLudo(g):vCards(g)}</div>
  ${g.bot?`<div class="card" style="gap:8px">${g.status==='done'?`<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>`:''}<div class="botnote">🤖 You are playing with the computer. It's fun practice! Real people are more fun: <button class="linkb" data-a="invite">invite a friend</button> or try <button class="linkb" data-a="random">🎲 Random chat</button>.</div>${g.status==='playing'?'<button class="ghost sm" data-a="gquit" style="justify-self:center;color:var(--red)">Leave game</button>':''}</div>`:`<div class="card" style="gap:8px">${g.status==='done'?`<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>`:''}
@@ -1856,6 +1910,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
+ if(a==='snd'){SND.on=!SND.on;ls.set('pehchaan.snd',SND.on);if(SND.on){actx();sfx.turn()}render();return}
  if(a==='sea'){S.view='sea';SEA.n=null;SEA.msg='';render();window.scrollTo(0,0);return}
  if(a==='bthrow'){throwSheet();return}
  if(a==='bfind'){SEA.busy=true;SEA.msg='';SEA.anim='fishing';render();sb.rpc('pick_bottle').then(r=>{setTimeout(()=>{SEA.busy=false;SEA.anim='';if(r.error){SEA.msg=BERR[r.error.message]||r.error.message}else if(!r.data){SEA.msg='The sea is calm… no new bottles right now. Throw one, or come back later 🌊'}else{SEA.cur=r.data;S.brep=false;queueTr&&queueTr([r.data.body]);try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(_){}}render()},1400)});return}
@@ -2035,7 +2090,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-0954';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1002';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
