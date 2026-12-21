@@ -1,7 +1,7 @@
 // Pehchaan service worker: opens the app instantly from the saved copy and fetches the newest copy
 // in the background. The app checks version.json and refreshes itself when an update is ready.
 // Never caches Supabase, translation or any other live data.
-const CACHE = 'pehchaan-v4';
+const CACHE = 'pehchaan-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'];
 const CDN = ['cdn.jsdelivr.net', 'fonts.gstatic.com', 'fonts.googleapis.com'];
