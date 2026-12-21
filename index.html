@@ -806,7 +806,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .gfs.snakes .gtop .ib{background:radial-gradient(circle at 35% 30%,#b07a42,#5e3a18);box-shadow:inset 0 0 0 2px #f6d68e,0 3px 0 #3b220c;color:#fff7d6}
 .gfs.snakes .botb{font-family:var(--jf);background:#fff7d633;border-color:#fff7d6;color:#fff7d6}
 .gfs.snakes .gmain{justify-content:space-evenly;gap:4px;padding:0 6px}
-.stopbar{display:flex;justify-content:flex-start;padding:0 4px}
+.stopbar{display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:0 4px}
 .schip{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:30px;background:#fffbe9;border:3px solid #6b4220;box-shadow:0 3px 0 #4a2c12,0 6px 10px #0003;color:#4a2c12;transition:.25s}
 .schip.on{background:#fff1a6;box-shadow:0 0 0 3px #ffd43b,0 3px 0 #4a2c12,0 0 18px #ffe066;transform:scale(1.05)}
 .sav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#e8f7d6;box-shadow:inset 0 -2px 0 #0002}
@@ -830,15 +830,16 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .gfs.snakes .stok{width:8.6%;aspect-ratio:40/54;height:auto;border-radius:0;background:none!important;box-shadow:none;transform:translate(-50%,-82%);filter:drop-shadow(0 2px 2px #0006)}
 .gfs.snakes .stok svg{width:100%;height:100%;display:block}.gfs.snakes .stok b,.gfs.snakes .stok i{display:none}
 .gfs.snakes .stok.on{animation:pawnhop .9s ease-in-out infinite}@keyframes pawnhop{50%{transform:translate(-50%,-98%)}}
-.sdock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:2px 4px}
+.sdock{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:12px;padding:2px 4px}
 .sdock .schip{justify-self:start}
-.sdice{position:relative;width:96px;height:96px;border-radius:28px;border:0;padding:0;min-height:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff8d6,#f6c85f 70%,#c98a1e);box-shadow:0 0 0 4px #6b4220,0 6px 0 #3b220c,0 12px 20px #0005}
-.sdice .dice3{width:74px;height:74px;padding:0;pointer-events:none}
+.sdice{position:relative;width:68px;height:68px;border-radius:22px;flex:none;border:0;padding:0;min-height:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff8d6,#f6c85f 70%,#c98a1e);box-shadow:0 0 0 4px #6b4220,0 6px 0 #3b220c,0 12px 20px #0005}
+.sdice .dice3{width:52px;height:52px;padding:0;pointer-events:none}.sdice.big{width:92px;height:92px;border-radius:28px}.sdice.big .dice3{width:72px;height:72px}
+.sdice.ghost{visibility:hidden}.sdice.think .cube{animation:wob 1s ease-in-out infinite}
 .sdice.sgo{animation:dgo 1.1s ease-in-out infinite}@keyframes dgo{50%{box-shadow:0 0 0 4px #6b4220,0 6px 0 #3b220c,0 0 0 10px #ffe06688,0 12px 26px #0005}}
 .sdice.wait{filter:saturate(.5) brightness(.92)}.sdice:disabled{opacity:1}
 .sdice.roll .cube{animation:roll3 .7s cubic-bezier(.2,.8,.3,1)}
 .sdice em{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font:700 12px 'Fredoka',system-ui;font-style:normal;color:#fff;background:#e11d48;border-radius:10px;padding:2px 10px;box-shadow:0 2px 0 #7f1d1d;letter-spacing:.06em}
-.stip{justify-self:end;text-align:right;font-family:var(--jf);font-weight:700;font-size:13.5px;color:#fff;text-shadow:0 2px 0 #1f5a1f,0 0 6px #0006;display:flex;flex-direction:column;gap:2px;max-width:120px}
+.stip{justify-self:end;text-align:right;min-width:0;font-family:var(--jf);font-weight:700;font-size:13.5px;color:#fff;text-shadow:0 2px 0 #1f5a1f,0 0 6px #0006;display:flex;flex-direction:column;gap:2px;max-width:120px}
 .stip small{font-weight:500;font-size:11.5px;opacity:.95}
 .gfs.snakes .ebar{background:linear-gradient(#0000,#0f3d14cc 45%);border-top:0}
 .gfs.snakes .ebar button{background:radial-gradient(circle at 35% 30%,#fffbe9,#e9dcb0);box-shadow:0 2px 0 #4a2c12,inset 0 0 0 2px #6b4220}
@@ -870,7 +871,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-1905"></script>
+<script src="pt.js?v=2026.12.21-1912"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -2232,6 +2233,11 @@ const PAWN=(c)=>`<svg viewBox="0 0 40 54" aria-hidden="true"><defs><radialGradie
  <ellipse cx="20" cy="50" rx="14" ry="3.6" fill="#0006"/><path d="M5 47Q20 41 35 47L35 44Q20 38 5 44Z" fill="url(#pw${c})"/><path d="M10.5 44.5Q14 29 16.6 22.5L23.4 22.5Q26 29 29.5 44.5Z" fill="url(#pw${c})"/><ellipse cx="20" cy="22.5" rx="7.5" ry="2.6" fill="url(#pw${c})"/><circle cx="20" cy="13" r="9" fill="url(#pw${c})"/><ellipse cx="16.6" cy="9.4" rx="3.2" ry="2.2" fill="#fff" opacity=".7"/></svg>`;
 function schip(g,u,cls){const me=u===uid,un=u===BOT?LIVE[BOT]:(LIVE[u]||{}),act=g.turn===u&&g.status==='playing',col=u===g.p1?'p1':'p2';
  return `<div class="schip ${col} ${act?'on':''} ${cls}"><span class="sav">${esc(okAv(me?ME.av:un.av))}</span><span class="snm"><b translate="no">${me?'You':esc(un.nick||'Player')}</b><small>📍 ${spos(g,u)||0}</small></span><i class="spwn">${PAWN(col)}</i></div>`}
+function sdie(g,u,big){const me=u===uid,mv=(g.state||{}).mv,act=g.turn===u&&g.status==='playing',mine=me&&act,can=mine&&!sBusy(g)&&!S.srolling,
+  justRolled=mv&&mv.who===u,rolling=justRolled&&S.rolled&&Date.now()-S.rolled<700,dv=justRolled?mv.d:5;
+ if(!act&&!justRolled)return `<span class="sdice ghost ${big?'big':''}"></span>`;
+ return me?`<button class="sdice ${big?'big':''} ${can?'sgo':'wait'} ${rolling?'roll':''}" data-a="sroll" ${can?'':'disabled'} aria-label="Roll dice"><span class="dice3">${dice3(dv)}</span>${can?'<em>ROLL</em>':''}</button>`
+  :`<span class="sdice ${act&&!justRolled?'think':''} ${act?'':'wait'} ${rolling?'roll':''}"><span class="dice3">${dice3(dv)}</span></span>`}
 function vSnakes(g){snakesWatch(g);const st=g.state||{},o=gOther(g),mine=g.turn===uid&&g.status==='playing';
  const p={};let toks='';for(const u of [g.p1,g.p2]){const n=spos(g,u);let [x,y]=scell(n);p[n]=(p[n]||0)+1;if(p[n]>1){x+=2.8;y+=.6}const A=SANIM[g.id],sl=A&&A.who===u&&A.slide,col=u===g.p1?'p1':'p2';
   toks+=`<span class="stok ${col} ${sl?'slide':''} ${g.turn===u&&g.status==='playing'?'on':''}" style="left:${x}%;top:${y}%">${PAWN(col)}</span>`}
@@ -2239,8 +2245,8 @@ function vSnakes(g){snakesWatch(g);const st=g.state||{},o=gOther(g),mine=g.turn=
  const last=mv?`<small>${who==='You'?'':`<span translate="no">${who}</span> `}<span>${who==='You'?'You rolled':'rolled'}</span> ${mv.d}${mv.to>mv.mid?` · <span>🪜 Ladder!</span> ${mv.mid} → ${mv.to}`:mv.to<mv.mid?` · <span>🐍 Snake!</span> ${mv.mid} → ${mv.to}`:mv.mid===mv.from?` · <span>no move</span>`:` · ${mv.from} → ${mv.to}`}</small>`:'';
  const can=mine&&!sBusy(g)&&!S.srolling,rolling=S.rolled&&Date.now()-S.rolled<700,dv=(mv&&mv.d)||5;
  const tip=g.status!=='playing'?'':mine?(sBusy(g)?'…':mv&&mv.who===uid&&mv.d===6?'🎲 Six! Roll again':'👆 Tap the dice!'):(o===BOT?'🤖 Bot is thinking…':'⏳ '+esc((LIVE[o]||{}).nick||'Friend')+'\'s turn');
- return `<div class="stopbar">${schip(g,o,'opp')}</div><div class="swrap"><div class="sboard">${sboardSvg()}${toks}</div></div>
- <div class="sdock">${schip(g,uid,'me')}<button class="sdice ${can?'sgo':'wait'} ${rolling?'roll':''}" data-a="sroll" ${can?'':'disabled'} aria-label="Roll dice"><span class="dice3">${dice3(dv)}</span>${can?'<em>ROLL</em>':''}</button><div class="stip">${tip}${last}</div></div>`}
+ return `<div class="stopbar">${schip(g,o,'opp')}${sdie(g,o)}</div><div class="swrap"><div class="sboard">${sboardSvg()}${toks}</div></div>
+ <div class="sdock">${schip(g,uid,'me')}${sdie(g,uid,true)}<div class="stip">${tip}${last}</div></div>`}
 const SPREV={},SANIM={};
 function snakesWatch(g){const st=g.state||{},mv=st.mv,P=SPREV[g.id];SPREV[g.id]={n:mv?mv.n:0,status:g.status,turn:g.turn};if(!P||!mv||mv.n===P.n)return;
  const key=g.id;sfx.dice();if(mv.who!==uid)S.rolled=Date.now();setTimeout(()=>dpop(mv.d),380);if(mv.d===6&&mv.to!==100)setTimeout(()=>{sfx.six();lfx('SIX! Roll again 🎲','six')},450);
@@ -2825,7 +2831,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1905';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1912';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
