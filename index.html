@@ -173,7 +173,7 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .swrap{width:min(100%,calc(100dvh - 330px));margin:0 auto;perspective:1100px}
 .sboard{position:relative;aspect-ratio:1;border-radius:16px;background:#fff;border:7px solid #fff;box-shadow:0 0 0 3px #ffd36b,0 0 0 7px #1f9d5a,0 24px 40px #000a;transform:rotateX(12deg);transform-origin:50% 100%;overflow:visible}
 .sboard.shake{animation:shk2 .45s}.ssvg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;overflow:visible}
-.ssvg .sn{font:700 2.5px system-ui,sans-serif;fill:#0006}.ssvg .sgoal{font-size:6px;text-anchor:middle}.ssvg .sgo{font:900 2.1px system-ui,sans-serif;fill:#e11d48;text-anchor:middle}
+.ssvg .sn{font:800 3.4px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#3b2414;paint-order:stroke;stroke:#fffdf5;stroke-width:.9px;stroke-linejoin:round}.ssvg .sgoal{font-size:6px;text-anchor:middle}.ssvg .sgo{font:900 2.1px system-ui,sans-serif;fill:#e11d48;text-anchor:middle}
 .ssvg .rail{stroke:#8d5524;stroke-width:1.2;stroke-linecap:round}.ssvg .rung{stroke:#d4a056;stroke-width:.85;stroke-linecap:round}
 .stok{position:absolute;width:7.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-62%);transition:left .2s ease-out,top .2s ease-out;box-shadow:0 3px 0 rgb(0 0 0/.35),0 6px 8px rgb(0 0 0/.35);z-index:2;display:grid;place-items:center}
 .stok.slide{transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1)}
@@ -810,7 +810,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-1837"></script>
+<script src="pt.js?v=2026.12.21-1851"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -2150,7 +2150,7 @@ let SBOARD='';
 function sboardSvg(){if(SBOARD)return SBOARD;let h='<svg class="ssvg" viewBox="-1 -1 102 102" aria-hidden="true"><defs>';
  SNC.forEach(([a,b],i)=>{h+=`<linearGradient id="sg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`});
  h+='<filter id="ssh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".4" dy=".8" stdDeviation=".6" flood-opacity=".45"/></filter></defs>';
- for(let n=1;n<=100;n++){const [x,y]=scell(n),r=Math.floor((n-1)/10),c=SROW[r][(n+r)%2];h+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${c}"/><text x="${x-3.9}" y="${y-2.2}" class="sn">${n}</text>`}
+ let nums='';for(let n=1;n<=100;n++){const [x,y]=scell(n),r=Math.floor((n-1)/10),c=SROW[r][(n+r)%2];h+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${c}" stroke="#0000000d" stroke-width=".2"/>`;if(n!==100&&n!==1)nums+=`<text x="${x-4.4}" y="${y-1.5}" class="sn">${n}</text>`}
  h+=`<text x="${scell(100)[0]}" y="${scell(100)[1]+2.4}" class="sgoal">🏆</text><text x="${scell(1)[0]+1.5}" y="${scell(1)[1]+3.6}" class="sgo">START</text>`;
  for(const [a,b] of Object.entries(SJ)){if(+b<=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L*2.1,py=dx/L*2.1;
   h+=`<g filter="url(#ssh)" class="lad"><line x1="${x1+px}" y1="${y1+py}" x2="${x2+px}" y2="${y2+py}" class="rail"/><line x1="${x1-px}" y1="${y1-py}" x2="${x2-px}" y2="${y2-py}" class="rail"/>`;
@@ -2160,7 +2160,7 @@ function sboardSvg(){if(SBOARD)return SBOARD;let h='<svg class="ssvg" viewBox="-
   const hx=x1-dx/L*1.2,hy=y1-dy/L*1.2,an=Math.atan2(dy,dx)*180/Math.PI;
   h+=`<g filter="url(#ssh)" class="snk"><path d="${d}" stroke="${g}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${dk}" stroke-opacity=".35" stroke-width="3.4" fill="none" stroke-dasharray="1.3 2.2"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width=".7" fill="none" transform="translate(-.5 -.5)"/>
    <g transform="translate(${hx} ${hy}) rotate(${an})"><path d="M-2.6 0 l-1.6 -.7 m1.6 .7 l-1.6 .7" stroke="#e11d48" stroke-width=".35" fill="none"/><ellipse cx=".4" cy="0" rx="3" ry="2.3" fill="${g}"/><circle cx="-.6" cy="-1" r=".75" fill="#fff"/><circle cx="-.6" cy="1" r=".75" fill="#fff"/><circle cx="-.85" cy="-1" r=".38" fill="#111"/><circle cx="-.85" cy="1" r=".38" fill="#111"/></g></g>`;i++}
- return SBOARD=h+'</svg>'}
+ return SBOARD=h+`<g class="snums">${nums}</g><text x="${scell(1)[0]-4.4}" y="${scell(1)[1]-1.5}" class="sn">1</text><text x="${scell(100)[0]-4.4}" y="${scell(100)[1]-1.5}" class="sn">100</text></svg>`}
 const SPREV={},SANIM={};
 function snakesWatch(g){const st=g.state||{},mv=st.mv,P=SPREV[g.id];SPREV[g.id]={n:mv?mv.n:0,status:g.status,turn:g.turn};if(!P||!mv||mv.n===P.n)return;
  const key=g.id;sfx.dice();if(mv.who!==uid)S.rolled=Date.now();setTimeout(()=>dpop(mv.d),380);if(mv.d===6&&mv.to!==100)setTimeout(()=>{sfx.six();lfx('SIX! Roll again 🎲','six')},450);
@@ -2752,7 +2752,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1837';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1851';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
