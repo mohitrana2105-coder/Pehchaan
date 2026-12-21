@@ -67,6 +67,25 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 #lbox img{max-width:100%;max-height:82vh;object-fit:contain}.lbt{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px;padding-top:max(14px,env(safe-area-inset-top));color:#fff}
 .lbt button,.lbt a{background:#fff2;color:#fff;border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:20px;text-decoration:none}.lbt span{font-size:13px;opacity:.85}
 .lcap{position:absolute;bottom:0;left:0;right:0;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));color:#fff;background:linear-gradient(transparent,#000c);text-align:center}
+.seacta{display:flex;gap:12px;align-items:center;margin:0 12px 10px;padding:14px;border-radius:18px;width:calc(100% - 24px);text-align:left;color:#fff;background:linear-gradient(135deg,#2ec5ff,#3a6df0 55%,#6b3cff);box-shadow:0 6px 18px rgb(58 109 240/.3);border:0}
+.seacta .sb{font-size:38px;animation:bob 2.4s ease-in-out infinite}.seacta span{display:flex;flex-direction:column;font-size:12.5px;opacity:.95}.seacta strong{font-size:16px}
+.sea{position:relative;height:210px;margin:0 0 10px;overflow:hidden;background:linear-gradient(#ffb199,#ff7eb3 45%,#7a5cff)}
+.sea .sun{position:absolute;left:50%;top:38px;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(#fff6c8,#ffd36e);box-shadow:0 0 40px #ffe08a}
+.sea .cl{position:absolute;height:16px;border-radius:10px;background:#fff9;animation:drift 18s linear infinite}.sea .c1{top:30px;width:80px;left:-90px}.sea .c2{top:62px;width:56px;left:-60px;animation-delay:-9s}
+.sea .wv{position:absolute;left:-10%;width:220%;height:70px;animation:wave 7s linear infinite}.sea .w1{bottom:44px;fill:#3a7bd5;opacity:.9}.sea .w2{bottom:22px;fill:#2a5db0;animation-duration:5s;animation-direction:reverse}
+.sea .sand{position:absolute;left:0;right:0;bottom:0;height:26px;background:#f5d6a0}
+.sea .btl{position:absolute;left:50%;bottom:66px;font-size:42px;margin-left:-21px;animation:bob 2.6s ease-in-out infinite;z-index:1}
+.sea.throw .btl{animation:fly 1.5s ease-in forwards}.sea.fishing .btl{animation:wash 1.4s ease-out forwards}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-12deg)}}
+@keyframes wave{to{transform:translateX(-45%)}}@keyframes drift{to{transform:translateX(560px)}}
+@keyframes fly{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(60px,-110px) rotate(200deg)}100%{transform:translate(160px,10px) rotate(420deg) scale(.4);opacity:0}}
+@keyframes wash{0%{transform:translate(140px,-10px) scale(.4);opacity:.3}100%{transform:translate(0,46px) rotate(-70deg) scale(1.1)}}
+.letter{margin:0 12px 10px;padding:18px;border-radius:14px;background:#fff8e7;color:#4a3720;box-shadow:0 6px 20px rgb(120 80 20/.18);border:1px solid #f0dfb8;display:flex;flex-direction:column;gap:10px;font-family:Georgia,serif;animation:pop .4s}
+.letter .lh{font-family:inherit;font-weight:700;color:#b5651d}.letter .lbody{font-size:19px;line-height:1.45;white-space:pre-wrap;word-break:break-word}.letter .lfrom{font-size:13px;color:#8a6a40}.letter .lfrom span{opacity:.75}
+.letter textarea{font-family:inherit;background:#fffdf6;color:#4a3720;border:1px solid #e9d3a3;min-height:80px}
+.mybtl{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:var(--bg2);border:0;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:13px}.mybtl span{font-size:12px;color:var(--acd)}
+.seamsg{color:var(--acd);font-weight:600}
+#btxt{min-height:90px}
 .fwl{display:block;font-size:11px;font-style:italic;opacity:.7;margin-bottom:2px}
 mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .srchtop #srchn{margin:0 4px;white-space:nowrap}.srchtop input{flex:1;border:0;background:rgb(255 255 255/.18);color:inherit;border-radius:18px;padding:8px 12px;min-width:0}
@@ -673,7 +692,7 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group');
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:({chats:'Pehchaan',rooms:'Rooms',discover:'Discover',play:'Play',profile:'Profile'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&S.tab==='chats')?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="coinchip" id="coinchip" data-tab="play">⭐ ${PTS.points}</button><button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&S.tab==='chats'));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='chats');
@@ -689,6 +708,7 @@ function render(){
  else if(S.view==='lgame')h=vLGame();
  else if(S.view==='nearby')h=vNearby();
  else if(S.view==='verify')h=vVerify();
+ else if(S.view==='sea')h=vSea();
  else if(S.view==='group')h=vGroup();
  else if(S.view==='dash')h=vDash();
  else if(S.view==='vadmin')h=vAdmin();
@@ -735,6 +755,7 @@ function vDiscover(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(
  return `<div class="card hero"><h2>100% free chat 💬</h2><span>No limits, no requests. Talk to anyone online right now. ${others.length?`<b>${others.length} online</b>`:''}</span><button class="btn" data-a="random">🎲 Random chat · talk to a stranger now</button><button class="btn" data-a="find" style="background:rgb(255 255 255/.2);color:#fff">💘 Find a match</button>
   <button class="btn" data-a="boost" style="background:rgb(255 255 255/.2);color:#fff">${myBoost()?'🚀 Boosted until '+new Date(myBoost()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'🚀 Boost me to the top · free'}</button></div>
   ${ME.vf?'':`<button class="vnudge" data-a="verify"><b>✓</b><span><strong>Get the blue tick</strong>Verified people get more chats</span></button>`}
+  <button class="seacta" data-a="sea"><span class="sb">🍾</span><span><strong>Message in a Bottle</strong>Throw your words into the sea. Someone will find them 🌊</span></button>
   <div class="wtiles"><button class="wtile" data-a="nearby"><b>📍</b><strong>Nearby</strong><span>People in your city</span></button><button class="wtile" data-a="world"><b>🌍</b><strong>Country chat</strong><span>Talk to the world</span></button></div>
   ${inc.length?`<div class="card"><h2>Want to talk to you 💌</h2><div class="list">${inc.map(o=>personRow(o)).join('')}</div></div>`:''}
   ${dailyCard()}
@@ -838,6 +859,29 @@ async function sendNudge(o,b){if(b)b.disabled=true;const r=await sb.rpc('send_nu
   if(r.error.message==='already_today'||r.error.message==='still_active'){NUDGED[o]=Date.now();ls.set('pehchaan.nudged',NUDGED)}toast(msg||'Could not send: '+r.error.message);render();return}
  NUDGED[o]=Date.now();ls.set('pehchaan.nudged',NUDGED);heartBurst(innerWidth/2,innerHeight/2,'💕');toast('💭 Miss you sent to '+((LIVE[o]||{}).nick||'your friend')+' 💕');sync(true);render()}
 let PINS=ls.get('pehchaan.pins')||[],SRH=[];
+// ---------- message in a bottle ----------
+const SEA={n:null,mine:null,cur:null,busy:false,anim:'',msg:''};
+async function seaLoad(){const [c,m]=await Promise.all([sb.rpc('sea_count'),sb.from('bottles').select('id,body,status,replied_by,created_at,held_by').eq('sender_id',uid).order('created_at',{ascending:false}).limit(10)]);
+ SEA.n=c.data||0;SEA.mine=m.data||[];const h=await sb.from('bottles').select('id,body,created_at,sender_id').eq('held_by',uid).eq('status','held').limit(1);if(h.data&&h.data[0]&&!SEA.cur){const r=await sb.rpc('pick_bottle');if(r.data)SEA.cur=r.data}render()}
+function seaScene(){return `<div class="sea ${SEA.anim}"><div class="sky"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i></div><svg class="wv w1" viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 30 Q 100 0 200 30 T 400 30 T 600 30 T 800 30 V60 H0Z"/></svg><div class="btl">🍾</div><svg class="wv w2" viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 30 Q 100 55 200 30 T 400 30 T 600 30 T 800 30 V60 H0Z"/></svg><div class="sand"></div></div>`}
+function bStatus(b){return b.status==='floating'?'🌊 Floating in the sea…':b.status==='held'?'👀 Someone is reading it right now!':b.status==='replied'?'💌 Someone replied! Tap to chat':'🌑 Sank to the bottom'}
+function vSea(){if(SEA.n===null&&!SEA.busy){SEA.busy=true;seaLoad().finally(()=>{SEA.busy=false})}
+ const c=SEA.cur;let card='';
+ if(c){const [tx,tl]=trView('b'+c.id,c.body),who=[c.country?flag(c.country)+' '+esc(ccName(c.country)):'Somewhere 🌍',G[c.gender]?G[c.gender][0]+' '+G[c.gender][1]:'',c.age?c.age+' yrs':''].filter(Boolean).join(' · ');
+  card=`<div class="letter"><div class="lh">🍾 You found a bottle!</div><div class="lbody">“${tx}”</div>${tl}<div class="lfrom">From: ${who}<br><span>${esc(seenAgo(c.created_at).replace('active now','just now'))}</span></div>
+   ${S.brep?`<textarea id="brep" maxlength="500" placeholder="Write your reply… it will start a chat 💬"></textarea><div class="acts"><button class="ghost" data-a="brepx">Cancel</button><button class="btn" data-a="bsend">💌 Send reply</button></div>`
+   :`<div class="acts"><button class="ghost" data-a="bback">🌊 Throw it back</button><button class="btn" data-a="brep">💌 Reply</button></div>`}</div>`}
+ return `${seaScene()}<div class="card seac"><h2>🍾 Message in a Bottle</h2><span class="small">Write a few words and throw them into the sea. Someone, somewhere in the world, will find them. If they reply, a chat begins 💞</span>
+  <div class="small"><b>${SEA.n===null?'…':SEA.n} bottle${SEA.n===1?'':'s'}</b> floating right now</div>
+  <div class="acts"><button class="btn" data-a="bfind" ${SEA.busy||c?'disabled':''}>🎣 Find a bottle</button><button class="ghost" data-a="bthrow">✍️ Throw a bottle</button></div>${SEA.msg?`<span class="small seamsg">${esc(SEA.msg)}</span>`:''}</div>
+ ${card}
+ ${SEA.mine&&SEA.mine.length?`<div class="card"><h2>My bottles</h2>${SEA.mine.map(b=>`<${b.status==='replied'&&b.replied_by?`button data-chat="${esc(b.replied_by)}"`:'div'} class="mybtl"><b>“${esc(b.body.length>70?b.body.slice(0,70)+'…':b.body)}”</b><span>${bStatus(b)}</span></${b.status==='replied'&&b.replied_by?'button':'div'}>`).join('')}</div>`:''}
+ <div class="card"><span class="small">🛟 Be kind. No phone numbers, links or social media in bottles. Up to 3 bottles and 5 finds a day.</span></div>`}
+function throwSheet(){modal(`<h2>✍️ Write your message</h2><span class="small">Anonymous. Someone random will find it. Your name stays hidden until you chat.</span>
+ <textarea id="btxt" maxlength="300" placeholder="Is anyone else awake and looking at the moon? 🌙"></textarea>
+ <div class="row">${['Tell me your favourite song 🎶','Who wants to be my midnight friend? 🌙','Describe your perfect date ☕','Say something nice to a stranger 💐'].map(t=>`<button class="chip" data-m="bt:${esc(t)}">${esc(t)}</button>`).join('')}</div>
+ <button class="btn" data-m="bthrowgo">🍾 Throw into the sea</button><button class="ghost" data-m="no">Cancel</button>`,'bot')}
+const BERR={too_short:'Write a little more 🙂',too_long:'Max 300 letters',no_contacts:'No phone numbers, links or social media please 🛟',three_a_day:'You can throw 3 bottles a day. Come back tomorrow 🌅',five_a_day:'You found 5 bottles today. The sea needs rest until tomorrow 🌊'};
 const PURL={},SEENPIC=new Set(ls.get('pehchaan.seenpic')||[]);let PIC=null;
 async function loadPic(path){if(!path||PURL[path]!==undefined)return;PURL[path]='loading';const {data,error}=await sb.storage.from('chatpics').createSignedUrl(path,3600);
  PURL[path]=!error&&data&&/^(https:|data:image\/)/.test(data.signedUrl)?data.signedUrl:null;render()}
@@ -1732,6 +1776,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
+ if(a==='sea'){S.view='sea';SEA.n=null;SEA.msg='';render();window.scrollTo(0,0);return}
+ if(a==='bthrow'){throwSheet();return}
+ if(a==='bfind'){SEA.busy=true;SEA.msg='';SEA.anim='fishing';render();sb.rpc('pick_bottle').then(r=>{setTimeout(()=>{SEA.busy=false;SEA.anim='';if(r.error){SEA.msg=BERR[r.error.message]||r.error.message}else if(!r.data){SEA.msg='The sea is calm… no new bottles right now. Throw one, or come back later 🌊'}else{SEA.cur=r.data;S.brep=false;queueTr&&queueTr([r.data.body]);try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(_){}}render()},1400)});return}
+ if(a==='bback'){const c=SEA.cur;if(!c)return;sb.rpc('release_bottle',{p_id:c.id});SEA.cur=null;S.brep=false;SEA.anim='throw';SEA.msg='🌊 You threw it back into the sea';render();setTimeout(()=>{SEA.anim='';render()},1600);return}
+ if(a==='brep'){S.brep=true;render();setTimeout(()=>{const t=$('brep');t&&t.focus()},30);return}
+ if(a==='brepx'){S.brep=false;render();return}
+ if(a==='bsend'){const c=SEA.cur,t=(($('brep')||{}).value||'').trim();if(!c||!t){toast('Write a reply first');return}b.disabled=true;sb.rpc('reply_bottle',{p_id:c.id,p_text:t}).then(async r=>{if(r.error){b.disabled=false;toast('Could not reply: '+r.error.message);return}SEA.cur=null;S.brep=false;confetti();toast('💌 Reply sent! Chat started');await sync(true);openChat(r.data)});return}
  if(a==='pic'){picInput().click();return}
  if(a==='editm'){const id=+[...S.sel][0];S.sel=new Set();S.edit=id;S.reply=null;render();setTimeout(()=>{const x=$('cmsg'),m=(LMSG[S.lp]||[]).find(y=>y[2]===id);if(x&&m){x.value=m[1];x.closest('form').classList.add('has');x.focus()}},30);return}
  if(a==='editx'){S.edit=null;const x=$('cmsg');if(x){x.value='';x.closest('form').classList.remove('has')}render();return}
@@ -1811,6 +1862,8 @@ function act(m,b){const o=S.lp;
  if(m==='ponce'){PIC.cap=($('pcap')||{}).value||'';PIC.once=!PIC.once;picSheet();return}
  if(m==='pcancel'){PIC=null;closeModal();return}
  if(m==='psend'){picSend();return}
+ if(m&&m.startsWith('bt:')){const t=$('btxt');if(t){t.value=m.slice(3);t.focus()}return}
+ if(m==='bthrowgo'){const t=(($('btxt')||{}).value||'').trim();if(!t){toast('Write something first');return}b.disabled=true;sb.rpc('throw_bottle',{p_body:t}).then(r=>{if(r.error){b.disabled=false;toast(BERR[r.error.message]||'Could not throw: '+r.error.message);return}closeModal();SEA.anim='throw';SEA.msg='🍾 Your bottle is floating! You will get a message if someone replies.';render();setTimeout(()=>{SEA.anim='';seaLoad()},1600)});return}
  if(m==='sched'){ddClose();openSched();return}
  if(m==='srch'){ddClose();S.srch='';SRH=[];render();setTimeout(()=>{const i=$('chsearch');i&&i.focus()},30);return}
  if(m&&m.startsWith('fwu:')){fwdTo('u',m.slice(4));return}
@@ -1900,7 +1953,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-0727';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-0922';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
