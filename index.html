@@ -205,6 +205,13 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .gchatbox{position:absolute;left:0;right:0;bottom:0;z-index:17;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;max-height:55%;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0008;animation:sheet .25s ease-out}
 @keyframes sheet{from{transform:translateY(100%)}}.gch-h{display:flex;justify-content:space-between;align-items:center}.gchatbox .gchat{flex:1;overflow:auto;min-height:120px}
 .gfs .ucard.back.big{color:#fff}
+.sbub{position:fixed;max-width:62vw;background:#fff;color:#222;font-size:14px;font-weight:600;padding:8px 12px;border-radius:16px;box-shadow:0 6px 18px #0006;z-index:16;animation:bubin .35s cubic-bezier(.2,1.5,.4,1);transition:opacity .4s,transform .4s;word-break:break-word}
+.sbub.me{border-bottom-left-radius:4px;background:linear-gradient(135deg,#ffe2f0,#fff)}.sbub.op{border-top-right-radius:4px}.sbub.out{opacity:0;transform:translateY(-10px)}
+@keyframes bubin{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+#gfxl{position:fixed;inset:0;pointer-events:none;z-index:40}#gfxl[hidden]{display:none}#gfxl .lfx{position:fixed;top:45%}
+.ecb{position:relative;background:linear-gradient(135deg,#ff4f9a,#9b3cff)!important}
+.qchat{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}.qchat button{flex:none;white-space:nowrap;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:6px 12px;font-size:13px;min-height:0;color:var(--ink)}
+.gchatbox .m.a,.gchatbox .m.b{max-width:80%}
 .fwl{display:block;font-size:11px;font-style:italic;opacity:.7;margin-bottom:2px}
 mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .srchtop #srchn{margin:0 4px;white-space:nowrap}.srchtop input{flex:1;border:0;background:rgb(255 255 255/.18);color:inherit;border-radius:18px;padding:8px 12px;min-width:0}
@@ -834,6 +841,7 @@ function render(){
  else if(S.view==='world')h=vWorld();
  else h={discover:vDiscover,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
+ {const L=document.getElementById('gfxl');if(L)L.hidden=S.view!=='lgame'}
  {const v=document.getElementById('vcam');if(v&&VF.stream&&v.srcObject!==VF.stream){v.srcObject=VF.stream;v.play().catch(()=>{})}}
  const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='group'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
  if(!tb.hidden){const u=unreadTotal(),r=incoming().length;
@@ -1385,7 +1393,7 @@ async function goLive(){
   .subscribe();
  inbox();await sync(true);render();if(!G[ME.gender]||!ME.dob)setTimeout(()=>completeSheet(),800);{const dl=(navigator.language||'en').toLowerCase(),m=LANGS.find(l=>l[0]!=='en'&&(dl===l[0].toLowerCase()||dl.split('-')[0]===l[0]));if(m&&!ls.get('pehchaan.lang')&&!ls.get('pehchaan.langask')){ls.set('pehchaan.langask',1);toast(`🌐 Use Pehchaan in ${m[1]}? Tap here`,()=>setLang(m[0]))}}if(pushOK()&&Notification.permission==='granted')enablePush(false);if(/[?&](chat|tab|game)=/.test(location.search)){const h=location.href;history.replaceState(null,'',location.pathname);openLink(h)}}
 function clearPhotos(){Object.keys(PHOTO).forEach(k=>{if(PHOTO[k]!=='loading')delete PHOTO[k]})}
-function gotMsg(m){if(BLOCKED.has(m.sender_id))return;const o=m.sender_id,L=LMSG[o];
+function gotMsg(m){if(BLOCKED.has(m.sender_id))return;const o=m.sender_id,L=LMSG[o];if(S.view==='lgame'&&o===S.lp&&(m.kind||'text')==='text'&&!(L||[]).some(x=>x[2]===m.id))setTimeout(()=>gameBubble(m.body,false),50);
  if(L){if(L.some(x=>x[2]===m.id))return;L.push(['a',String(m.body||''),m.id,false,m.kind||'text',m.media_path||null,m.created_at,m.reply_to||null,null,!!m.forwarded]);markNew(m.id);if(S.view==='chat'&&S.lp===m.sender_id&&m.kind==='text'&&LOVE.test(String(m.body||'')))loveRain()}
  const s=SUM[o]=SUM[o]||{count:0,unread:0,both:new Set()};s.last=msgLabel(m.kind,m.body);s.mine=false;s.del=false;s.lseen=false;s.t=Date.parse(m.created_at)||Date.now();s.count++;
  TYPING[o]=0;
@@ -1615,15 +1623,26 @@ const sfx={
  lose(){[392,370,349,294].forEach((f,i)=>tone(f,.35,{at:i*.28,type:'triangle',vol:.13,to:i===3?220:undefined}))},
  card(){noise(.12,{freq:3500,q:.6,vol:.22,ft:'highpass'})},
  draw(){noise(.18,{freq:1800,q:.5,vol:.2});tone(300,.08,{at:.1,type:'triangle',vol:.06})}};
+function fxLayer(){let L=document.getElementById('gfxl');if(!L){L=document.createElement('div');L.id='gfxl';L.innerHTML='<div id="gemo"></div><div id="dpop" class="dpop"></div><div id="lfx" class="lfx"></div>';document.body.append(L)}L.hidden=S.view!=='lgame';return L}
+const QCHAT=['Hi! 👋','Good luck 🍀','Nice move! 👏','Oops 😅','Hurry up ⏰','You are good 😍','Not fair 😭','Well played 🤝','Rematch? 🔁','Bye 👋'];
+const BOTSAY=['Haha 😄','Thanks! 🤖','Watch me now 😎','Good luck to you too 🍀','Beep boop 🤖💕','Not bad, human 😜','I am learning from you 🤓','Let\'s go! 🚀'];
+let BOTCHAT=[];
+function gameBubble(t,mine){fxLayer();const L=$('gemo');if(!L)return;const pc=document.querySelector(mine?'.lpan.bot .pcard':'.lpan.top .pcard'),b=document.createElement('div');b.className='sbub '+(mine?'me':'op');b.textContent=String(t).slice(0,120);
+ if(pc){const r=pc.getBoundingClientRect();if(mine){b.style.left=Math.max(8,r.left)+'px';b.style.bottom=(innerHeight-r.top+8)+'px'}else{b.style.right=Math.max(8,innerWidth-r.right)+'px';b.style.top=(r.bottom+8)+'px'}}
+ else if(mine){b.style.left='12px';b.style.bottom='150px'}else{b.style.right='12px';b.style.top='90px'}
+ L.querySelectorAll('.sbub.'+(mine?'me':'op')).forEach(x=>x.remove());L.append(b);setTimeout(()=>b.classList.add('out'),3800);setTimeout(()=>b.remove(),4300);if(SND.on)tone(mine?880:660,.08,{type:'sine',vol:.08})}
+function gameSay(t){t=String(t||'').trim().slice(0,300);if(!t)return;const g=GM[S.gid];if(!g)return;gameBubble(t,true);
+ if(g.bot){BOTCHAT.push(['b',t]);setTimeout(()=>{const r=BOTSAY[Math.floor(Math.random()*BOTSAY.length)];BOTCHAT.push(['a',r]);gameBubble(r,false);if(S.gchat)render()},1100+Math.random()*700);if(S.gchat)render();return}
+ sendMsg(S.lp,t).catch(er=>toast('Could not send: '+er.message))}
 const GEMOJ=['😂','😍','😘','😡','😭','🔥','👏','🎉','😎','🙏'];
-function flyEmo(e,mine){const L=$('gemo');if(!L)return;const x=document.createElement('span');x.className='femo '+(mine?'me':'op');x.textContent=e;x.style.setProperty('--dx',(Math.random()*120-60)+'px');L.append(x);setTimeout(()=>x.remove(),2300);
+function flyEmo(e,mine){fxLayer();const L=$('gemo');if(!L)return;const x=document.createElement('span');x.className='femo '+(mine?'me':'op');x.textContent=e;x.style.setProperty('--dx',(Math.random()*120-60)+'px');L.append(x);setTimeout(()=>x.remove(),2300);
  if(SND.on)tone(mine?700:520,.12,{type:'triangle',vol:.1,to:mine?1100:900})}
 let emoT=0;function sendEmo(e){if(Date.now()-emoT<600)return;emoT=Date.now();flyEmo(e,true);const g=GM[S.gid];
  if(g&&g.bot){if(Math.random()<.55)setTimeout(()=>flyEmo(['😂','😜','😎','🔥','🙈','😍'][Math.floor(Math.random()*6)],false),900+Math.random()*600)}
  else if(pairCh)pairCh.send({type:'broadcast',event:'gemo',payload:{from:uid,e}}).catch(()=>{})}
 function botEmo(e,ms){setTimeout(()=>{const g=GM[S.gid];if(g&&g.bot&&S.view==='lgame')flyEmo(e,false)},ms||700)}
-function dpop(n){const el=$('dpop');if(!el)return;el.textContent=n;el.className='dpop show d'+n;clearTimeout(dpop.t);dpop.t=setTimeout(()=>{const e=$('dpop');if(e)e.className='dpop'},1200)}
-function lfx(txt,cls){let el=$('lfx');if(!el)return;el.textContent=txt;el.className='lfx show '+(cls||'');clearTimeout(lfx.t);lfx.t=setTimeout(()=>{const e=$('lfx');if(e)e.className='lfx'},1300)}
+function dpop(n){fxLayer();const el=$('dpop');if(!el)return;el.textContent=n;el.className='dpop show d'+n;clearTimeout(dpop.t);dpop.t=setTimeout(()=>{const e=$('dpop');if(e)e.className='dpop'},1200)}
+function lfx(txt,cls){fxLayer();let el=$('lfx');if(!el)return;el.textContent=txt;el.className='lfx show '+(cls||'');clearTimeout(lfx.t);lfx.t=setTimeout(()=>{const e=$('lfx');if(e)e.className='lfx'},1300)}
 const LPREV={},LANIM={};
 function ludoWatch(g){const st=g.state,P=LPREV[g.id];const snap={pos:JSON.parse(JSON.stringify(st.pos)),dice:st.dice,phase:st.phase,turn:g.turn,status:g.status,v:g.version};
  if(!P){LPREV[g.id]=snap;return}if(P.v===snap.v&&P.dice===snap.dice&&P.phase===snap.phase&&P.turn===snap.turn&&P.status===snap.status&&JSON.stringify(P.pos)===JSON.stringify(snap.pos))return;
@@ -1644,7 +1663,7 @@ const rnd6=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%6;
 function newBotGame(kind){closeModal();const id=-Date.now(),st=kind==='cards'?cardsInit(uid,BOT):{pos:{[uid]:[-1,-1,-1,-1],[BOT]:[-1,-1,-1,-1]},phase:'roll',dice:null,sixes:0,last:''};
  GM[id]={id,kind,p1:uid,p2:BOT,state:st,turn:uid,status:'playing',winner:null,version:1,bot:true,updated_at:new Date().toISOString()};openBotGame(id)}
 function goFull(on){try{const d=document;if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{})}catch(_){}}
-function openBotGame(id){goFull(true);S.gchat=false;S.view='lgame';S.gid=+id;S.lp=BOT;S.rand=null;render();window.scrollTo(0,0);const g=GM[id];if(g&&g.turn===BOT&&g.status==='playing')botTurn(id)}
+function openBotGame(id){goFull(true);S.gchat=false;BOTCHAT=[];S.view='lgame';S.gid=+id;S.lp=BOT;S.rand=null;render();window.scrollTo(0,0);const g=GM[id];if(g&&g.turn===BOT&&g.status==='playing')botTurn(id)}
 function botApply(g,res){const n=GM[g.id]=Object.assign({},g,{state:res.st,turn:res.next,winner:res.winner,status:res.winner?'done':'playing',version:g.version+1,updated_at:new Date().toISOString()});
  if(res.winner===uid){confetti();toast('🏆 You beat the bot!')}else if(res.winner===BOT)toast('🤖 The bot won this time. Rematch?');render();if(n.status==='playing'&&n.turn===BOT)botTurn(n.id)}
 function botTurn(id){if(botTurn.busy===id)return;botTurn.busy=id;const step=()=>{const g=GM[id];if(!g||g.status!=='playing'||g.turn!==BOT||S.gid!==id&&S.view==='lgame'&&false){botTurn.busy=null;return}
@@ -1694,7 +1713,7 @@ function vLudo(g){ludoWatch(g);const R=lRot(g),st=g.state,mine=g.turn===uid&&g.s
  for(const u of [g.p1,g.p2])(st.pos[u]||[]).forEach((s0,i)=>{const A=LANIM[g.id+':'+u+':'+i],s=A?A.cur:s0;let [r,c]=lcell(g,u,s,i);[r,c]=lrotP(r,c,R);const k=r.toFixed(2)+','+c.toFixed(2);seen[k]=(seen[k]||0)+1;if(s>=0&&s<56&&seen[k]>1){r+=.18*(seen[k]-1);c+=.18*(seen[k]-1)}
   const can=!A&&mine&&st.phase==='move'&&u===uid&&lcan(st,u,i,d);toks+=`<button class="tok ${u===g.p1?'p1':'p2'} ${can?'can':''} ${A?'mv':''}" ${can?`data-tok="${i}"`:'disabled'} style="left:${c/15*100}%;top:${r/15*100}%" aria-label="token ${i+1}"><b>${esc(okAv(avs[u]))}</b><i></i></button>`});
  const o=gOther(g),tip=g.status!=='playing'?'':mine?(st.phase==='roll'?'👆 Tap your dice!':'👆 Tap a glowing token'):(o===BOT?'🤖 Bot is thinking…':'⏳ '+esc((LIVE[o]||{}).nick||'Friend')+'\'s turn');
- return `${lpanel(g,o,'top')}<div class="lwrap"><div class="lboard">${lboardHtml(R)}${toks}<div id="lfx" class="lfx"></div></div></div>${lpanel(g,uid,'bot')}<div class="ltip">${tip}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}
+ return `${lpanel(g,o,'top')}<div class="lwrap"><div class="lboard">${lboardHtml(R)}${toks}</div></div>${lpanel(g,uid,'bot')}<div class="ltip">${tip}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}
 function vCards(g){cardsWatch(g);const st=g.state,o=gOther(g),u=LIVE[o]||{nick:'Friend'},mine=g.turn===uid&&g.status==='playing',hand=(st.hands||{})[uid]||[],oh=((st.hands||{})[o]||[]).length;
  return `<div class="opp">${Array.from({length:Math.min(oh,14)},(_,i)=>`<div class="ucard back" style="--r:${((i-(Math.min(oh,14)-1)/2)*-4).toFixed(1)}deg"></div>`).join('')}</div><div class="small" style="text-align:center">${esc(u.nick)} has ${oh} card${oh===1?'':'s'}</div>
   <div class="ctable"><button class="ucard back big" data-a="cdraw" ${mine&&!st.drew?'':'disabled'} aria-label="Draw a card">Draw<br>${(st.deck||[]).length}</button><div class="ucard big top c-${ccol(st.top)}" style="--t:${([...String(st.top)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%13)-6}deg"><small>${clab(st.top)}</small><em>${clab(st.top)}</em><small class="br">${clab(st.top)}</small></div><div style="display:grid;justify-items:center;gap:4px"><span class="small">Colour</span><i class="cdot" style="width:32px;height:32px;background:${CHEX[st.color]}"></i></div></div>
@@ -1705,11 +1724,11 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="gfs"><div class="e
  const o=gOther(g),u=o===BOT?LIVE[BOT]:(LIVE[o]||{nick:'Friend',av:'🙂'}),st=g.state||{};
  const ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))&&m[4]!=='game').slice(-8),unread=g.bot?0:((SUM[o]||{}).unread||0);
  const done=g.status==='done'?`<div class="gover"><div class="gob"><div class="goe">${g.winner===uid?'🏆':'😢'}</div><h2>${g.winner===uid?'You won!':esc(u.nick)+' won'}</h2>${st.quit?'<span class="small">Someone left the game</span>':''}<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>${g.bot?'<span class="small">Real people are more fun: <button class="linkb" data-a="invite">invite a friend</button></span>':''}</div></div>`:'';
- return `<div class="gfs ${g.kind}"><div class="gtop"><button class="ib" data-a="gleave" aria-label="Back">${sv('back')}</button><b>${g.kind==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'}${g.bot?' <span class="botb">vs 🤖</span>':''}</b><span class="gtr"><button class="ib" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button>${g.bot?'':`<button class="ib" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button>`}${g.status==='playing'?'<button class="ib" data-a="gquit" aria-label="Leave game">🚪</button>':''}</span></div>
+ return `<div class="gfs ${g.kind}"><div class="gtop"><button class="ib" data-a="gleave" aria-label="Back">${sv('back')}</button><b>${g.kind==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'}${g.bot?' <span class="botb">vs 🤖</span>':''}</b><span class="gtr"><button class="ib" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button>${g.status==='playing'?'<button class="ib" data-a="gquit" aria-label="Leave game">🚪</button>':''}</span></div>
  <div class="gmain">${g.kind==='ludo'?vLudo(g):`<div class="gtable cards">${vCards(g)}</div><div class="ltip">${g.status==='playing'?(g.turn===uid?'⭐ Your turn':(o===BOT?'🤖 Bot is thinking…':'⏳ Waiting for '+esc(u.nick))):''}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}</div>
- <div class="ebar">${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
- <div id="gemo"></div><div id="dpop" class="dpop"></div>${done}
- ${S.gchat&&!g.bot?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 ${esc(u.nick)}</b><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>'}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
+ <div class="ebar"><button class="ecb" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button>${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
+ ${done}
+ ${S.gchat?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 Chat with ${esc(u.nick)}</b><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></div><div class="qchat">${QCHAT.map(q=>`<button data-qc="${esc(q)}">${esc(q)}</button>`).join('')}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${g.bot?(BOTCHAT.slice(-20).map(([sd,t])=>`<div class="m ${sd}">${esc(t)}</div>`).join('')||'<div class="m s">Say something to the bot! 🤖</div>'):(ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>')}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
 function myGamesCard(){const L0=Object.values(GM).filter(g=>g.status==='playing');if(!L0.length)return '';const L=L0.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)).slice(0,6);
  return `<div class="card"><h2>🎲 Live Ludo & 🃏 Cards</h2><span class="small">Your live games. You can chat inside every game.</span>
   ${L.length?`<div class="list">${L.map(g=>{const o=gOther(g),u=LIVE[o]||{};return `<button class="it" data-game="${g.id}">${avh(o,u.av,'sm')}<span class="pi"><b>${g.kind==='ludo'?'🎲 Ludo':'🃏 Cards'} with ${esc(u.nick||'friend')}</b><span class="small">${g.turn===uid?'⭐ Your turn':'Their turn'}</span></span>${g.turn===uid?'<span class="pill">!</span>':''}</button>`}).join('')}</div>`:''}</div>`}
@@ -1898,7 +1917,7 @@ app.addEventListener('change',e=>{const t=e.target;
 app.addEventListener('submit',e=>{e.preventDefault();const t=e.target;
  if(t.id==='grpsend'){const i=$('grpmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.gid)return;i.value='';sb.from('group_messages').insert({group_id:S.gid,sender_id:uid,body:v}).select('id,group_id,sender_id,body,kind,created_at').single().then(r=>{if(r.error){i.value=v;toast('Could not send: '+r.error.message);return}gotGroupMsg(r.data)});setTimeout(()=>{const x=$('grpmsg');x&&x.focus()},0);return}
  if(t.id==='csend'){const i=$('cmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';t.classList.remove('has');if(S.edit){const id=S.edit;S.edit=null;editMsg(id,v);return}const rp=S.reply;S.reply=null;sendMsg(S.lp,v,S.vanish?'vanish':undefined,undefined,rp).catch(er=>{i.value=v;toast('Could not send: '+er.message)});setTimeout(()=>{const x=$('cmsg');x&&x.focus()},0)}
- if(t.id==='gsend'){const i=$('gmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';sendMsg(S.lp,v).catch(er=>{i.value=v;toast('Could not send: '+er.message)});setTimeout(()=>{const x=$('gmsg');x&&x.focus()},0)}
+ if(t.id==='gsend'){const i=$('gmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';gameSay(v);setTimeout(()=>{const x=$('gmsg');x&&x.focus()},0)}
  if(t.id==='rsend'){const i=$('rmsg'),v=i.value.replace(/\s+/g,' ').trim().slice(0,300),r=S.room;if(!v)return;i.value='';
   sb.rpc('post_room',{p_room:r,p_body:v}).then(x=>{if(x.error){i.value=v;toast(/slow_down/.test(x.error.message)?'Slow down a little 🙂':'Could not send: '+x.error.message);return}
    const L=RM[r]=RM[r]||[];if(!L.some(m=>m.id===x.data))L.push({id:x.data,user_id:uid,nick:ME.nick,avatar:ME.av,body:v,created_at:new Date().toISOString()});render();setTimeout(()=>{const e=$('rmsg');e&&e.focus()},0)})}
@@ -1940,6 +1959,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.pview){if(S.sel.size)return;openPic(d.pview);return}
  if(d.p1){if(S.sel.size)return;openOnce(d.p1,b);return}
  if(d.emo){sendEmo(d.emo);return}
+ if(d.qc){S.gchat=false;render();gameSay(d.qc);return}
  if(d.nudge){sendNudge(d.nudge,b);return}
  if(d.vopen){openVanish(d.vopen,b);return}
  if(d.vok){b.disabled=true;vReview(d.vok,true);return}
@@ -2159,7 +2179,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1016';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1022';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
