@@ -930,7 +930,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .lbban{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:13px 16px;margin-bottom:12px;background:linear-gradient(135deg,#3b2410,#8a5a10 55%,#e3a72f);color:#fff;box-shadow:0 6px 18px #b8860b44}
 .lbban>b{font-size:30px}.lbban span{flex:1;display:flex;flex-direction:column}.lbban span b{font:700 16px 'Cinzel',Georgia,serif}.lbban small{opacity:.85}.lbban i{font-style:normal;font-size:26px;opacity:.8}
 .lbcard{display:flex;flex-direction:column;gap:10px}.lbhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}.lbhead h2{margin:0}
-.lbtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lbtabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid #8883;background:none;min-height:0;font-size:11px}.lbtabs button b{font-size:20px}
+.lbtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.lbtabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid #8883;background:none;min-height:0;font-size:11px}.lbtabs button b{font-size:20px}
 .lbtabs button.on{background:linear-gradient(145deg,#ffd76a,#e0a020);color:#2a1800;border-color:transparent;font-weight:700}
 .lbscope{display:flex;gap:6px}.lbscope button{flex:1;border-radius:20px;border:1px solid #8884;background:none;padding:7px;font-size:13px;min-height:0}.lbscope button.on{background:var(--pk,#d6247a);color:#fff;border-color:transparent}
 .lbprize{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-weight:700;font-size:13px;background:#f5b4001a;border-radius:12px;padding:7px}.lbprize small{width:100%;text-align:center;font-weight:500;opacity:.75}
@@ -939,6 +939,14 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .lbr{width:28px;text-align:center;font-weight:800;font-size:15px}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbs{font-weight:800;font-variant-numeric:tabular-nums}.lbs small{font-weight:500;opacity:.7}
 .lbsep{text-align:center;opacity:.5}.lbme{text-align:center;padding:8px}
 .shrank{font-size:14px;color:#ffd54f}.shrank .ghost.sm{display:inline-block;margin-left:6px;padding:3px 10px}
+
+.przcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#ffe9a8,#ffc94d);color:#3a2300;border:0}.przcard h2{margin:0 0 2px;color:#3a2300}.przcard .btn{margin-top:8px}.przcard>div{flex:1}
+.przcard.wait{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#0b2a5b}.przcard.wait h2{color:#0b2a5b}.przcard.done{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#064e3b}.przcard.done h2{color:#064e3b}
+.przbig{font-size:38px;white-space:nowrap}.przrow{display:flex;gap:8px}.przrow .przcc{width:84px;flex:none}.przrow input{flex:1}
+.przad{border:1px solid #8883;border-radius:14px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.przad.ready{border-color:#f5b400;background:#f5b40012}
+.przadh{display:flex;gap:10px;align-items:center}.przph{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.przph b{font-size:20px;letter-spacing:.5px;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
+.lbprize.mo{flex-direction:column;gap:6px;text-align:center;background:linear-gradient(135deg,#ffe9a833,#ffc94d33)}.lbprize.mo b{font-size:14px}.lbprize.mo .btn{width:auto;align-self:center}
+.lbno{display:block;font-style:normal;font-size:9.5px;opacity:.6;font-weight:500}
 </style>
 </head>
 <body>
@@ -953,7 +961,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-2100"></script>
+<script src="pt.js?v=2026.12.21-2139"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1230,7 +1238,7 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group'||S.view==='lgame'||S.view==='shoot');if(S.view!=='shoot'&&SHT&&SHT.raf)shStop();
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='health'?'🛠️ App health':S.view==='lb'?'🏆 Leaderboard':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='health'?'🛠️ App health':S.view==='lb'?'🏆 Leaderboard':S.view==='prizes'?'📱 Prizes':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&(S.tab==='home'||S.tab==='discover'))?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&(S.tab==='home'||S.tab==='discover')));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='home');
@@ -1259,6 +1267,7 @@ function render(){
  else if(S.view==='fback')h=vFeedback();
  else if(S.view==='health')h=vHealth();
  else if(S.view==='lb')h=vLb();
+ else if(S.view==='prizes')h=vPrizes();
  else if(S.view==='editprof')h=vEditProf();
  else if(S.view==='likes')h=likesCard()||'<div class="empty">Loading…</div>';
  else h={home:vHome,discover:vHome,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
@@ -1301,7 +1310,7 @@ function dailyCard(){const [q,opts]=DQ[dayIndex()%DQ.length],mine=DAILY.mine,tot
 
 function vHome(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(o)&&gWanted(o)),inc=incoming(),n=livePeers.length;
  const hr=new Date().getHours(),greet=hr<5?'Late night 🌙':hr<12?'Good morning ☀️':hr<17?'Good afternoon 🌤️':hr<22?'Good evening 🌆':'Good night 🌙';
- return `<div class="hgreet"><span>${greet}</span><b>Hi, <bdi translate="no">${esc(ME.nick)}</bdi></b></div>
+ return `<div class="hgreet"><span>${greet}</span><b>Hi, <bdi translate="no">${esc(ME.nick)}</bdi></b></div>${prizeCard()}
  <div class="card hero hmain"><div class="hlive"><i></i>${n?`${n} ${n===1?'person':'people'} online now`:'Be the first online today'}</div><h2>Talk to someone new</h2><span>Free, anonymous and safe. Your face stays hidden until you both say yes.</span>
   <button class="btn hbig" data-a="random">💬 Start a chat now</button></div>
  <div class="htiles">
@@ -1700,7 +1709,7 @@ function vPlay(){const f=friends();
 function badges(){const sent=Object.values(SUM).reduce((a,s)=>a+(s.sentByMe||0),0),night=Object.values(SUM).some(s=>s.night),best=Math.max(0,...friends().map(streak)),games=friends().some(o=>{const A=ga(o);return A.me.tot.filter(Boolean).length>=Q.length||A.me.rq.filter(Boolean).length>=RQ.length}),fc=friends().length;
  return [['💬','Chatterbox','Send 50 messages',sent>=50],['🎮','Game master','Finish a whole game',games],['🦉','Night owl','Chat after 11 PM',night],['🔥','On fire','3-day streak',best>=3],['🤝','Social','Make 3 friends',fc>=3],['❓','Daily thinker','Answer today',DAILY.mine!=null]]}
 function vProfile(){const pst=pushState(),nl=LIKERS?LIKERS.length:0;
- return `<div class="card mecard"><div class="mehead">${avh(uid,ME.av,'lg')}<div><h2 translate="no">${esc(ME.nick)}${ME.vf?'<span class="vtick">✓</span>':''}</h2><span class="small">${gtag({gender:ME.gender,age:ME.ageY})} ${ME.cc?flag(ME.cc):''} ${esc(ME.mood||'')}</span></div></div><button class="ghost" data-a="editprof">✏️ Edit profile</button></div>${lvCard()}
+ return `<div class="card mecard"><div class="mehead">${avh(uid,ME.av,'lg')}<div><h2 translate="no">${esc(ME.nick)}${ME.vf?'<span class="vtick">✓</span>':''}</h2><span class="small">${gtag({gender:ME.gender,age:ME.ageY})} ${ME.cc?flag(ME.cc):''} ${esc(ME.mood||'')}</span></div></div><button class="ghost" data-a="editprof">✏️ Edit profile</button></div>${prizeCard()}${lvCard()}
  <div class="mgroup"><div class="mlab">You</div>
   ${mrow('data-a="likesv"','❤️','People who like you',nl?nl+' '+(nl===1?'person':'people'):'No likes yet',nl?`<span class="pill">${nl}</span>`:'')}
   ${mrow('data-a="verify"','✅',ME.vf?'Verified':'Get the blue tick',ME.vf?'People know you are real':'Quick selfie, more trust')}
@@ -1711,7 +1720,7 @@ function vProfile(){const pst=pushState(),nl=LIKERS?LIKERS.length:0;
   ${mrow('data-a="'+(lockSet()?'lockoff':'lockon')+'"','🔐','App lock',lockSet()?'On · tap to turn off':'Off')}
   ${mrow('data-a="mycc"','🏳️','My country',ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'Not set')}
   <label class="mrow"><span class="mic">👀</span><span class="mtx"><b>Show me online</b><small>Off = invisible to others</small></span><input type="checkbox" id="showon" ${ME.show?'checked':''}></label></div>
- ${ADMIN?`<div class="mgroup"><div class="mlab">Admin</div>${mrow('data-a="reports"','🚩','Reports',REPS?(REPS.n?REPS.n+' need your check':'All clear'):'Check reported people',REPS&&REPS.n?`<span class="pill">${REPS.n}</span>`:'')}${mrow('data-a="dash"','📊','Dashboard','Users, messages, countries')}${mrow('data-a="vadmin"','🛡️','Selfie checks',(VPEND.n||0)+' waiting')}${mrow('data-a="health"','🛠️','App health',HEALTH?(healthWarn()?healthWarn()+' to check':'All good ✅'):'Space, backups, errors',HEALTH&&healthWarn()?`<span class="pill">${healthWarn()}</span>`:'')}${mrow('data-a="fback"','✉️','Feedback',FB?(FB.n?FB.n+' new':'All read'):'Messages from users',FB&&FB.n?`<span class="pill">${FB.n}</span>`:'')}</div>`:''}
+ ${ADMIN?`<div class="mgroup"><div class="mlab">Admin</div>${mrow('data-a="reports"','🚩','Reports',REPS?(REPS.n?REPS.n+' need your check':'All clear'):'Check reported people',REPS&&REPS.n?`<span class="pill">${REPS.n}</span>`:'')}${mrow('data-a="dash"','📊','Dashboard','Users, messages, countries')}${mrow('data-a="vadmin"','🛡️','Selfie checks',(VPEND.n||0)+' waiting')}${mrow('data-a="prizes"','📱','Monthly prizes','Recharges to send')}${mrow('data-a="health"','🛠️','App health',HEALTH?(healthWarn()?healthWarn()+' to check':'All good ✅'):'Space, backups, errors',HEALTH&&healthWarn()?`<span class="pill">${healthWarn()}</span>`:'')}${mrow('data-a="fback"','✉️','Feedback',FB?(FB.n?FB.n+' new':'All read'):'Messages from users',FB&&FB.n?`<span class="pill">${FB.n}</span>`:'')}</div>`:''}
  <div class="mgroup"><div class="mlab">About</div>${mrow('data-a="help"','❓','Help & feedback','Questions, problems, ideas')}${mrow('data-a="welcome"','✨','Why Pehchaan is special','See the tour again')}</div>
  <div class="card"><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span><button class="ghost" data-a="delacc" style="color:var(--co);border-color:var(--co)">Delete my account</button></div>`}
 
@@ -1956,7 +1965,7 @@ async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;sy
    for(const o of friends()){const k='pehchaan.lvl.'+o,b=bond(o),old=ls.get(k);if(old==null||b.i<old){ls.set(k,b.i);continue}if(b.i>old){ls.set(k,b.i);toast(`${b.em} You and ${(LIVE[o]||{}).nick||'your friend'} are now ${b.name}!`,()=>openChat(o));confetti();break}}
    if(pp&&!pp.error){const r=(pp.data||[])[0]||{};PTS.points=r.points||0;PTS.day=r.day||null;PTS.today=r.day===utcToday()?(r.today||0):0;PTS.last_spin=r.last_spin||null}
    if(sp&&!sp.error){OWN.clear();(sp.data||[]).forEach(r=>OWN.add(String(r.pack)))}
-   if(ww&&!ww.error){const w=(ww.data||[])[0]||{};WALLET.coins=w.coins||0;WALLET.premium_until=w.premium_until||null;WALLET.last_free_boost=w.last_free_boost||null}
+   if(ww&&!ww.error){const w=(ww.data||[])[0]||{};WALLET.coins=w.coins||0;WALLET.premium_until=w.premium_until||null;WALLET.last_free_boost=w.last_free_boost||null}prizeLoad();
    if(dd&&!dd.error){const rows2=dd.data||[],[,opts]=DQ[dayIndex()%DQ.length];DAILY.counts=opts.map((_,i)=>rows2.filter(r=>r.answer===i).length);
     const me=rows2.find(r=>r.user_id===uid);DAILY.mine=me?me.answer:null;DAILY.same=me?rows2.filter(r=>r.user_id!==uid&&r.answer===me.answer&&!BLOCKED.has(r.user_id)).map(r=>r.user_id):[]}}
   render()}catch(_){}finally{syncing=false}}
@@ -2586,6 +2595,40 @@ function shEnd(ok){const st=SHT.state;if(!st||st.over)return;st.over=true;st.fir
 function shChallenge(){const st=SHT.state;if(!st)return;const f=friends();if(!f.length){toast('Make friends first to challenge them');return}
  modal(`<h2>⚔️ Challenge a friend</h2><span class="small">They will get your score in chat.</span><div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{};return `<button data-m="shch:${esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span></button>`}).join('')}</div>`,'bot')}
 
+
+// ---------- 📱 Monthly recharge prize ----------
+var PRZ=[],ADPRZ=null;
+async function prizeLoad(){try{const r=await sb.rpc('my_prizes');if(r&&!r.error){PRZ=r.data||[];render()}}catch(_){}}
+const MON=m=>{try{return new Date(m+'T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})}catch(_){return m}};
+function prizeCard(){if(!PRZ.length)return '';return PRZ.map(c=>{const md=['🥇','🥈','🥉'][c.rank-1]||'🏅';
+ if(c.status==='need_phone')return `<div class="card przcard"><b class="przbig">${md}📱</b><div><h2>${ptT('You won a mobile recharge!')}</h2><span class="small">#${c.rank} · ${esc(MON(c.month))}</span><button class="btn" data-przset="${c.id}">📱 ${ptT('Enter my number')}</button></div></div>`;
+ if(c.status==='ready')return `<div class="card przcard wait"><b class="przbig">⏳</b><div><h2>${ptT('Your recharge is on the way')}</h2><span class="small">${md} #${c.rank} · ${esc(MON(c.month))}</span><button class="ghost sm" data-przset="${c.id}">${ptT('Change number')}</button></div></div>`;
+ return `<div class="card przcard done"><b class="przbig">✅</b><div><h2>${ptT('Recharge sent!')}</h2><span class="small">${ptT('Check your phone balance.')} ${md} ${esc(MON(c.month))}</span></div></div>`}).join('')}
+const PCC={AO:['+244',['Unitel','Africell','Movicel']],IN:['+91',['Jio','Airtel','Vi','BSNL']],MZ:['+258',['Vodacom','Movitel','Tmcel']],BR:['+55',['Vivo','Claro','TIM','Oi']],PT:['+351',['MEO','Vodafone','NOS']],GH:['+233',['MTN','Telecel','AirtelTigo']],NG:['+234',['MTN','Airtel','Glo','9mobile']],PK:['+92',['Jazz','Zong','Telenor','Ufone']],BD:['+880',['Grameenphone','Robi','Banglalink','Airtel']],NP:['+977',['Ncell','NTC']],US:['+1',[]],GB:['+44',[]],CV:['+238',['CVMóvel','Unitel T+']],ST:['+239',['CST','Unitel STP']]};
+function prizeForm(id){const P=PCC[ME.cc]||['+',[]];
+ modal(`<h2>📱 ${ptT('Where should we send your recharge?')}</h2><span class="small">${ptT('Your number is used only to send this prize. Only the app owner sees it, and it is deleted right after the recharge is sent.')}</span>
+ <div class="przrow"><input id="przcc" class="przcc" value="${esc(P[0])}" inputmode="tel" aria-label="Country code" maxlength="5"><input id="przno" inputmode="numeric" autocomplete="tel-national" placeholder="${ptT('Phone number')}" aria-label="Phone number" maxlength="15"></div>
+ ${P[1].length?`<select id="przop" aria-label="Network">${P[1].map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="przop" placeholder="${ptT('Network (optional)')}" maxlength="30" aria-label="Network">`}
+ <span class="small" id="przerr" style="color:var(--co)"></span><button class="btn" data-m="przsave:${id}">${ptT('Save number')}</button><button class="ghost" data-m="no">${ptT('Later')}</button>`,'bot')}
+async function prizeSave(id){const cc=($('przcc').value||'').trim(),no=($('przno').value||'').replace(/\D/g,'').replace(/^0+/,''),op=($('przop').value||'').trim(),e=$('przerr');
+ if(no.length<6){e.textContent=ptT('Please type your full phone number.');return}
+ const ph=(cc.startsWith('+')?cc:'+'+cc)+no;const r=await sb.rpc('prize_set_phone',{p_id:+id,p_phone:ph,p_operator:op});
+ if(r.error){e.textContent=/phone_used/.test(r.error.message)?ptT('This number already got a prize this month.'):/bad_phone/.test(r.error.message)?ptT('That number does not look right. Check the country code.'):ptT('Could not save. Try again.');return}
+ closeModal();toast('✅ '+ptT('Saved! Your recharge will be sent soon.'));confetti();prizeLoad()}
+async function adPrzLoad(){ADPRZ=null;render();const r=await sb.rpc('admin_prizes');ADPRZ=r&&!r.error?r.data:[];render()}
+function vPrizes(){if(!ADPRZ)return '<div class="empty">Loading…</div>';const open=ADPRZ.filter(c=>c.status==='need_phone'||c.status==='ready'),old=ADPRZ.filter(c=>c.status==='sent'||c.status==='skipped');
+ const it=c=>{const md=['🥇','🥈','🥉'][c.rank-1]||c.rank,days=Math.floor((Date.now()-Date.parse(c.joined))/864e5);
+  return `<div class="przad ${c.status}"><div class="przadh">${md} ${avh(c.u,c.a,'sm')}<span><b translate="no">${esc(c.n||'?')}</b> ${c.vf?'<span class="vtick">✓</span>':''} ${c.cc?flag(c.cc):''}<br><span class="small">${esc(MON(c.month))} · ${c.score} wins · joined ${days}d ago</span></span></div>
+  ${c.status==='ready'?`<div class="przph"><b translate="no">${esc(c.phone)}</b><span class="small">${esc(c.operator||'')}</span><button class="ghost sm" data-przcopy="${esc(c.phone)}">📋 Copy</button></div>
+   <span class="small">Send the recharge from your phone, then tap ✅. The number is deleted when you tap.</span><div class="acts"><button class="btn sm" data-m2="przsent:${c.id}">✅ Recharge sent</button><button class="ghost sm" data-m2="przskip:${c.id}">Skip</button></div>`
+  :c.status==='need_phone'?`<span class="small">⏳ Waiting for their number…</span><div class="acts"><button class="ghost sm" data-m2="przskip:${c.id}">Skip</button></div>`
+  :`<span class="small">${c.status==='sent'?'✅ Sent '+esc(new Date(c.sent_at).toLocaleDateString()):'⏭️ Skipped'}${c.note?' · '+esc(c.note):''}</span>`}</div>`};
+ return `<div class="card"><h2>📱 Monthly prizes</h2><span class="small">Top 3 verified players each month (wins against real people). New winners appear on the 1st.</span></div>
+ ${open.length?`<div class="card"><h2>To send (${open.length})</h2>${open.map(it).join('')}</div>`:'<div class="card"><div class="empty">Nothing to send right now ✅</div></div>'}
+ ${old.length?`<div class="card"><h2>History</h2>${old.map(it).join('')}</div>`:''}`}
+function przDone(id,sent,note){modal(`<h2>${sent?'✅ Recharge sent?':'⏭️ Skip this prize?'}</h2><p>${sent?'Tap yes only after the recharge went through. The winner gets a message and their number is deleted.':'The winner will not get a recharge for this month. Their number is deleted.'}</p>
+ ${sent?`<button class="btn" data-m="przok:${id}:1">Yes, it was sent</button>`:`<button class="btn" data-m="przok:${id}:0:Not real or cheating">Not real / cheating</button><button class="btn" data-m="przok:${id}:0:No number given">No number given</button>`}<button class="ghost" data-m="no">Cancel</button>`,'bot')}
+
 // ---------- ⭐ Levels, badges, weekly leaderboard ----------
 const LVT=[[1,'🌱','Newbie'],[5,'🧭','Explorer'],[10,'💫','Charmer'],[20,'⭐','Star'],[35,'🔥','Legend'],[50,'👑','Royal']];
 function lvOf(xp){xp=xp||0;const l=Math.floor(Math.sqrt(xp/40))+1,from=40*(l-1)*(l-1),to=40*l*l;let t=LVT[0];for(const x of LVT)if(l>=x[0])t=x;return {l,from,to,em:t[1],name:t[2],pct:Math.max(2,Math.min(100,(xp-from)/(to-from)*100))}}
@@ -2605,22 +2648,24 @@ function lvCard(){const c=cardGet();if(!c)return `<div class="card lvcard"><span
  <button class="btn" data-a="lb">🏆 Weekly leaderboard</button><span class="small lvhow">Earn XP: chat +1 · play a game +10 · win +40 · new friend +20 · Sharp Shooter rounds</span></div>`}
 function bdgInfo(k){const c=cardGet(),b=BADGES.find(x=>x[0]===k);if(!c||!b)return;const on=b[4](c);
  modal(`<div class="bdgbig ${on?'on':''}">${b[1]}</div><h2 style="text-align:center">${esc(ptT(b[2]))}</h2><p style="text-align:center">${esc(ptT(b[3]))}</p><p style="text-align:center"><b>${on?'✅ '+ptT('Unlocked!'):'🔒 '+(b[5]?b[5](c):ptT('Locked'))}</b></p><button class="btn" data-m="no">OK</button>`,'bot')}
-const LBG=[['shoot','🎯','Shooter'],['ludo','🎲','Ludo'],['snakes','🐍','Saamp-Seedhi'],['cards','🃏','Cards']];
+const LBG=[['month','📅','Month'],['shoot','🎯','Shooter'],['ludo','🎲','Ludo'],['snakes','🐍','Saamp-Seedhi'],['cards','🃏','Cards']];
 var LB={g:'shoot',cc:false,d:null,k:''};
-async function lbLoad(){const k=LB.g+'|'+LB.cc;LB.k=k;LB.d=null;render();const r=await sb.rpc('leaderboard',{p_game:LB.g,p_cc:LB.cc&&ME.cc?ME.cc:null});if(LB.k!==k)return;LB.d=r&&!r.error?r.data:{err:1};render()}
-function vLb(){const d=LB.d,unit=LB.g==='shoot'?ptT('pts'):ptT('wins');
+async function lbLoad(){const k=LB.g+'|'+LB.cc;LB.k=k;LB.d=null;render();const r=LB.g==='month'?await sb.rpc('monthly_board'):await sb.rpc('leaderboard',{p_game:LB.g,p_cc:LB.cc&&ME.cc?ME.cc:null});if(LB.k!==k)return;LB.d=r&&!r.error?r.data:{err:1};render()}
+function vLb(){const d=LB.d,unit=LB.g==='shoot'?ptT('pts'):ptT('wins'),mo=LB.g==='month';
  const left=d&&d.ends?Math.max(0,Date.parse(d.ends)-Date.now()):0,dl=Math.floor(left/864e5),hl=Math.floor(left%864e5/36e5);
- const row=x=>`<div class="lbrow ${x.u===uid?'me':''}"><span class="lbr">${x.r<=3?['🥇','🥈','🥉'][x.r-1]:x.r}</span>${avh(x.u,x.a,'sm')}<span class="lbn"><b translate="no">${esc(x.n||'?')}</b>${x.vf?'<span class="vtick">✓</span>':''} <span class="small">${x.cc?flag(x.cc):''}</span></span><span class="lbs">${(x.s||0).toLocaleString()} <small>${unit}</small></span></div>`;
+ const row=x=>`<div class="lbrow ${x.u===uid?'me':''}"><span class="lbr">${x.r<=3?['🥇','🥈','🥉'][x.r-1]:x.r}</span>${avh(x.u,x.a,'sm')}<span class="lbn"><b translate="no">${esc(x.n||'?')}</b>${x.vf?'<span class="vtick">✓</span>':''} <span class="small">${x.cc?flag(x.cc):''}</span></span><span class="lbs">${(x.s||0).toLocaleString()} <small>${unit}</small>${mo&&x.ok===false?`<em class="lbno">${ptT('not eligible')}</em>`:''}</span></div>`;
  let body;if(!d)body='<div class="empty">Loading…</div>';else if(d.err)body='<div class="empty">Could not load. Try again.</div>';
- else body=`${d.champs&&d.champs.length?`<div class="lbch"><span class="small">👑 ${ptT('Last week')}</span>${d.champs.map(c=>`<span>${['🥇','🥈','🥉'][c.r-1]} ${esc(c.a||'')} <b translate="no">${esc(c.n||'')}</b></span>`).join('')}</div>`:''}
+ else body=`${!mo&&d.champs&&d.champs.length?`<div class="lbch"><span class="small">👑 ${ptT('Last week')}</span>${d.champs.map(c=>`<span>${['🥇','🥈','🥉'][c.r-1]} ${esc(c.a||'')} <b translate="no">${esc(c.n||'')}</b></span>`).join('')}</div>`:''}
   ${d.top.length?d.top.map(row).join(''):`<div class="empty">${LB.g==='shoot'?'No scores yet this week. Play Sharp Shooter and be #1!':'No wins yet this week. Win a game against a friend and be #1!'}</div>`}
   ${d.me&&!d.top.some(x=>x.u===uid)?`<div class="lbsep">⋯</div>${row({u:uid,a:ME.av,n:ME.nick,cc:ME.cc,vf:ME.vf,r:d.me.r,s:d.me.s})}`:''}
   ${!d.me?`<div class="lbme small">${LB.g==='shoot'?'Play a round to get on the board.':'Win a game against a person to get on the board.'}</div>`:''}`;
- return `<div class="card lbcard"><div class="lbhead"><h2>🏆 Weekly leaderboard</h2><span class="small">⏳ ${ptT('New week in')} ${dl}d ${hl}h</span></div>
+ return `<div class="card lbcard"><div class="lbhead"><h2>${mo?'📅 '+ptT('Monthly leaderboard'):'🏆 '+ptT('Weekly leaderboard')}</h2><span class="small">⏳ ${ptT(mo?'Month ends in':'New week in')} ${dl}d ${hl}h</span></div>
  <div class="lbtabs">${LBG.map(([k,e,n])=>`<button class="${LB.g===k?'on':''}" data-lbg="${k}"><b>${e}</b><span>${esc(ptT(n))}</span></button>`).join('')}</div>
- <div class="lbscope"><button class="${!LB.cc?'on':''}" data-lbc="0">🌍 World</button><button class="${LB.cc?'on':''}" data-lbc="1" ${ME.cc?'':'disabled'}>${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'🏳️ My country'}</button></div>
- <div class="lbprize"><span>🥇 500 🪙</span><span>🥈 300 🪙</span><span>🥉 150 🪙</span><small>${ptT('Prizes every Monday')}</small></div>
- <div class="lblist">${body}</div><span class="small lvhow">${LB.g==='shoot'?'Your best round of the week counts.':'Wins against people count (up to 3 a week against the same person). Bot games don\'t count.'}</span></div>`}
+ ${mo?'':`<div class="lbscope"><button class="${!LB.cc?'on':''}" data-lbc="0">🌍 World</button><button class="${LB.cc?'on':''}" data-lbc="1" ${ME.cc?'':'disabled'}>${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'🏳️ My country'}</button></div>`}
+ ${mo?`<div class="lbprize mo"><b>📱 ${ptT('Top 3 this month win a mobile recharge!')}</b><small>${ptT('Wins against real people in Ludo, Saamp-Seedhi and Cards count. Winners must be verified and have an account at least 14 days old.')}</small>
+  ${d&&!d.err?(!d.vf?`<button class="btn sm" data-a="verify">✅ ${ptT('Get verified to be able to win')}</button>`:!d.ok?`<small>⏳ ${ptT('Your account is too new to win this month.')}</small>`:`<small>✅ ${ptT('You can win this month!')}</small>`):''}</div>`
+ :`<div class="lbprize"><span>🥇 500 🪙</span><span>🥈 300 🪙</span><span>🥉 150 🪙</span><small>${ptT('Prizes every Monday')}</small></div>`}
+ <div class="lblist">${body}</div><span class="small lvhow">${mo?ptT('Free to play. Up to 3 wins a week against the same person count. Bot games don\'t count.'):LB.g==='shoot'?'Your best round of the week counts.':'Wins against people count (up to 3 a week against the same person). Bot games don\'t count.'}</span></div>`}
 
 const BOT='pehchaan-bot';LIVE[BOT]={nick:'Pehchaan Bot',av:'🤖'};
 const rnd6=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%6;
@@ -3015,6 +3060,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.shgun){shSwitch(d.shgun);return}
  if(d.sheq){const P=shP();if(P.owned.includes(d.sheq)){P.gun=d.sheq;shSave(P);sfx.reload();shUI('arm')}return}
  if(d.bdg){bdgInfo(d.bdg);return}
+ if(d.przset){prizeForm(d.przset);return}
+ if(d.przcopy){try{navigator.clipboard.writeText(d.przcopy).then(()=>toast('📋 Copied'))}catch(_){toast(d.przcopy)}return}
+ if(d.m2){const [k,id]=d.m2.split(':');przDone(id,k==='przsent');return}
  if(d.lbg){LB.g=d.lbg;lbLoad();return}
  if(d.lbc!=null){LB.cc=d.lbc==='1';lbLoad();return}
  if(d.shbuye){const P=shP(),E=SHE[d.shbuye];if(E&&!P.eq.includes(d.shbuye)&&P.pts>=E.price){P.pts-=E.price;P.eq.push(d.shbuye);shSave(P);confetti();sfx.home();vib([30,30,60]);toast('🔓 '+ptT(E.n)+' '+ptT('unlocked!'));shUI('arm','eq')}return}
@@ -3065,6 +3113,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='fbsend'){fbSend();return}
  if(a==='fbagain'){FBS.sent=false;render();return}
  if(a==='fback'){S.view='fback';FB=null;render();window.scrollTo(0,0);return}
+ if(a==='prizes'){S.view='prizes';adPrzLoad();window.scrollTo(0,0);return}
  if(a==='lb'){closeModal();S.view='lb';lbLoad();window.scrollTo(0,0);return}
  if(a==='health'){S.view='health';HEALTH=null;render();window.scrollTo(0,0);return}
  if(a==='healthre'){HEALTH=null;render();return}
@@ -3173,6 +3222,8 @@ $('mod').addEventListener('change',e=>{if(e.target.id==='autotr'){ls.set('pehcha
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
+ if(m&&m.startsWith('przsave:')){prizeSave(m.slice(8));return}
+ if(m&&m.startsWith('przok:')){const [,id,sent,...nt]=m.split(':');closeModal();sb.rpc('admin_prize_done',{p_id:+id,p_sent:sent==='1',p_note:nt.join(':')||null}).then(r=>{if(r.error){toast('Error: '+r.error.message);return}toast(sent==='1'?'✅ Marked as sent':'⏭️ Skipped');adPrzLoad()});return}
  if(m&&m.startsWith('rrep:')){const id=+m.slice(5);closeModal();sb.rpc('report_room_msg',{p_id:id}).then(r=>{if(r.error){toast(/too_many/.test(r.error.message)?'Too many reports today':'Could not report: '+r.error.message);return}if(r.data==='hidden'||r.data==='gone')roomDrop(id);toast(r.data==='hidden'?'🚩 Reported. The message was removed.':'🚩 Thanks! The Pehchaan team will check it.')});return}
  if(m&&m.startsWith('rdel:')){const id=+m.slice(5);closeModal();sb.rpc('admin_delete_room_msg',{p_id:id}).then(r=>{if(r.error){toast('Error: '+r.error.message);return}roomDrop(id);toast('🗑️ Message deleted')});return}
  if(m&&m.startsWith('nsview:')){const [,id,go]=m.split(':');NSFWOK.add(id);closeModal();if(go==='o')openOnce(id,null,true);else openPic(id,true);render();return}
@@ -3276,7 +3327,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-2100';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-2139';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
