@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Install Pehchaan · free chat, talk first, face later</title>
+<title>Install Pehchaan · free chat · find someone who gets you</title>
 <meta name="description" content="100% free anonymous chat and dating game. Random chat, live Ludo, rooms and more. Install in one tap.">
-<meta property="og:title" content="Pehchaan 💞 Free chat · Talk first, face later">
+<meta property="og:title" content="Pehchaan 💞 Free chat · Find someone who gets you">
 <meta property="og:description" content="Random chat, live Ludo & cards, night rooms, and secret crush. 100% free. Tap to install.">
 <meta property="og:image" content="https://pehchaanapp.github.io/Pehchaan/icons/icon-512.png">
 <meta property="og:url" content="https://pehchaanapp.github.io/">
@@ -42,8 +42,8 @@ h1{margin:14px 0 4px;font-size:34px;font-family:Pacifico,'Brush Script MT',cursi
 <main class="box">
   <img class="logo" src="icons/icon-192.png" alt="Pehchaan logo">
   <h1 translate="no">Pehchaan</h1>
-  <p class="tag">100% free chat · Talk first, face later 💞</p>
-  <ul class="feat"><li>🎲 Random chat</li><li>🎲 Live Ludo</li><li>🃏 Cards</li><li>🌙 Night rooms</li><li>💘 Secret crush</li><li>🌐 40 languages</li></ul>
+  <p class="tag">100% free chat · Find someone who gets you 💞</p>
+  <ul class="feat"><li>💬 Random chat</li><li>🎲 Live Ludo</li><li>🃏 Cards</li><li>🌙 Night rooms</li><li>💘 Secret crush</li><li>🌐 40 languages</li></ul>
 
   <!-- Android with one-tap install -->
   <section id="s-android" class="hide">
@@ -90,6 +90,23 @@ h1{margin:14px 0 4px;font-size:34px;font-family:Pacifico,'Brush Script MT',cursi
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
+  // Portuguese for Angola, Mozambique, Brazil, Portugal… (same rule as the app)
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  var saved=null;try{saved=JSON.parse(localStorage.getItem('pehchaan.lang'))}catch(e){}
+  var PT=saved?/^pt/.test(saved):(/^pt/i.test(navigator.language||'')||/^(Africa\/(Luanda|Maputo|Bissau|Sao_Tome)|Atlantic\/(Cape_Verde|Azores|Madeira)|Europe\/Lisbon|America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha)|Asia\/Dili)$/.test(tz));
+  var T={'100% free chat · Find someone who gets you 💞':'Chat 100% grátis · Encontra alguém que te entende 💞','💬 Random chat':'💬 Conversa aleatória','🎲 Live Ludo':'🎲 Ludo ao vivo','🃏 Cards':'🃏 Cartas','🌙 Night rooms':'🌙 Salas da noite','💘 Secret crush':'💘 Paixão secreta','🌐 40 languages':'🌐 40 idiomas',
+   '📲 Install Pehchaan':'📲 Instalar o Pehchaan','Free · no sign-up form · installs in seconds':'Grátis · sem formulário · instala em segundos','📲 Open in Chrome to install':'📲 Abrir no Chrome para instalar',
+   'If nothing happens, tap':'Se nada acontecer, toca em','at the top and choose':'no topo e escolhe','Open in Chrome':'Abrir no Chrome','Tap':'Toca em','Install Pehchaan':'Instalar o Pehchaan',
+   'Tap the Share button':'Toca no botão Partilhar','at the bottom of Safari':'em baixo no Safari','Add to Home Screen':'Adicionar ao ecrã principal','Open Pehchaan from your Home Screen 🎉':'Abre o Pehchaan a partir do ecrã principal 🎉',
+   'On iPhone, apps from websites are added this way. It takes 5 seconds.':'No iPhone, as apps de sites são adicionadas assim. Demora 5 segundos.','Open this page in Safari first':'Abre primeiro esta página no Safari',
+   '(tap ⋯ or the compass icon, then “Open in Safari”).':'(toca em ⋯ ou no ícone da bússola e depois em “Abrir no Safari”).','Pehchaan is installed!':'O Pehchaan está instalado!','Find it on your home screen.':'Encontra-o no ecrã principal.',
+   'Scan with your phone camera to install:':'Lê com a câmara do telemóvel para instalar:','Open in browser instead':'Abrir no navegador','18+ only ·':'Só para maiores de 18 ·','Privacy':'Privacidade','Terms':'Termos'};
+  var N={a1:['Tap <span class="ico">⋮</span> at the top right, then <b>Install app</b> or <b>Add to Home screen</b>.','Toca em <span class="ico">⋮</span> no canto superior direito e depois em <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.'],
+   a2:['Tap the button. If no install box appears, tap <span class="ico">⋮</span> then <b>Install app</b>.','Toca no botão. Se não aparecer a janela de instalação, toca em <span class="ico">⋮</span> e depois em <b>Instalar app</b>.'],
+   a3:['Free · installs in seconds · works like a normal app','Grátis · instala em segundos · funciona como uma app normal']};
+  var L=function(k){return N[k][PT?1:0]};
+  if(PT){document.documentElement.lang='pt';document.title='Instalar o Pehchaan · chat grátis · encontra alguém que te entende';
+    var w=document.createTreeWalker(document.body,4),x;while(x=w.nextNode()){var v=x.nodeValue,t=v.trim();if(t&&T[t])x.nodeValue=v.replace(t,T[t])}}
   var show=function(i){['s-android','s-android-other','s-ios','s-done','s-desktop'].forEach(function(x){$(x).classList.toggle('hide',x!==i)})};
   var ua=navigator.userAgent, q=new URLSearchParams(location.search), ref=q.get('ref');
   // keep the invite code so the friend who shared gets their reward
@@ -110,16 +127,16 @@ h1{margin:14px 0 4px;font-size:34px;font-family:Pacifico,'Brush Script MT',cursi
     if(!inApp){
       $('install').onclick=function(){
         if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted'){show('s-done');setTimeout(function(){location.href=appUrl},1500)}deferred=null})}
-        else{$('a-note').innerHTML='Tap <span class="ico">⋮</span> at the top right, then <b>Install app</b> or <b>Add to Home screen</b>.'}
+        else{$('a-note').innerHTML=L('a1')}
       };
       // if the browser can't offer one-tap install after a moment, show the menu tip
-      setTimeout(function(){if(!deferred)$('a-note').innerHTML='Tap the button. If no install box appears, tap <span class="ico">⋮</span> then <b>Install app</b>.'},3500);
+      setTimeout(function(){if(!deferred)$('a-note').innerHTML=L('a2')},3500);
     }
   } else {
     show('s-desktop');
     var draw=function(){if(!window.qrcode)return setTimeout(draw,300);var qr=qrcode(0,'M');qr.addData(location.href);qr.make();$('qr').innerHTML=qr.createImgTag(5,8)};draw();
   }
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(isAndroid&&!inApp){show('s-android');$('a-note').textContent='Free · installs in seconds · works like a normal app'}});
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(isAndroid&&!inApp){show('s-android');$('a-note').textContent=L('a3')}});
   window.addEventListener('appinstalled',function(){show('s-done')});
 })();
 </script>
