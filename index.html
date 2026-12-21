@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&text=Pehchaan&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Fredoka:wght@500;600;700&display=swap">
 <meta name="theme-color" content="#111b21" media="(prefers-color-scheme: dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111b21);--bg2:light-dark(#f0f2f5,#0b141a);--card:light-dark(#ffffff,#111b21);--ink:light-dark(#111b21,#e9edef);--mut:light-dark(#667781,#8696a0);
@@ -796,6 +796,66 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 #gfxl .lfx{font-family:'Cinzel',Georgia,serif;font-weight:900;letter-spacing:.04em;-webkit-text-stroke:1px #5a2a10;text-shadow:0 3px 0 #000a,0 0 20px #e7c66b}
 #gfxl .lfx:not(.cap):not(.home):not(.six){color:#f3d98b}
 .sbub{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600}
+
+/* ===== SNAKES & LADDERS: JUNGLE CARTOON ===== */
+.gfs.snakes{--jf:'Fredoka','Baloo 2',system-ui,sans-serif;font-family:var(--jf);background:linear-gradient(180deg,#5ec8f0 0%,#a7e3ff 22%,#7fd27a 46%,#3c9a3f 72%,#1f6a2a 100%)}
+.gfs.snakes::before{opacity:1;background:radial-gradient(60% 18% at 15% 47%,#5cb85a 0 60%,transparent 61%),radial-gradient(55% 16% at 85% 49%,#4fae4e 0 60%,transparent 61%),radial-gradient(4% 3% at 18% 8%,#fff 0 60%,transparent 62%),radial-gradient(7% 3.5% at 24% 9%,#fff 0 60%,transparent 62%),radial-gradient(6% 3% at 80% 13%,#fff 0 60%,transparent 62%),radial-gradient(5% 2.8% at 74% 14%,#fff 0 60%,transparent 62%)}
+.gfs.snakes::after{box-shadow:inset 0 -60px 80px #0a3a1255}
+.gfs.snakes .gtop{background:linear-gradient(#8b5a2b,#6b4220);border-bottom:3px solid #4a2c12;box-shadow:0 4px 0 #0002}
+.gfs.snakes .gtop .gtt{font-family:var(--jf);font-weight:700;font-size:19px;letter-spacing:0;color:#fff7d6;text-shadow:0 2px 0 #4a2c12,0 0 0 #000;-webkit-text-stroke:.6px #4a2c12}
+.gfs.snakes .gtop .ib{background:radial-gradient(circle at 35% 30%,#b07a42,#5e3a18);box-shadow:inset 0 0 0 2px #f6d68e,0 3px 0 #3b220c;color:#fff7d6}
+.gfs.snakes .botb{font-family:var(--jf);background:#fff7d633;border-color:#fff7d6;color:#fff7d6}
+.gfs.snakes .gmain{justify-content:space-evenly;gap:4px;padding:0 6px}
+.stopbar{display:flex;justify-content:flex-start;padding:0 4px}
+.schip{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:30px;background:#fffbe9;border:3px solid #6b4220;box-shadow:0 3px 0 #4a2c12,0 6px 10px #0003;color:#4a2c12;transition:.25s}
+.schip.on{background:#fff1a6;box-shadow:0 0 0 3px #ffd43b,0 3px 0 #4a2c12,0 0 18px #ffe066;transform:scale(1.05)}
+.sav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#e8f7d6;box-shadow:inset 0 -2px 0 #0002}
+.schip.p1 .sav{background:#ffd5dd}.schip.p2 .sav{background:#d6e4ff}
+.snm{display:flex;flex-direction:column;line-height:1.05}.snm b{font-family:var(--jf);font-weight:700;font-size:14px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.snm small{font-family:var(--jf);font-weight:600;font-size:12px;opacity:.85}
+.spwn{width:18px;height:24px;display:block}.spwn svg{width:100%;height:100%}
+.gfs.snakes .swrap{width:min(100%,calc(100dvh - 250px));margin:0 auto;padding:9px;border-radius:24px;perspective:none;position:relative;
+ background:repeating-linear-gradient(90deg,#9a6633 0 7px,#86552a 7px 9px,#a8723c 9px 15px,#7b4c24 15px 17px);box-shadow:0 0 0 3px #4a2c12,0 6px 0 #3b220c,0 16px 30px #0006,inset 0 2px 0 #ffffff33}
+.gfs.snakes .swrap::before,.gfs.snakes .swrap::after{content:'🌿';position:absolute;font-size:34px;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 1px #0005)}
+.gfs.snakes .swrap::before{left:-12px;top:-16px;transform:rotate(-30deg)}.gfs.snakes .swrap::after{right:-12px;bottom:-14px;transform:rotate(150deg)}
+.gfs.snakes .sboard{transform:none;border:0;border-radius:14px;box-shadow:inset 0 0 0 2px #2c6b1d;background:#3f8a2c}
+.ssvg{border-radius:14px}
+.ssvg .sn{font:700 3.5px 'Fredoka',system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#2c6b1d;stroke-width:1px;stroke-linejoin:round;opacity:.92}
+.ssvg .sflw{font-size:3px;opacity:.9}.ssvg .sgoal{font-size:5px;text-anchor:middle}.ssvg .sgo{font:700 2.2px 'Fredoka',system-ui,sans-serif;fill:#b91c1c;text-anchor:middle}
+.ssvg .rail0{stroke:#3b2a0a;stroke-width:2.3;stroke-linecap:round}.ssvg .rung0{stroke:#3b2a0a;stroke-width:1.7;stroke-linecap:round}.ssvg .rail{stroke:url(#bam);stroke-width:1.5;stroke-linecap:round}.ssvg .node{stroke:#5f6b17;stroke-width:1.5;stroke-dasharray:.35 3.2;stroke-linecap:butt}
+.ssvg .rung{stroke:#d89a45;stroke-width:1;stroke-linecap:round;animation:rglow 2.6s ease-in-out infinite}
+@keyframes rglow{50%{stroke:#fff1a8}}
+.ssvg .spots{animation:slither 1.4s linear infinite}@keyframes slither{to{stroke-dashoffset:-5.2}}
+.ssvg .shd{transform-box:fill-box;transform-origin:30% 50%;animation:shead 1.8s ease-in-out infinite}@keyframes shead{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.ssvg .tng{transform-box:fill-box;transform-origin:0 50%;animation:tongue 1.6s steps(1) infinite}@keyframes tongue{0%,60%{transform:scaleX(0)}61%,85%{transform:scaleX(1)}86%{transform:scaleX(0)}}
+.gfs.snakes .stok{width:8.6%;aspect-ratio:40/54;height:auto;border-radius:0;background:none!important;box-shadow:none;transform:translate(-50%,-82%);filter:drop-shadow(0 2px 2px #0006)}
+.gfs.snakes .stok svg{width:100%;height:100%;display:block}.gfs.snakes .stok b,.gfs.snakes .stok i{display:none}
+.gfs.snakes .stok.on{animation:pawnhop .9s ease-in-out infinite}@keyframes pawnhop{50%{transform:translate(-50%,-98%)}}
+.sdock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:2px 4px}
+.sdock .schip{justify-self:start}
+.sdice{position:relative;width:96px;height:96px;border-radius:28px;border:0;padding:0;min-height:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff8d6,#f6c85f 70%,#c98a1e);box-shadow:0 0 0 4px #6b4220,0 6px 0 #3b220c,0 12px 20px #0005}
+.sdice .dice3{width:74px;height:74px;padding:0;pointer-events:none}
+.sdice.sgo{animation:dgo 1.1s ease-in-out infinite}@keyframes dgo{50%{box-shadow:0 0 0 4px #6b4220,0 6px 0 #3b220c,0 0 0 10px #ffe06688,0 12px 26px #0005}}
+.sdice.wait{filter:saturate(.5) brightness(.92)}.sdice:disabled{opacity:1}
+.sdice.roll .cube{animation:roll3 .7s cubic-bezier(.2,.8,.3,1)}
+.sdice em{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font:700 12px 'Fredoka',system-ui;font-style:normal;color:#fff;background:#e11d48;border-radius:10px;padding:2px 10px;box-shadow:0 2px 0 #7f1d1d;letter-spacing:.06em}
+.stip{justify-self:end;text-align:right;font-family:var(--jf);font-weight:700;font-size:13.5px;color:#fff;text-shadow:0 2px 0 #1f5a1f,0 0 6px #0006;display:flex;flex-direction:column;gap:2px;max-width:120px}
+.stip small{font-weight:500;font-size:11.5px;opacity:.95}
+.gfs.snakes .ebar{background:linear-gradient(#0000,#0f3d14cc 45%);border-top:0}
+.gfs.snakes .ebar button{background:radial-gradient(circle at 35% 30%,#fffbe9,#e9dcb0);box-shadow:0 2px 0 #4a2c12,inset 0 0 0 2px #6b4220}
+.gfs.snakes .ebar .ecb,.gfs.snakes .ebar .esk{background:linear-gradient(145deg,#ffd43b,#f08c00)!important;box-shadow:0 2px 0 #4a2c12,inset 0 0 0 2px #6b4220}
+.gfs.snakes .gstray{background:linear-gradient(160deg,#fffbe9,#f3e6b8);border:3px solid #6b4220;color:#4a2c12}
+.gfs.snakes .gstabs{border-color:#6b422033}.gfs.snakes .gstabs button{background:#6b42200f}.gfs.snakes .gstabs button.on{background:#ffd43b55;box-shadow:inset 0 0 0 2px #f08c00}
+.gfs.snakes .gsgrid button{background:#ffffff99;color:#4a2c12}.gfs.snakes .gsgrid span{font-family:var(--jf);font-weight:600;font-size:10px}
+.gfs.snakes .gchatbox{background:linear-gradient(170deg,#fffbe9,#f3e6b8);color:#4a2c12;border-top:3px solid #6b4220}
+.gfs.snakes .gch-h b{font-family:var(--jf);color:#4a2c12}.gfs.snakes .gchatbox .ib{color:#4a2c12}.gfs.snakes .gchatbox .trnote{color:#7a5a32}
+.gfs.snakes .gchatbox .m.a{background:#fff;color:#2b1a0a;border-color:#6b422033}.gfs.snakes .gchatbox .m.b{background:linear-gradient(135deg,#9be15d,#4caf50);color:#0f2d0f}
+.gfs.snakes .gchatbox .m.s{background:#6b422014;color:#6b4220}.gfs.snakes .qchat button{background:#fff;border-color:#6b422044;color:#4a2c12;font-family:var(--jf);font-weight:600}
+.gfs.snakes .gchatbox .bar2 input{background:#fff;color:#2b1a0a;border-color:#6b422055}.gfs.snakes .gchatbox .bar2 button{background:linear-gradient(145deg,#ffd43b,#f08c00);color:#4a2c12}
+.gfs.snakes .trtog{background:#fff!important;color:#6b4220!important}
+.gfs.snakes .gob{background:linear-gradient(165deg,#fffbe9,#f3e6b8);border:4px solid #6b4220;box-shadow:0 8px 0 #3b220c,0 24px 60px #000a}
+.gfs.snakes .gob h2{font-family:var(--jf);color:#4a2c12;letter-spacing:0;text-transform:none;font-size:28px}
+.gfs.snakes .gob .btn{background:linear-gradient(145deg,#9be15d,#43a047);color:#fff;font-family:var(--jf);box-shadow:0 3px 0 #1b5e20}
+.gfs.snakes .gob .ghost{color:#6b4220;border-color:#6b4220;font-family:var(--jf)}.gfs.snakes .gob .small,.gfs.snakes .gob .linkb{color:#7a5a32}
 </style>
 </head>
 <body>
@@ -810,7 +870,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-1851"></script>
+<script src="pt.js?v=2026.12.21-1905"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -2144,23 +2204,43 @@ const rnd6=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%6;
 const SJ={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
 const sjump=p=>SJ[p]||p;
 function scell(n){if(n<=0)return [2.5,97.5];const i=n-1,r=Math.floor(i/10),c0=i%10,c=r%2?9-c0:c0;return [c*10+5,(9-r)*10+5]}
-const SROW=[['#ffe3e3','#ffc9c9'],['#fff0d9','#ffd8a8'],['#fff9db','#ffec99'],['#ebfbee','#c3fae8'],['#e7f5ff','#a5d8ff'],['#f3f0ff','#d0bfff'],['#fff0f6','#fcc2d7'],['#e6fcf5','#96f2d7'],['#fff4e6','#ffc078'],['#edf2ff','#bac8ff']];
-const SNC=[['#22c55e','#065f46'],['#f97316','#7c2d12'],['#a855f7','#4c1d95'],['#ef4444','#7f1d1d'],['#0ea5e9','#0c4a6e'],['#eab308','#713f12'],['#ec4899','#831843'],['#14b8a6','#134e4a'],['#84cc16','#365314'],['#6366f1','#312e81']];
 let SBOARD='';
-function sboardSvg(){if(SBOARD)return SBOARD;let h='<svg class="ssvg" viewBox="-1 -1 102 102" aria-hidden="true"><defs>';
+const SNC=[['#4ade80','#15803d','#bbf7d0'],['#fb923c','#c2410c','#fed7aa'],['#c084fc','#7e22ce','#f3e8ff'],['#f87171','#b91c1c','#fee2e2'],['#38bdf8','#0369a1','#e0f2fe'],['#facc15','#a16207','#fef9c3'],['#f472b6','#be185d','#fce7f3'],['#2dd4bf','#0f766e','#ccfbf1'],['#a3e635','#4d7c0f','#ecfccb'],['#818cf8','#4338ca','#e0e7ff']];
+function sboardSvg(){if(SBOARD)return SBOARD;let h='<svg class="ssvg" viewBox="0 0 100 100" aria-hidden="true"><defs>';
  SNC.forEach(([a,b],i)=>{h+=`<linearGradient id="sg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`});
- h+='<filter id="ssh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".4" dy=".8" stdDeviation=".6" flood-opacity=".45"/></filter></defs>';
- let nums='';for(let n=1;n<=100;n++){const [x,y]=scell(n),r=Math.floor((n-1)/10),c=SROW[r][(n+r)%2];h+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${c}" stroke="#0000000d" stroke-width=".2"/>`;if(n!==100&&n!==1)nums+=`<text x="${x-4.4}" y="${y-1.5}" class="sn">${n}</text>`}
- h+=`<text x="${scell(100)[0]}" y="${scell(100)[1]+2.4}" class="sgoal">🏆</text><text x="${scell(1)[0]+1.5}" y="${scell(1)[1]+3.6}" class="sgo">START</text>`;
- for(const [a,b] of Object.entries(SJ)){if(+b<=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L*2.1,py=dx/L*2.1;
-  h+=`<g filter="url(#ssh)" class="lad"><line x1="${x1+px}" y1="${y1+py}" x2="${x2+px}" y2="${y2+py}" class="rail"/><line x1="${x1-px}" y1="${y1-py}" x2="${x2-px}" y2="${y2-py}" class="rail"/>`;
-  for(let t=2.6;t<L-1;t+=3.4){const k=t/L,cx=x1+dx*k,cy=y1+dy*k;h+=`<line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" class="rung"/>`}h+='</g>'}
- let i=0;for(const [a,b] of Object.entries(SJ)){if(+b>=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=-dy/L,uy=dx/L,k=Math.min(9,L*.22)*(i%2?1:-1);
-  const c1=[x1+dx*.3+ux*k,y1+dy*.3+uy*k],c2=[x1+dx*.7-ux*k,y1+dy*.7-uy*k],d=`M${x1} ${y1}C${c1} ${c2} ${x2} ${y2}`,g=`url(#sg${i%SNC.length})`,dk=SNC[i%SNC.length][1];
-  const hx=x1-dx/L*1.2,hy=y1-dy/L*1.2,an=Math.atan2(dy,dx)*180/Math.PI;
-  h+=`<g filter="url(#ssh)" class="snk"><path d="${d}" stroke="${g}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${dk}" stroke-opacity=".35" stroke-width="3.4" fill="none" stroke-dasharray="1.3 2.2"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width=".7" fill="none" transform="translate(-.5 -.5)"/>
-   <g transform="translate(${hx} ${hy}) rotate(${an})"><path d="M-2.6 0 l-1.6 -.7 m1.6 .7 l-1.6 .7" stroke="#e11d48" stroke-width=".35" fill="none"/><ellipse cx=".4" cy="0" rx="3" ry="2.3" fill="${g}"/><circle cx="-.6" cy="-1" r=".75" fill="#fff"/><circle cx="-.6" cy="1" r=".75" fill="#fff"/><circle cx="-.85" cy="-1" r=".38" fill="#111"/><circle cx="-.85" cy="1" r=".38" fill="#111"/></g></g>`;i++}
- return SBOARD=h+`<g class="snums">${nums}</g><text x="${scell(1)[0]-4.4}" y="${scell(1)[1]-1.5}" class="sn">1</text><text x="${scell(100)[0]-4.4}" y="${scell(100)[1]-1.5}" class="sn">100</text></svg>`}
+ h+=`<linearGradient id="tg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e07c"/><stop offset="1" stop-color="#76c04f"/></linearGradient><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ef9a"/><stop offset="1" stop-color="#9bd56b"/></linearGradient>
+ <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#f6cf5e"/></linearGradient><linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1a3"/><stop offset="1" stop-color="#f3a35c"/></linearGradient>
+ <linearGradient id="bam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a9a2c"/><stop offset=".45" stop-color="#e6e07a"/><stop offset="1" stop-color="#7f8f22"/></linearGradient>
+ <filter id="ssh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".5" dy=".9" stdDeviation=".55" flood-color="#143d0a" flood-opacity=".55"/></filter></defs>
+ <rect x="0" y="0" width="100" height="100" fill="#3f8a2c"/>`;
+ let nums='';for(let n=1;n<=100;n++){const [x,y]=scell(n),r=Math.floor((n-1)/10),t=n===1||n===100?3:n%9===0?2:(n+r)%2;
+  h+=`<rect x="${x-4.65}" y="${y-4.65}" width="9.3" height="9.3" rx="1.8" fill="url(#tg${t})"/><rect x="${x-4.65}" y="${y-4.65}" width="9.3" height="2.2" rx="1.1" fill="#fff" opacity=".22"/>`;
+  if(t===2)h+=`<text x="${x+2.6}" y="${y+3.6}" class="sflw">🌼</text>`;
+  nums+=`<text x="${x}" y="${y+1.3}" class="sn">${n}</text>`}
+ h+=`<text x="${scell(100)[0]}" y="${scell(100)[1]-1.2}" class="sgoal">👑</text><text x="${scell(1)[0]}" y="${scell(1)[1]+3.9}" class="sgo">START</text>`;
+ for(const [a,b] of Object.entries(SJ)){if(+b<=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L*2.2,py=dx/L*2.2;
+  h+=`<g filter="url(#ssh)" class="lad">`;for(const sg of [1,-1])h+=`<line x1="${x1+px*sg}" y1="${y1+py*sg}" x2="${x2+px*sg}" y2="${y2+py*sg}" class="rail0"/><line x1="${x1+px*sg}" y1="${y1+py*sg}" x2="${x2+px*sg}" y2="${y2+py*sg}" class="rail"/><line x1="${x1+px*sg}" y1="${y1+py*sg}" x2="${x2+px*sg}" y2="${y2+py*sg}" class="node"/>`;
+  for(let t=2.4;t<L-1;t+=3.2){const k=t/L,cx=x1+dx*k,cy=y1+dy*k;h+=`<line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" class="rung0"/><line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" class="rung"/>`}h+='</g>'}
+ let i=0;for(const [a,b] of Object.entries(SJ)){if(+b>=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=-dy/L,uy=dx/L,k=Math.min(8,L*.2)*(i%2?1:-1);
+  const C=SNC[i%SNC.length],c1=[x1+dx*.3+ux*k,y1+dy*.3+uy*k],c2=[x1+dx*.7-ux*k,y1+dy*.7-uy*k],d=`M${x1} ${y1}C${c1} ${c2} ${x2} ${y2}`,an=Math.atan2(dy,dx)*180/Math.PI;
+  h+=`<g filter="url(#ssh)" class="snk"><path d="${d}" stroke="${C[1]}" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="url(#sg${i%SNC.length})" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+   <path d="${d}" class="spots" stroke="${C[1]}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray=".01 2.6" style="animation-delay:-${i*.3}s"/><path d="${d}" stroke="${C[2]}" stroke-opacity=".7" stroke-width=".8" fill="none" stroke-linecap="round" transform="translate(-.45 -.45)"/>
+   <g transform="translate(${x1} ${y1}) rotate(${an+180})"><g class="shd" style="animation-delay:-${i*.4}s"><path class="tng" d="M3.2 0 h2 m0 0 l1 -.8 m-1 .8 l1 .8" stroke="#e11d48" stroke-width=".45" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="3.6" ry="3" fill="${C[1]}"/><ellipse cx=".2" cy="0" rx="3.2" ry="2.6" fill="url(#sg${i%SNC.length})"/><circle cx="1" cy="-1.35" r="1.25" fill="#fff"/><circle cx="1" cy="1.35" r="1.25" fill="#fff"/><circle cx="1.45" cy="-1.3" r=".62" fill="#111"/><circle cx="1.45" cy="1.3" r=".62" fill="#111"/><circle cx="1.65" cy="-1.55" r=".2" fill="#fff"/><circle cx="1.65" cy="1.05" r=".2" fill="#fff"/></g></g></g>`;i++}
+ return SBOARD=h+`<g class="snums">${nums}</g></svg>`}
+const PAWN=(c)=>`<svg viewBox="0 0 40 54" aria-hidden="true"><defs><radialGradient id="pw${c}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${c==='p1'?'#ffc2cf':'#c8dcff'}"/><stop offset=".45" stop-color="${c==='p1'?'#e11d48':'#2563eb'}"/><stop offset="1" stop-color="${c==='p1'?'#5f0a1d':'#0f2a74'}"/></radialGradient></defs>
+ <ellipse cx="20" cy="50" rx="14" ry="3.6" fill="#0006"/><path d="M5 47Q20 41 35 47L35 44Q20 38 5 44Z" fill="url(#pw${c})"/><path d="M10.5 44.5Q14 29 16.6 22.5L23.4 22.5Q26 29 29.5 44.5Z" fill="url(#pw${c})"/><ellipse cx="20" cy="22.5" rx="7.5" ry="2.6" fill="url(#pw${c})"/><circle cx="20" cy="13" r="9" fill="url(#pw${c})"/><ellipse cx="16.6" cy="9.4" rx="3.2" ry="2.2" fill="#fff" opacity=".7"/></svg>`;
+function schip(g,u,cls){const me=u===uid,un=u===BOT?LIVE[BOT]:(LIVE[u]||{}),act=g.turn===u&&g.status==='playing',col=u===g.p1?'p1':'p2';
+ return `<div class="schip ${col} ${act?'on':''} ${cls}"><span class="sav">${esc(okAv(me?ME.av:un.av))}</span><span class="snm"><b translate="no">${me?'You':esc(un.nick||'Player')}</b><small>📍 ${spos(g,u)||0}</small></span><i class="spwn">${PAWN(col)}</i></div>`}
+function vSnakes(g){snakesWatch(g);const st=g.state||{},o=gOther(g),mine=g.turn===uid&&g.status==='playing';
+ const p={};let toks='';for(const u of [g.p1,g.p2]){const n=spos(g,u);let [x,y]=scell(n);p[n]=(p[n]||0)+1;if(p[n]>1){x+=2.8;y+=.6}const A=SANIM[g.id],sl=A&&A.who===u&&A.slide,col=u===g.p1?'p1':'p2';
+  toks+=`<span class="stok ${col} ${sl?'slide':''} ${g.turn===u&&g.status==='playing'?'on':''}" style="left:${x}%;top:${y}%">${PAWN(col)}</span>`}
+ const mv=st.mv,who=mv?(mv.who===uid?'You':esc((mv.who===BOT?LIVE[BOT]:LIVE[mv.who]||{}).nick||'Player')):'';
+ const last=mv?`<small>${who==='You'?'':`<span translate="no">${who}</span> `}<span>${who==='You'?'You rolled':'rolled'}</span> ${mv.d}${mv.to>mv.mid?` · <span>🪜 Ladder!</span> ${mv.mid} → ${mv.to}`:mv.to<mv.mid?` · <span>🐍 Snake!</span> ${mv.mid} → ${mv.to}`:mv.mid===mv.from?` · <span>no move</span>`:` · ${mv.from} → ${mv.to}`}</small>`:'';
+ const can=mine&&!sBusy(g)&&!S.srolling,rolling=S.rolled&&Date.now()-S.rolled<700,dv=(mv&&mv.d)||5;
+ const tip=g.status!=='playing'?'':mine?(sBusy(g)?'…':mv&&mv.who===uid&&mv.d===6?'🎲 Six! Roll again':'👆 Tap the dice!'):(o===BOT?'🤖 Bot is thinking…':'⏳ '+esc((LIVE[o]||{}).nick||'Friend')+'\'s turn');
+ return `<div class="stopbar">${schip(g,o,'opp')}</div><div class="swrap"><div class="sboard">${sboardSvg()}${toks}</div></div>
+ <div class="sdock">${schip(g,uid,'me')}<button class="sdice ${can?'sgo':'wait'} ${rolling?'roll':''}" data-a="sroll" ${can?'':'disabled'} aria-label="Roll dice"><span class="dice3">${dice3(dv)}</span>${can?'<em>ROLL</em>':''}</button><div class="stip">${tip}${last}</div></div>`}
 const SPREV={},SANIM={};
 function snakesWatch(g){const st=g.state||{},mv=st.mv,P=SPREV[g.id];SPREV[g.id]={n:mv?mv.n:0,status:g.status,turn:g.turn};if(!P||!mv||mv.n===P.n)return;
  const key=g.id;sfx.dice();if(mv.who!==uid)S.rolled=Date.now();setTimeout(()=>dpop(mv.d),380);if(mv.d===6&&mv.to!==100)setTimeout(()=>{sfx.six();lfx('SIX! Roll again 🎲','six')},450);
@@ -2178,13 +2258,6 @@ function spanel(g,u,pos){const me=u===uid,un=u===BOT?LIVE[BOT]:(LIVE[u]||{}),st=
  const dice=act?(me?`<button class="dice3 ${rolling?'roll':''} ${can?'go':''}" data-a="sroll" ${can?'':'disabled'} aria-label="Roll dice">${dice3(dv)}</button>`:`<span class="dice3 ${rolling?'roll':''} think">${dice3(dv)}</span>`):'<span class="dice3 idle"></span>';
  const card=`<div class="pcard ${col} ${act?'on':''}"><span class="pav">${esc(okAv(me?ME.av:un.av))}${act?'<i class="ring"></i>':''}</span><span class="pnm"><b translate="no">${me?'You':esc(un.nick||'Player')}</b><small>📍 ${spos(g,u)||0}/100</small></span></div>`;
  return `<div class="lpan ${pos}">${pos==='top'?dice+card:card+dice}</div>`}
-function vSnakes(g){snakesWatch(g);const st=g.state||{},o=gOther(g),mine=g.turn===uid&&g.status==='playing',avs={[g.p1]:g.p1===uid?ME.av:(LIVE[g.p1]||{}).av,[g.p2]:g.p2===uid?ME.av:(LIVE[g.p2]||{}).av};
- const p={};let toks='';for(const u of [g.p1,g.p2]){const n=spos(g,u);let [x,y]=scell(n);const k=n;p[k]=(p[k]||0)+1;if(p[k]>1){x+=2.6;y-=1.6}const A=SANIM[g.id],sl=A&&A.who===u&&A.slide;
-  toks+=`<span class="stok ${u===g.p1?'p1':'p2'} ${sl?'slide':''} ${g.turn===u&&g.status==='playing'?'on':''}" style="left:${x}%;top:${y}%"><b>${esc(okAv(avs[u]||'🙂'))}</b><i></i></span>`}
- const mv=st.mv,who=mv?(mv.who===uid?'You':esc((mv.who===BOT?LIVE[BOT]:LIVE[mv.who]||{}).nick||'Player')):'';
- const last=mv?`<small>${who==='You'?'':`<span translate="no">${who}</span> `}<span>${who==='You'?'You rolled':'rolled'}</span> ${mv.d}${mv.to>mv.mid?` · <span>🪜 Ladder!</span> ${mv.mid} → ${mv.to}`:mv.to<mv.mid?` · <span>🐍 Snake!</span> ${mv.mid} → ${mv.to}`:mv.mid===mv.from?` · <span>no move</span>`:` · ${mv.from} → ${mv.to}`}</small>`:'';
- const tip=g.status!=='playing'?'':mine?(sBusy(g)?'…':mv&&mv.who===uid&&mv.d===6?'🎲 Six! Roll again':'👆 Tap your dice!'):(o===BOT?'🤖 Bot is thinking…':'⏳ '+esc((LIVE[o]||{}).nick||'Friend')+'\'s turn');
- return `${spanel(g,o,'top')}<div class="swrap"><div class="sboard">${sboardSvg()}${toks}</div></div>${spanel(g,uid,'bot')}<div class="ltip">${tip}${last}</div>`}
 function sLocal(g,who){const st=JSON.parse(JSON.stringify(g.state)),d=rnd6(),cur=+(st.pos[who]||0);let mid=cur+d;if(mid>100)mid=cur;const fin=sjump(mid),oth=who===g.p1?g.p2:g.p1,win=fin===100?who:null;
  st.dice=d;st.pos[who]=fin;st.mv={who,from:cur,mid,to:fin,d,n:((st.mv||{}).n||0)+1};return {st,next:win?who:d===6?who:oth,winner:win}}
 async function sroll(){let g=GM[S.gid];if(!g||g.kind!=='snakes'||g.turn!==uid||g.status!=='playing'||sBusy(g)||S.srolling)return;S.srolling=true;S.rolled=Date.now();render();
@@ -2752,7 +2825,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1851';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1905';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
