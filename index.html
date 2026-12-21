@@ -941,7 +941,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .shrank{font-size:14px;color:#ffd54f}.shrank .ghost.sm{display:inline-block;margin-left:6px;padding:3px 10px}
 
 .przcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#ffe9a8,#ffc94d);color:#3a2300;border:0}.przcard h2{margin:0 0 2px;color:#3a2300}.przcard .btn{margin-top:8px}.przcard>div{flex:1}
-.przcard.wait{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#0b2a5b}.przcard.wait h2{color:#0b2a5b}.przcard.done{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#064e3b}.przcard.done h2{color:#064e3b}
+.przcard.prem{background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#3b0764}.przcard.prem h2{color:#3b0764}.przcard.wait{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#0b2a5b}.przcard.wait h2{color:#0b2a5b}.przcard.done{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#064e3b}.przcard.done h2{color:#064e3b}
 .przbig{font-size:38px;white-space:nowrap}.przrow{display:flex;gap:8px}.przrow .przcc{width:84px;flex:none}.przrow input{flex:1}
 .przad{border:1px solid #8883;border-radius:14px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.przad.ready{border-color:#f5b400;background:#f5b40012}
 .przadh{display:flex;gap:10px;align-items:center}.przph{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.przph b{font-size:20px;letter-spacing:.5px;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
@@ -961,7 +961,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-2139"></script>
+<script src="pt.js?v=2026.12.21-2152"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -2601,13 +2601,14 @@ var PRZ=[],ADPRZ=null;
 async function prizeLoad(){try{const r=await sb.rpc('my_prizes');if(r&&!r.error){PRZ=r.data||[];render()}}catch(_){}}
 const MON=m=>{try{return new Date(m+'T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})}catch(_){return m}};
 function prizeCard(){if(!PRZ.length)return '';return PRZ.map(c=>{const md=['🥇','🥈','🥉'][c.rank-1]||'🏅';
+ if(c.kind==='premium')return `<div class="card przcard prem"><b class="przbig">${md}👑</b><div><h2>${ptT('You won 30 days Premium + 1,000 coins!')}</h2><span class="small">#${c.rank} · ${esc(MON(c.month))} · ${ptT('Already added to your account.')}</span><button class="btn sm" data-a="store">👑 ${ptT('See my Premium')}</button></div></div>`;
  if(c.status==='need_phone')return `<div class="card przcard"><b class="przbig">${md}📱</b><div><h2>${ptT('You won a mobile recharge!')}</h2><span class="small">#${c.rank} · ${esc(MON(c.month))}</span><button class="btn" data-przset="${c.id}">📱 ${ptT('Enter my number')}</button></div></div>`;
  if(c.status==='ready')return `<div class="card przcard wait"><b class="przbig">⏳</b><div><h2>${ptT('Your recharge is on the way')}</h2><span class="small">${md} #${c.rank} · ${esc(MON(c.month))}</span><button class="ghost sm" data-przset="${c.id}">${ptT('Change number')}</button></div></div>`;
  return `<div class="card przcard done"><b class="przbig">✅</b><div><h2>${ptT('Recharge sent!')}</h2><span class="small">${ptT('Check your phone balance.')} ${md} ${esc(MON(c.month))}</span></div></div>`}).join('')}
 const PCC={AO:['+244',['Unitel','Africell','Movicel']],IN:['+91',['Jio','Airtel','Vi','BSNL']],MZ:['+258',['Vodacom','Movitel','Tmcel']],BR:['+55',['Vivo','Claro','TIM','Oi']],PT:['+351',['MEO','Vodafone','NOS']],GH:['+233',['MTN','Telecel','AirtelTigo']],NG:['+234',['MTN','Airtel','Glo','9mobile']],PK:['+92',['Jazz','Zong','Telenor','Ufone']],BD:['+880',['Grameenphone','Robi','Banglalink','Airtel']],NP:['+977',['Ncell','NTC']],US:['+1',[]],GB:['+44',[]],CV:['+238',['CVMóvel','Unitel T+']],ST:['+239',['CST','Unitel STP']]};
-function prizeForm(id){const P=PCC[ME.cc]||['+',[]];
+function prizeForm(id){const c=PRZ.find(x=>String(x.id)===String(id))||{},P=PCC[c.region]||PCC[ME.cc]||['+',[]];
  modal(`<h2>📱 ${ptT('Where should we send your recharge?')}</h2><span class="small">${ptT('Your number is used only to send this prize. Only the app owner sees it, and it is deleted right after the recharge is sent.')}</span>
- <div class="przrow"><input id="przcc" class="przcc" value="${esc(P[0])}" inputmode="tel" aria-label="Country code" maxlength="5"><input id="przno" inputmode="numeric" autocomplete="tel-national" placeholder="${ptT('Phone number')}" aria-label="Phone number" maxlength="15"></div>
+ <div class="przrow"><input id="przcc" class="przcc" value="${esc(P[0])}" inputmode="tel" aria-label="Country code" maxlength="5" ${c.region==='AO'||c.region==='IN'?'readonly':''}><input id="przno" inputmode="numeric" autocomplete="tel-national" placeholder="${ptT('Phone number')}" aria-label="Phone number" maxlength="15"></div>
  ${P[1].length?`<select id="przop" aria-label="Network">${P[1].map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="przop" placeholder="${ptT('Network (optional)')}" maxlength="30" aria-label="Network">`}
  <span class="small" id="przerr" style="color:var(--co)"></span><button class="btn" data-m="przsave:${id}">${ptT('Save number')}</button><button class="ghost" data-m="no">${ptT('Later')}</button>`,'bot')}
 async function prizeSave(id){const cc=($('przcc').value||'').trim(),no=($('przno').value||'').replace(/\D/g,'').replace(/^0+/,''),op=($('przop').value||'').trim(),e=$('przerr');
@@ -2617,13 +2618,13 @@ async function prizeSave(id){const cc=($('przcc').value||'').trim(),no=($('przno
  closeModal();toast('✅ '+ptT('Saved! Your recharge will be sent soon.'));confetti();prizeLoad()}
 async function adPrzLoad(){ADPRZ=null;render();const r=await sb.rpc('admin_prizes');ADPRZ=r&&!r.error?r.data:[];render()}
 function vPrizes(){if(!ADPRZ)return '<div class="empty">Loading…</div>';const open=ADPRZ.filter(c=>c.status==='need_phone'||c.status==='ready'),old=ADPRZ.filter(c=>c.status==='sent'||c.status==='skipped');
- const it=c=>{const md=['🥇','🥈','🥉'][c.rank-1]||c.rank,days=Math.floor((Date.now()-Date.parse(c.joined))/864e5);
+ const it=c=>{const md=(c.region==='WORLD'?'🌍':flag(c.region))+' '+(['🥇','🥈','🥉'][c.rank-1]||c.rank),days=Math.floor((Date.now()-Date.parse(c.joined))/864e5);
   return `<div class="przad ${c.status}"><div class="przadh">${md} ${avh(c.u,c.a,'sm')}<span><b translate="no">${esc(c.n||'?')}</b> ${c.vf?'<span class="vtick">✓</span>':''} ${c.cc?flag(c.cc):''}<br><span class="small">${esc(MON(c.month))} · ${c.score} wins · joined ${days}d ago</span></span></div>
   ${c.status==='ready'?`<div class="przph"><b translate="no">${esc(c.phone)}</b><span class="small">${esc(c.operator||'')}</span><button class="ghost sm" data-przcopy="${esc(c.phone)}">📋 Copy</button></div>
    <span class="small">Send the recharge from your phone, then tap ✅. The number is deleted when you tap.</span><div class="acts"><button class="btn sm" data-m2="przsent:${c.id}">✅ Recharge sent</button><button class="ghost sm" data-m2="przskip:${c.id}">Skip</button></div>`
   :c.status==='need_phone'?`<span class="small">⏳ Waiting for their number…</span><div class="acts"><button class="ghost sm" data-m2="przskip:${c.id}">Skip</button></div>`
-  :`<span class="small">${c.status==='sent'?'✅ Sent '+esc(new Date(c.sent_at).toLocaleDateString()):'⏭️ Skipped'}${c.note?' · '+esc(c.note):''}</span>`}</div>`};
- return `<div class="card"><h2>📱 Monthly prizes</h2><span class="small">Top 3 verified players each month (wins against real people). New winners appear on the 1st.</span></div>
+  :c.kind==='premium'?`<span class="small">👑 Premium 30 days + 1,000 coins given automatically</span>`:`<span class="small">${c.status==='sent'?'✅ Sent '+esc(new Date(c.sent_at).toLocaleDateString()):'⏭️ Skipped'}${c.note?' · '+esc(c.note):''}</span>`}</div>`};
+ return `<div class="card"><h2>📱 Monthly prizes</h2><span class="small">Each month: top 3 verified players in 🇦🇴 Angola and 🇮🇳 India win a recharge (you send it). Top 3 from other countries get 30 days Premium + 1,000 coins automatically. New winners appear on the 1st.</span></div>
  ${open.length?`<div class="card"><h2>To send (${open.length})</h2>${open.map(it).join('')}</div>`:'<div class="card"><div class="empty">Nothing to send right now ✅</div></div>'}
  ${old.length?`<div class="card"><h2>History</h2>${old.map(it).join('')}</div>`:''}`}
 function przDone(id,sent,note){modal(`<h2>${sent?'✅ Recharge sent?':'⏭️ Skip this prize?'}</h2><p>${sent?'Tap yes only after the recharge went through. The winner gets a message and their number is deleted.':'The winner will not get a recharge for this month. Their number is deleted.'}</p>
@@ -2659,10 +2660,10 @@ function vLb(){const d=LB.d,unit=LB.g==='shoot'?ptT('pts'):ptT('wins'),mo=LB.g==
   ${d.top.length?d.top.map(row).join(''):`<div class="empty">${LB.g==='shoot'?'No scores yet this week. Play Sharp Shooter and be #1!':'No wins yet this week. Win a game against a friend and be #1!'}</div>`}
   ${d.me&&!d.top.some(x=>x.u===uid)?`<div class="lbsep">⋯</div>${row({u:uid,a:ME.av,n:ME.nick,cc:ME.cc,vf:ME.vf,r:d.me.r,s:d.me.s})}`:''}
   ${!d.me?`<div class="lbme small">${LB.g==='shoot'?'Play a round to get on the board.':'Win a game against a person to get on the board.'}</div>`:''}`;
- return `<div class="card lbcard"><div class="lbhead"><h2>${mo?'📅 '+ptT('Monthly leaderboard'):'🏆 '+ptT('Weekly leaderboard')}</h2><span class="small">⏳ ${ptT(mo?'Month ends in':'New week in')} ${dl}d ${hl}h</span></div>
+ return `<div class="card lbcard"><div class="lbhead"><h2>${mo?'📅 '+ptT('Monthly leaderboard')+(d&&d.region?' · '+(d.region==='WORLD'?'🌍':flag(d.region)):''):'🏆 '+ptT('Weekly leaderboard')}</h2><span class="small">⏳ ${ptT(mo?'Month ends in':'New week in')} ${dl}d ${hl}h</span></div>
  <div class="lbtabs">${LBG.map(([k,e,n])=>`<button class="${LB.g===k?'on':''}" data-lbg="${k}"><b>${e}</b><span>${esc(ptT(n))}</span></button>`).join('')}</div>
  ${mo?'':`<div class="lbscope"><button class="${!LB.cc?'on':''}" data-lbc="0">🌍 World</button><button class="${LB.cc?'on':''}" data-lbc="1" ${ME.cc?'':'disabled'}>${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'🏳️ My country'}</button></div>`}
- ${mo?`<div class="lbprize mo"><b>📱 ${ptT('Top 3 this month win a mobile recharge!')}</b><small>${ptT('Wins against real people in Ludo, Saamp-Seedhi and Cards count. Winners must be verified and have an account at least 14 days old.')}</small>
+ ${mo?`<div class="lbprize mo"><b>${d&&d.region&&d.region!=='WORLD'?'📱 '+ptT('Top 3 this month win a mobile recharge!'):'👑 '+ptT('Top 3 this month win 30 days Premium + 1,000 coins!')}</b><small>${ptT('Wins against real people in Ludo, Saamp-Seedhi and Cards count. Winners must be verified and have an account at least 14 days old.')}</small>
   ${d&&!d.err?(!d.vf?`<button class="btn sm" data-a="verify">✅ ${ptT('Get verified to be able to win')}</button>`:!d.ok?`<small>⏳ ${ptT('Your account is too new to win this month.')}</small>`:`<small>✅ ${ptT('You can win this month!')}</small>`):''}</div>`
  :`<div class="lbprize"><span>🥇 500 🪙</span><span>🥈 300 🪙</span><span>🥉 150 🪙</span><small>${ptT('Prizes every Monday')}</small></div>`}
  <div class="lblist">${body}</div><span class="small lvhow">${mo?ptT('Free to play. Up to 3 wins a week against the same person count. Bot games don\'t count.'):LB.g==='shoot'?'Your best round of the week counts.':'Wins against people count (up to 3 a week against the same person). Bot games don\'t count.'}</span></div>`}
@@ -3327,7 +3328,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-2139';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-2152';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
