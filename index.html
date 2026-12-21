@@ -915,6 +915,30 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .shtabs{display:flex;gap:6px;background:#0005;border-radius:14px;padding:4px}.shtabs button{flex:1;border:0;border-radius:10px;background:none;color:#e7c66bcc;font:700 13px 'Cinzel',Georgia,serif;padding:8px;min-height:0}.shtabs button.on{background:linear-gradient(145deg,#f3d27a,#b8862b);color:#2a1a05}
 .shm.hard{border-color:#ff525288;background:linear-gradient(160deg,#ff52521f,#ffffff05)}.shm.hard b{color:#ff8a80}
 .shei{display:grid;place-items:center;font-size:26px}.shed{font-size:11.5px!important;color:#fff3cfcc!important;line-height:1.3}
+
+.lvcard{display:flex;flex-direction:column;gap:8px}.lvtop{display:flex;gap:14px;align-items:center}
+.lvring{--p:0;flex:none;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,var(--card,#fff) 79%,transparent 80%),conic-gradient(#f5b400 calc(var(--p)*1%),#8882 0)}
+.lvring b{font:900 26px/1 'Cinzel',Georgia,serif;color:#c98a00}.lvring small{font-size:8.5px;font-weight:800;letter-spacing:1px;opacity:.7}
+.lvinfo{flex:1;min-width:0}.lvinfo h2{margin:0 0 2px}.lvinfo .meter{margin-top:6px}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:14px;border:1px solid #8883;background:#8881;min-height:0;filter:grayscale(1);opacity:.45}
+.bdg b{font-size:24px}.bdg span{font-size:10px;line-height:1.15;text-align:center}.bdg.on{filter:none;opacity:1;background:linear-gradient(160deg,#ffd76a33,#ff9a3c14);border-color:#f5b40088}
+.bdgbig{font-size:64px;text-align:center;filter:grayscale(1);opacity:.5}.bdgbig.on{filter:none;opacity:1}
+.lvhow{text-align:center;opacity:.75}
+.lvchip{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:20px;background:linear-gradient(135deg,#ffd76a,#f59e0b);color:#3a2300;font-weight:800;font-size:12px}
+.lvline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 2px 8px}.lvb i{font-style:normal;font-size:17px;margin-right:2px}
+.lbban{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:13px 16px;margin-bottom:12px;background:linear-gradient(135deg,#3b2410,#8a5a10 55%,#e3a72f);color:#fff;box-shadow:0 6px 18px #b8860b44}
+.lbban>b{font-size:30px}.lbban span{flex:1;display:flex;flex-direction:column}.lbban span b{font:700 16px 'Cinzel',Georgia,serif}.lbban small{opacity:.85}.lbban i{font-style:normal;font-size:26px;opacity:.8}
+.lbcard{display:flex;flex-direction:column;gap:10px}.lbhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}.lbhead h2{margin:0}
+.lbtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lbtabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid #8883;background:none;min-height:0;font-size:11px}.lbtabs button b{font-size:20px}
+.lbtabs button.on{background:linear-gradient(145deg,#ffd76a,#e0a020);color:#2a1800;border-color:transparent;font-weight:700}
+.lbscope{display:flex;gap:6px}.lbscope button{flex:1;border-radius:20px;border:1px solid #8884;background:none;padding:7px;font-size:13px;min-height:0}.lbscope button.on{background:var(--pk,#d6247a);color:#fff;border-color:transparent}
+.lbprize{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-weight:700;font-size:13px;background:#f5b4001a;border-radius:12px;padding:7px}.lbprize small{width:100%;text-align:center;font-weight:500;opacity:.75}
+.lbch{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px;border-radius:12px;background:#8881;font-size:13px;margin-bottom:4px}
+.lbrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #8882}.lbrow.me{background:#d6247a14;border-radius:12px;border-bottom:0}
+.lbr{width:28px;text-align:center;font-weight:800;font-size:15px}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbs{font-weight:800;font-variant-numeric:tabular-nums}.lbs small{font-weight:500;opacity:.7}
+.lbsep{text-align:center;opacity:.5}.lbme{text-align:center;padding:8px}
+.shrank{font-size:14px;color:#ffd54f}.shrank .ghost.sm{display:inline-block;margin-left:6px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -929,7 +953,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-2044"></script>
+<script src="pt.js?v=2026.12.21-2100"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1206,7 +1230,7 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group'||S.view==='lgame'||S.view==='shoot');if(S.view!=='shoot'&&SHT&&SHT.raf)shStop();
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='health'?'🛠️ App health':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='health'?'🛠️ App health':S.view==='lb'?'🏆 Leaderboard':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&(S.tab==='home'||S.tab==='discover'))?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&(S.tab==='home'||S.tab==='discover')));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='home');
@@ -1234,6 +1258,7 @@ function render(){
  else if(S.view==='help')h=vHelp();
  else if(S.view==='fback')h=vFeedback();
  else if(S.view==='health')h=vHealth();
+ else if(S.view==='lb')h=vLb();
  else if(S.view==='editprof')h=vEditProf();
  else if(S.view==='likes')h=likesCard()||'<div class="empty">Loading…</div>';
  else h={home:vHome,discover:vHome,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
@@ -1668,14 +1693,14 @@ function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards'||k==='snakes')
  if(k==='closer')return openCloser(o);
  S.lp=o;S.lg=k;S.lq=0;const A=ga(o),n=(k==='tot'?Q:RQ).length;while(A.me[k][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(o);render();window.scrollTo(0,0)}
 function vPlay(){const f=friends();
- return `${myGamesCard()}${gamesHub()}`;
+ return `${myGamesCard()}<button class="lbban" data-a="lb"><b>🏆</b><span><b>Weekly leaderboard</b><small>Top 3 win coins every Monday</small></span><i>›</i></button>${gamesHub()}`;
  return `${earnCard()}${packsCard()}
   ${f.length?`<div class="card"><h2>Best matches 💞</h2><div class="list">${f.map(o=>[o,compat(o)]).filter(x=>x[1]).sort((a,b)=>b[1].pct-a[1].pct).slice(0,5).map(([o,c],i)=>`<div class="it"><b style="width:24px">${i+1}</b>${avh(o,(LIVE[o]||{}).av,'sm')}<div class="pi"><b>${esc((LIVE[o]||{}).nick)}</b><span class="small">${c.n} questions played</span></div><b>${c.pct}%</b></div>`).join('')||'<div class="empty">Play a game to see your best matches.</div>'}</div></div>`:''}`}
 
 function badges(){const sent=Object.values(SUM).reduce((a,s)=>a+(s.sentByMe||0),0),night=Object.values(SUM).some(s=>s.night),best=Math.max(0,...friends().map(streak)),games=friends().some(o=>{const A=ga(o);return A.me.tot.filter(Boolean).length>=Q.length||A.me.rq.filter(Boolean).length>=RQ.length}),fc=friends().length;
  return [['💬','Chatterbox','Send 50 messages',sent>=50],['🎮','Game master','Finish a whole game',games],['🦉','Night owl','Chat after 11 PM',night],['🔥','On fire','3-day streak',best>=3],['🤝','Social','Make 3 friends',fc>=3],['❓','Daily thinker','Answer today',DAILY.mine!=null]]}
 function vProfile(){const pst=pushState(),nl=LIKERS?LIKERS.length:0;
- return `<div class="card mecard"><div class="mehead">${avh(uid,ME.av,'lg')}<div><h2 translate="no">${esc(ME.nick)}${ME.vf?'<span class="vtick">✓</span>':''}</h2><span class="small">${gtag({gender:ME.gender,age:ME.ageY})} ${ME.cc?flag(ME.cc):''} ${esc(ME.mood||'')}</span></div></div><button class="ghost" data-a="editprof">✏️ Edit profile</button></div>
+ return `<div class="card mecard"><div class="mehead">${avh(uid,ME.av,'lg')}<div><h2 translate="no">${esc(ME.nick)}${ME.vf?'<span class="vtick">✓</span>':''}</h2><span class="small">${gtag({gender:ME.gender,age:ME.ageY})} ${ME.cc?flag(ME.cc):''} ${esc(ME.mood||'')}</span></div></div><button class="ghost" data-a="editprof">✏️ Edit profile</button></div>${lvCard()}
  <div class="mgroup"><div class="mlab">You</div>
   ${mrow('data-a="likesv"','❤️','People who like you',nl?nl+' '+(nl===1?'person':'people'):'No likes yet',nl?`<span class="pill">${nl}</span>`:'')}
   ${mrow('data-a="verify"','✅',ME.vf?'Verified':'Get the blue tick',ME.vf?'People know you are real':'Quick selfie, more trust')}
@@ -1793,7 +1818,7 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  const urgent=CONS.has(o+'>'+uid)&&!CONS.has(uid+'>'+o),pb=photoBox(o);
  const bd=bond(o),strip=`<button class="strip" data-a="info">${bd.em} ${bd.name} · 💗 ${p}${MUTUAL.has(o)?' · 💘 mutual':''}${c?` · 💞 ${c.pct}%`:''}${k?` · 🔥 ${k}`:''} ${S.info?'▴':'▾'}</button>`;
  const cb=cBoth(o),crushBtn=MUTUAL.has(o)?`<div class="pbox love"><b>💘 It's mutual!</b><span class="small">You both have a secret crush on each other.</span></div>`:CRUSH.has(o)?`<div class="pbox"><b>💘 You have a secret crush</b><span class="small">${esc(u.nick)} won't know unless they choose you too.</span><button class="ghost sm" data-a="uncrush" style="margin:auto">Take it back</button></div>`:`<div class="pbox"><button class="btn" data-a="crush">💘 Mark as secret crush</button><span class="small">They find out only if they choose you too.</span></div>`;
- const info=S.info?`<div class="ch-info"><div class="bond"><b>${bd.em}</b><div class="pi"><span><b style="font-size:15px">${bd.name}</b> <span class="small">· 💗 ${p} pts</span></span><div class="meter"><i style="width:${bd.next?Math.min((p-bd.from)/(bd.next-bd.from)*100,100):100}%"></i></div><span class="small">${bd.next?`${bd.next-p} more to ${bd.nextName}. Chat, play and Get Closer to grow.`:'The highest level. 💞'}</span></div></div>
+ const info=S.info?`<div class="ch-info">${lvLine(o)}<div class="bond"><b>${bd.em}</b><div class="pi"><span><b style="font-size:15px">${bd.name}</b> <span class="small">· 💗 ${p} pts</span></span><div class="meter"><i style="width:${bd.next?Math.min((p-bd.from)/(bd.next-bd.from)*100,100):100}%"></i></div><span class="small">${bd.next?`${bd.next-p} more to ${bd.nextName}. Chat, play and Get Closer to grow.`:'The highest level. 💞'}</span></div></div>
   <button class="ghost" data-a="lovecard">📤 Share our love card</button>${crushBtn}<div class="small">📸 ${p>=80?'Photos can unlock now':'Photos can unlock at 80 pts'}</div>${u.mood?`<span class="small">${esc(u.mood)}</span>`:''}${u.bio?`<span class="small">“${esc(u.bio)}”</span>`:''}${u.voice?`<button class="ghost sm" data-play="${esc(o)}">▶ Hear ${esc(u.nick)}'s voice intro</button>`:''}${pb}</div>`:urgent?`<div class="ch-info">${pb}</div>`:'';
  queueTr(ms.filter(m=>m[0]==='a'&&m[4]==='text').slice(-30).map(m=>m[1]));
  let last='',body='<div class="m s">🔒 Be kind. Never share phone numbers, addresses or money details.</div>';
@@ -2357,7 +2382,7 @@ function shUI(scr,arg){const ui=$('shui');if(!ui)return;const P=shP();SHT.scr=sc
   return `<div class="shgc ${eq?'eq':''}"><div class="shgv">${shGunIcon(k)}</div><div class="shgi"><b>${esc(ptT(G.n))}</b><span><small>Damage</small>${bar(G.dmg*G.pel,8)}</span><span><small>Fire rate</small>${bar(1000/G.rate,15)}</span><span><small>Ammo</small>${bar(G.ammo,100)}</span>${G.scope?'<small class="shsc">🔭 Scope · x2 points</small>':''}</div>
   ${own?(eq?'<span class="tag">✓ Equipped</span>':`<button class="btn sm" data-sheq="${k}">Equip</button>`):`<button class="btn sm" data-shbuy="${k}" ${P.pts<G.price?'disabled':''}>🔓 ${G.price.toLocaleString()}</button>`}</div>`}).join('')}</div><button class="ghost" data-a="shmenu">Back</button></div></div>`}
  if(scr==='end'){const r=arg;ui.innerHTML=`<div class="shov"><div class="shcard"><div class="shico">${r.ok?'🏆':'💥'}</div><h2>${r.ok?(r.mode==='free'?'Time up!':'Mission complete!'):'Mission failed'}</h2>${r.mode==='mis'?`<p>${shObj(SHM[r.m])} · ${r.prog}</p><div class="shstar">${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}</div>`:''}
-  <div id="shscore">${r.score.toLocaleString()}</div>${r.nb?'<p class="shnew">⭐ New best score!</p>':''}<div class="shstats"><span><b>${r.hits}</b><small>Hits</small></span><span><b>${r.acc}%</b><small>Accuracy</small></span><span><b>+${r.earn.toLocaleString()}</b><small>Points</small></span></div>
+  <div id="shscore">${r.score.toLocaleString()}</div>${r.nb?'<p class="shnew">⭐ New best score!</p>':''}<p class="shrank" id="shrank"></p><div class="shstats"><span><b>${r.hits}</b><small>Hits</small></span><span><b>${r.acc}%</b><small>Accuracy</small></span><span><b>+${r.earn.toLocaleString()}</b><small>Points</small></span></div>
   ${r.unlock?`<p class="shnew">🔓 ${esc(ptT(SHG[r.unlock].n))} can be unlocked now!</p>`:''}
   <div class="acts">${r.mode==='mis'&&r.ok&&r.m<SHM.length-1?`<button class="btn" data-shm="${r.m+1}">▶ Next mission</button>`:''}<button class="${r.mode==='mis'&&r.ok&&r.m<SHM.length-1?'ghost':'btn'}" data-a="shagain">🔁 Play again</button></div>
   <div class="acts"><button class="ghost" data-a="shmenu">Menu</button><button class="ghost" data-a="shchal">⚔️ Challenge a friend</button></div></div></div>`}}
@@ -2556,9 +2581,47 @@ function shEnd(ok){const st=SHT.state;if(!st||st.over)return;st.over=true;st.fir
  let stars=0,earn=st.score;if(st.mode==='mis'&&ok){stars=1+(acc>=55?1:0)+(acc>=75?1:0);earn+=500+st.m*150;if(stars>(P.stars[st.m]||0))P.stars[st.m]=stars}
  const nb=st.mode==='free'&&st.score>P.best;if(nb)P.best=st.score;const before=P.pts;P.pts+=earn;shSave(P);
  const unlock=SHGO.find(k=>!P.owned.includes(k)&&SHG[k].price<=P.pts&&SHG[k].price>before);
+ if(st.score>0&&typeof sb!=='undefined'&&uid){sb.rpc('shoot_score',{p_score:Math.min(30000,st.score)}).then(r=>{const el=$('shrank');if(r&&!r.error&&r.data&&r.data.rank&&el){el.innerHTML=`🏆 ${ptT('Weekly rank')} <b>#${r.data.rank}</b> · ${ptT('best')} ${r.data.best.toLocaleString()} <button class="ghost sm" data-a="lb">${ptT('See board')}</button>`}cardRefresh()}).catch(()=>{})}
  setTimeout(()=>{shUI('end',{ok,mode:st.mode,m:st.m,prog:shProg(st),stars,score:st.score,hits:st.hits,acc,earn,nb,unlock});if(ok){confetti();sfx.win()}else sfx.lose()},700)}
 function shChallenge(){const st=SHT.state;if(!st)return;const f=friends();if(!f.length){toast('Make friends first to challenge them');return}
  modal(`<h2>⚔️ Challenge a friend</h2><span class="small">They will get your score in chat.</span><div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{};return `<button data-m="shch:${esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span></button>`}).join('')}</div>`,'bot')}
+
+// ---------- ⭐ Levels, badges, weekly leaderboard ----------
+const LVT=[[1,'🌱','Newbie'],[5,'🧭','Explorer'],[10,'💫','Charmer'],[20,'⭐','Star'],[35,'🔥','Legend'],[50,'👑','Royal']];
+function lvOf(xp){xp=xp||0;const l=Math.floor(Math.sqrt(xp/40))+1,from=40*(l-1)*(l-1),to=40*l*l;let t=LVT[0];for(const x of LVT)if(l>=x[0])t=x;return {l,from,to,em:t[1],name:t[2],pct:Math.max(2,Math.min(100,(xp-from)/(to-from)*100))}}
+const BADGES=[['vf','✅','Verified','Get the blue tick with a quick selfie',c=>c.vf],['chat','💬','Chatterbox','Send 500 messages',c=>c.msgs>=500,c=>c.msgs+'/500'],['social','🤝','Social star','Make 10 friends',c=>c.friends>=10,c=>c.friends+'/10'],
+ ['ludo','🎲','Ludo King','Win 10 Ludo games against people',c=>c.ludo>=10,c=>c.ludo+'/10'],['snk','🐍','Snake Charmer','Win 10 Saamp-Seedhi games against people',c=>c.snakes>=10,c=>c.snakes+'/10'],['crd','🃏','Card Shark','Win 10 card games against people',c=>c.cards>=10,c=>c.cards+'/10'],
+ ['shot','🎯','Sharpshooter','Score 10,000 in one Sharp Shooter round',c=>c.shoot>=10000,c=>c.shoot.toLocaleString()+'/10,000'],['champ','🏆','Champion','Finish #1 on a weekly leaderboard',c=>c.champ>0,c=>c.champ?'×'+c.champ:'0/1']];
+var CARD={},CARDF={};
+function cardGet(o){const k=o||uid,c=CARD[k];if((!c||Date.now()-c.t>60000)&&!CARDF[k])loadCard(k);return c||null}
+async function loadCard(k){CARDF[k]=1;try{const r=await sb.rpc('player_card',{p_uid:k===uid?null:k});if(r&&!r.error&&r.data){CARD[k]=Object.assign({},r.data,{t:Date.now()});if(k===uid)lvCheck(r.data);render()}}catch(_){}setTimeout(()=>{CARDF[k]=0},3000)}
+function cardRefresh(){if(CARD[uid])CARD[uid].t=0;cardGet()}
+function lvCheck(c){const L=lvOf(c.xp),o=ls.get('pehchaan.lv');if(o&&L.l>o){setTimeout(()=>{confetti();try{sfx.win()}catch(_){}vib([30,40,80]);toast('🎉 '+ptT('Level up!')+' Lv '+L.l+' '+L.em+' '+ptT(L.name),null,4000)},400)}ls.set('pehchaan.lv',L.l)}
+function lvChip(c){const L=lvOf(c.xp);return `<span class="lvchip">${L.em} Lv ${L.l}</span>`}
+function lvLine(o){const c=cardGet(o);if(!c)return '';const L=lvOf(c.xp),got=BADGES.filter(b=>b[4](c));return `<div class="lvline">${lvChip(c)}<span class="small">${esc(ptT(L.name))}</span>${got.length?`<span class="lvb">${got.map(b=>`<i title="${esc(b[2])}">${b[1]}</i>`).join('')}</span>`:''}</div>`}
+function lvCard(){const c=cardGet();if(!c)return `<div class="card lvcard"><span class="small">Loading your level…</span></div>`;const L=lvOf(c.xp),n=BADGES.filter(b=>b[4](c)).length;
+ return `<div class="card lvcard"><div class="lvtop"><div class="lvring" style="--p:${L.pct}"><b>${L.l}</b><small>LEVEL</small></div><div class="lvinfo"><h2>${L.em} ${esc(ptT(L.name))}</h2><span class="small">${c.xp.toLocaleString()} XP · ${(L.to-c.xp).toLocaleString()} XP to Lv ${L.l+1}</span><div class="meter"><i style="width:${L.pct}%"></i></div></div></div>
+ <div class="mlab" style="padding:10px 2px 6px">🎖️ ${ptT('Badges')} · ${n}/${BADGES.length}</div><div class="bgrid">${BADGES.map(([k,e,nm,how,f])=>`<button class="bdg ${f(c)?'on':''}" data-bdg="${k}"><b>${e}</b><span>${esc(ptT(nm))}</span></button>`).join('')}</div>
+ <button class="btn" data-a="lb">🏆 Weekly leaderboard</button><span class="small lvhow">Earn XP: chat +1 · play a game +10 · win +40 · new friend +20 · Sharp Shooter rounds</span></div>`}
+function bdgInfo(k){const c=cardGet(),b=BADGES.find(x=>x[0]===k);if(!c||!b)return;const on=b[4](c);
+ modal(`<div class="bdgbig ${on?'on':''}">${b[1]}</div><h2 style="text-align:center">${esc(ptT(b[2]))}</h2><p style="text-align:center">${esc(ptT(b[3]))}</p><p style="text-align:center"><b>${on?'✅ '+ptT('Unlocked!'):'🔒 '+(b[5]?b[5](c):ptT('Locked'))}</b></p><button class="btn" data-m="no">OK</button>`,'bot')}
+const LBG=[['shoot','🎯','Shooter'],['ludo','🎲','Ludo'],['snakes','🐍','Saamp-Seedhi'],['cards','🃏','Cards']];
+var LB={g:'shoot',cc:false,d:null,k:''};
+async function lbLoad(){const k=LB.g+'|'+LB.cc;LB.k=k;LB.d=null;render();const r=await sb.rpc('leaderboard',{p_game:LB.g,p_cc:LB.cc&&ME.cc?ME.cc:null});if(LB.k!==k)return;LB.d=r&&!r.error?r.data:{err:1};render()}
+function vLb(){const d=LB.d,unit=LB.g==='shoot'?ptT('pts'):ptT('wins');
+ const left=d&&d.ends?Math.max(0,Date.parse(d.ends)-Date.now()):0,dl=Math.floor(left/864e5),hl=Math.floor(left%864e5/36e5);
+ const row=x=>`<div class="lbrow ${x.u===uid?'me':''}"><span class="lbr">${x.r<=3?['🥇','🥈','🥉'][x.r-1]:x.r}</span>${avh(x.u,x.a,'sm')}<span class="lbn"><b translate="no">${esc(x.n||'?')}</b>${x.vf?'<span class="vtick">✓</span>':''} <span class="small">${x.cc?flag(x.cc):''}</span></span><span class="lbs">${(x.s||0).toLocaleString()} <small>${unit}</small></span></div>`;
+ let body;if(!d)body='<div class="empty">Loading…</div>';else if(d.err)body='<div class="empty">Could not load. Try again.</div>';
+ else body=`${d.champs&&d.champs.length?`<div class="lbch"><span class="small">👑 ${ptT('Last week')}</span>${d.champs.map(c=>`<span>${['🥇','🥈','🥉'][c.r-1]} ${esc(c.a||'')} <b translate="no">${esc(c.n||'')}</b></span>`).join('')}</div>`:''}
+  ${d.top.length?d.top.map(row).join(''):`<div class="empty">${LB.g==='shoot'?'No scores yet this week. Play Sharp Shooter and be #1!':'No wins yet this week. Win a game against a friend and be #1!'}</div>`}
+  ${d.me&&!d.top.some(x=>x.u===uid)?`<div class="lbsep">⋯</div>${row({u:uid,a:ME.av,n:ME.nick,cc:ME.cc,vf:ME.vf,r:d.me.r,s:d.me.s})}`:''}
+  ${!d.me?`<div class="lbme small">${LB.g==='shoot'?'Play a round to get on the board.':'Win a game against a person to get on the board.'}</div>`:''}`;
+ return `<div class="card lbcard"><div class="lbhead"><h2>🏆 Weekly leaderboard</h2><span class="small">⏳ ${ptT('New week in')} ${dl}d ${hl}h</span></div>
+ <div class="lbtabs">${LBG.map(([k,e,n])=>`<button class="${LB.g===k?'on':''}" data-lbg="${k}"><b>${e}</b><span>${esc(ptT(n))}</span></button>`).join('')}</div>
+ <div class="lbscope"><button class="${!LB.cc?'on':''}" data-lbc="0">🌍 World</button><button class="${LB.cc?'on':''}" data-lbc="1" ${ME.cc?'':'disabled'}>${ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'🏳️ My country'}</button></div>
+ <div class="lbprize"><span>🥇 500 🪙</span><span>🥈 300 🪙</span><span>🥉 150 🪙</span><small>${ptT('Prizes every Monday')}</small></div>
+ <div class="lblist">${body}</div><span class="small lvhow">${LB.g==='shoot'?'Your best round of the week counts.':'Wins against people count (up to 3 a week against the same person). Bot games don\'t count.'}</span></div>`}
+
 const BOT='pehchaan-bot';LIVE[BOT]={nick:'Pehchaan Bot',av:'🤖'};
 const rnd6=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%6;
 // ---------- Snakes & Ladders (Saamp-Seedhi): the server rolls and moves, so nobody can cheat ----------
@@ -2951,6 +3014,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.shm!=null){shStart('mis',+d.shm);return}
  if(d.shgun){shSwitch(d.shgun);return}
  if(d.sheq){const P=shP();if(P.owned.includes(d.sheq)){P.gun=d.sheq;shSave(P);sfx.reload();shUI('arm')}return}
+ if(d.bdg){bdgInfo(d.bdg);return}
+ if(d.lbg){LB.g=d.lbg;lbLoad();return}
+ if(d.lbc!=null){LB.cc=d.lbc==='1';lbLoad();return}
  if(d.shbuye){const P=shP(),E=SHE[d.shbuye];if(E&&!P.eq.includes(d.shbuye)&&P.pts>=E.price){P.pts-=E.price;P.eq.push(d.shbuye);shSave(P);confetti();sfx.home();vib([30,30,60]);toast('🔓 '+ptT(E.n)+' '+ptT('unlocked!'));shUI('arm','eq')}return}
  if(d.shbuy){const P=shP(),G=SHG[d.shbuy];if(G&&!P.owned.includes(d.shbuy)&&P.pts>=G.price){P.pts-=G.price;P.owned.push(d.shbuy);P.gun=d.shbuy;shSave(P);confetti();sfx.home();vib([30,30,60]);toast('🔓 '+ptT(G.n)+' '+ptT('unlocked!'));shUI('arm')}return}
  if(d.gsp){S.gsp=d.gsp;render();return}
@@ -2999,6 +3065,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='fbsend'){fbSend();return}
  if(a==='fbagain'){FBS.sent=false;render();return}
  if(a==='fback'){S.view='fback';FB=null;render();window.scrollTo(0,0);return}
+ if(a==='lb'){closeModal();S.view='lb';lbLoad();window.scrollTo(0,0);return}
  if(a==='health'){S.view='health';HEALTH=null;render();window.scrollTo(0,0);return}
  if(a==='healthre'){HEALTH=null;render();return}
  if(a==='bknow'){backupNow();return}
@@ -3209,7 +3276,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-2044';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-2100';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
