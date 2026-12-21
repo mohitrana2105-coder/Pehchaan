@@ -929,7 +929,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-2036"></script>
+<script src="pt.js?v=2026.12.21-2044"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -2309,7 +2309,7 @@ function shObj(m){const [e,t]=SHO[m.o==='boss'&&m.c>1?'boss2':m.o];return e+' '+
 function vShoot(){return `<div class="gfs shoot" id="shwrap"><canvas id="shcv"></canvas>
  <div class="gtop shtop"><button class="ib" data-a="shback" aria-label="Back">${sv('back')}</button><b class="gtt">🎯 Sharp Shooter</b><span class="gtr"><button class="ib" data-a="vib" id="shvib" aria-label="Vibration">📳</button><button class="ib" data-a="snd" id="shsnd" aria-label="Sound">🔊</button></span></div>
  <button class="shrl" data-a="shreload" aria-label="Reload" hidden>⟳<small>RELOAD</small></button><div class="shguns" id="shguns" hidden></div><button class="shfoc" data-a="shfocus" hidden>⏱️<small>FOCUS</small></button><div id="shui"></div></div>`}
-function openShoot(){closeModal();S.view='shoot';S.gchat=false;goFull(true);render();window.scrollTo(0,0);setTimeout(()=>{shSetup();shUI('menu')},30)}
+function openShoot(){closeModal();S.view='shoot';S.gchat=false;render();window.scrollTo(0,0);setTimeout(()=>{shSetup();shUI('menu')},30)}
 function shLeave(){shStop();goFull(false);S.view=null;S.tab='play';render()}
 function shStop(){SHT.run=false;cancelAnimationFrame(SHT.raf);SHT.raf=0;removeEventListener('resize',shResize)}
 function shIcons(){const a=$('shvib'),b=$('shsnd');if(a)a.textContent=VIB.on?'📳':'📴';if(b)b.textContent=SND.on?'🔊':'🔇'}
@@ -2639,7 +2639,7 @@ function sBotStep(id){const g=GM[id];if(!g||g.status!=='playing'||g.turn!==BOT)r
 function newBotGame(kind){closeModal();const id=-Date.now(),st=kind==='snakes'?{pos:{[uid]:0,[BOT]:0},dice:null,mv:null}:kind==='cards'?cardsInit(uid,BOT):{pos:{[uid]:[-1,-1,-1,-1],[BOT]:[-1,-1,-1,-1]},phase:'roll',dice:null,sixes:0,last:''};
  GM[id]={id,kind,p1:uid,p2:BOT,state:st,turn:uid,status:'playing',winner:null,version:1,bot:true,updated_at:new Date().toISOString()};openBotGame(id)}
 function goFull(on){try{const d=document;if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{})}catch(_){}}
-function openBotGame(id){goFull(true);S.gchat=false;BOTCHAT=[];S.view='lgame';S.gid=+id;S.lp=BOT;S.rand=null;render();window.scrollTo(0,0);const g=GM[id];if(g&&g.turn===BOT&&g.status==='playing')botTurn(id)}
+function openBotGame(id){S.gchat=false;BOTCHAT=[];S.view='lgame';S.gid=+id;S.lp=BOT;S.rand=null;render();window.scrollTo(0,0);const g=GM[id];if(g&&g.turn===BOT&&g.status==='playing')botTurn(id)}
 function botApply(g,res){const n=GM[g.id]=Object.assign({},g,{state:res.st,turn:res.next,winner:res.winner,status:res.winner?'done':'playing',version:g.version+1,updated_at:new Date().toISOString()});
  setTimeout(()=>{if(res.winner===uid){confetti();toast('🏆 You beat the bot!')}else if(res.winner===BOT)toast('🤖 The bot won this time. Rematch?')},g.kind==='snakes'&&res.winner?2600:0);render();if(n.status==='playing'&&n.turn===BOT)botTurn(n.id)}
 function botTurn(id){if(GM[id]&&GM[id].kind==='snakes'){sBotStep(id);return}if(botTurn.busy===id)return;botTurn.busy=id;const step=()=>{const g=GM[id];if(!g||g.status!=='playing'||g.turn!==BOT||S.gid!==id&&S.view==='lgame'&&false){botTurn.busy=null;return}
@@ -2659,7 +2659,7 @@ async function loadGame(id){const r=await sb.from('live_games').select('*').eq('
 function inviteNotice(g){const seen=new Set(ls.get('pehchaan.ginv')||[]);if(g.p2!==uid||g.status!=='playing'||seen.has(g.id))return;seen.add(g.id);ls.set('pehchaan.ginv',[...seen].slice(-100));
  profilesFor([g.p1]).then(()=>{const u=LIVE[g.p1]||{};toast(`${g.kind==='ludo'?'🎲':g.kind==='snakes'?'🐍':'🃏'} ${u.nick||'A friend'} challenged you to ${g.kind==='ludo'?'Ludo':g.kind==='snakes'?'Snakes & Ladders':'Crazy Cards'}! Tap to play`,()=>openGame(g.id),9000);render()})}
 function gameNotice(old,n){if(n.status==='done'&&old.status!=='done'){if(n.winner===uid){confetti();toast('🏆 You won!')}else toast(n.state&&n.state.quit===gOther(n)?'Your friend left the game':'😢 You lost. Rematch?')}else if(n.turn===uid&&old.turn!==uid&&S.view!=='lgame')toast(`${n.kind==='ludo'?'🎲':n.kind==='snakes'?'🐍':'🃏'} Your turn in the game!`,()=>openGame(n.id))}
-async function openGame(id){id=+id;goFull(true);S.gchat=false;if(GM[id]&&GM[id].bot)return openBotGame(id);const g=await loadGame(id);if(!g){toast('Game not found');return}S.view='lgame';S.gid=id;S.lp=gOther(g);S.rand=null;
+async function openGame(id){id=+id;S.gchat=false;if(GM[id]&&GM[id].bot)return openBotGame(id);const g=await loadGame(id);if(!g){toast('Game not found');return}S.view='lgame';S.gid=id;S.lp=gOther(g);S.rand=null;
  if(gCh)sb.removeChannel(gCh);gCh=sb.channel('game-'+id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_games',filter:'id=eq.'+id},pl=>{const n=pl.new,o=GM[id];if(n&&(!o||n.version>o.version)){if(o)gameNotice(o,n);GM[id]=n;render()}}).subscribe();
  joinPair(S.lp);render();window.scrollTo(0,0);profilesFor([S.lp],true).then(render).catch(()=>{});sync(true)}
 function leaveGame(){goFull(false);if(gCh){sb.removeChannel(gCh);gCh=null}if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.tab='play';render();window.scrollTo(0,0)}
@@ -3209,7 +3209,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-2036';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-2044';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
