@@ -168,6 +168,17 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .lboard.shake{animation:shk .45s}@keyframes shk{20%{transform:rotateX(24deg) translateX(-7px)}40%{transform:rotateX(24deg) translateX(7px)}60%{transform:rotateX(24deg) translateX(-4px)}80%{transform:rotateX(24deg) translateX(3px)}}
 .sndb{background:none;border:0;padding:0 2px;min-height:0;font-size:15px;vertical-align:middle}
 .gfs{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#5b2a86,#2a0f4a 55%,#12061f);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.gfs.snakes{background:radial-gradient(120% 75% at 50% 10%,#1a7f5a,#0d4f3b 55%,#06261c)}
+.swrap{width:min(100%,calc(100dvh - 330px));margin:0 auto;perspective:1100px}
+.sboard{position:relative;aspect-ratio:1;border-radius:16px;background:#fff;border:7px solid #fff;box-shadow:0 0 0 3px #ffd36b,0 0 0 7px #1f9d5a,0 24px 40px #000a;transform:rotateX(12deg);transform-origin:50% 100%;overflow:visible}
+.sboard.shake{animation:shk2 .45s}.ssvg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;overflow:visible}
+.ssvg .sn{font:700 2.5px system-ui,sans-serif;fill:#0006}.ssvg .sgoal{font-size:6px;text-anchor:middle}.ssvg .sgo{font:900 2.1px system-ui,sans-serif;fill:#e11d48;text-anchor:middle}
+.ssvg .rail{stroke:#8d5524;stroke-width:1.2;stroke-linecap:round}.ssvg .rung{stroke:#d4a056;stroke-width:.85;stroke-linecap:round}
+.stok{position:absolute;width:7.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-62%);transition:left .2s ease-out,top .2s ease-out;box-shadow:0 3px 0 rgb(0 0 0/.35),0 6px 8px rgb(0 0 0/.35);z-index:2;display:grid;place-items:center}
+.stok.slide{transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1)}
+.stok.p1{background:radial-gradient(circle at 35% 30%,#ff8aa3,#e11d48 45%,#7a0b25)}.stok.p2{background:radial-gradient(circle at 35% 30%,#8ab4ff,#2457d6 45%,#0f2a74)}
+.stok b{font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px #0008);position:relative;z-index:1}.stok i{position:absolute;inset:14% 22% 46% 18%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,rgb(255 255 255/0) 70%);opacity:.9}
+.stok.on{animation:sbob 1s ease-in-out infinite}@keyframes sbob{50%{transform:translate(-50%,-78%)}}
 .gfs.cards{background:radial-gradient(110% 80% at 50% 35%,#1f9d5a,#0f6b3a 60%,#063019)}
 .gtop{display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:50px}.gtop b{flex:1;font-size:17px}.gtop .ib{color:#fff;background:#ffffff1a;border-radius:50%;width:40px;height:40px;position:relative;font-size:18px}.gtr{display:flex;gap:6px}
 .botb{font-size:12px;background:#ffffff26;border-radius:10px;padding:2px 8px;vertical-align:2px}
@@ -726,7 +737,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-1723"></script>
+<script src="pt.js?v=2026.12.21-1819"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -955,10 +966,12 @@ const PACKS={love:{name:'Love',icon:'💕',items:[['l1','😘','Kiss kiss'],['l2
  food:{name:'Food',icon:'🍕',items:[['k1','🍕','Pizza?'],['k2','🍛','Biryani?'],['k3','🍔','Burger time'],['k4','🍦','Ice cream'],['k5','☕','Coffee?'],['k6','🥟','Momos!'],['k7','🍜','Noodles'],['k8','🍩','Donut worry'],['k9','🍫','Chocolate'],['k10','🥭','Mango season'],['k11','🍿','Movie night'],['k12','🍽️','Let\'s eat!']]},
  flirty:{name:'Flirty',icon:'😉',items:[['f1','😉','Hey you'],['f2','😏','I see you'],['f3','💋','Mwah!'],['f4','🫦','Tempting…'],['f5','🍷','Date tonight?'],['f6','😜','Catch me'],['f7','😎','Hey cutie'],['f8','👀','Looking good'],['f9','🤭','Hehe'],['f10','😇','Who, me?'],['f11','🙃','Smooth'],['f12','✨','You shine']]},
  romance:{name:'Romance',icon:'💍',items:[['r1','💍','Marry me?'],['r2','🌙','Good night'],['r3','☀️','Good morning'],['r4','💌','Love letter'],['r5','🧸','Cuddle?'],['r6','🥺','Talk to me'],['r7','💑','Us'],['r8','🌹','Rose for you'],['r9','💐','For my love'],['r10','🕯️','Candle date'],['r11','🎶','Our song'],['r12','🌌','Stars for you']]},
+ naughty:{name:'Naughty',icon:'😈',items:[['n1','😏','Naughty you'],['n2','😈','Bad influence'],['n3','🙈','Behave!'],['n4','😜','Just teasing'],['n5','💋','Kiss me'],['n6','😳','Did you just…?'],['n7','🫣','Peekaboo'],['n8','🤫','Our little secret'],['n9','🔥','You\'re hot'],['n10','🥂','Late night?'],['n11','🛌','Cuddle time'],['n12','🤤','Yummy']]},
+ savage:{name:'Savage',icon:'😤',items:[['s1','🙄','Who asked?'],['s2','💅','Unbothered'],['s3','👋','Bye bye'],['s4','🤡','Clown alert'],['s5','😒','Seen. Ignored.'],['s6','🧂','Salty much?'],['s7','🫠','Not today'],['s8','😤','Attitude'],['s9','🤐','Zip it'],['s10','🧢','Cap!'],['s11','😴','Boring…'],['s12','👑','Too good for you']]},
  hot:{name:'Spicy',icon:'🔥',items:[['h1','🔥','Hot stuff'],['h2','🥵','Too hot!'],['h3','😈','Trouble'],['h4','🌶️','Spicy!'],['h5','💃','Dance with me'],['h6','🤤',"Can't stop staring"],['h7','😘','Come here'],['h8','😳','Oh my!'],['h9','🍒','Sweet'],['h10','🌹','Wild rose'],['h11','😉','Your move'],['h12','💥','Boom']]}};
 const STKR=()=>(ls.get('pehchaan.stkr')||[]).filter(x=>stkById(x));
 const stkById=id=>{for(const [k,p] of Object.entries(PACKS)){const x=p.items.find(i=>i[0]===id);if(x)return [k,...x]}return null};
-const msgLabel=(kind,body)=>{body=String(body||'');if(kind==='game')return body.startsWith('ludo')?'🎲 Ludo challenge':'🃏 Card game challenge';if(kind==='voice')return '🎙️ Voice note';if(kind==='photo')return '📷 '+(body&&body!=='📷 Photo'?body:'Photo');if(kind==='photo1')return '👻 View-once photo';if(kind==='photo1d')return '👻 Photo opened';if(kind==='vanish')return '👻 Disappearing message';if(kind==='vanished')return '👻 Opened';if(kind==='gift')return '🎁 '+body;if(kind==='sticker'){const x=stkById(body);return (x?x[2]+' ':'')+'Sticker'}return body};
+const msgLabel=(kind,body)=>{body=String(body||'');if(kind==='game')return body.startsWith('ludo')?'🎲 Ludo challenge':body.startsWith('snakes')?'🐍 Snakes & Ladders challenge':'🃏 Card game challenge';if(kind==='voice')return '🎙️ Voice note';if(kind==='photo')return '📷 '+(body&&body!=='📷 Photo'?body:'Photo');if(kind==='photo1')return '👻 View-once photo';if(kind==='photo1d')return '👻 Photo opened';if(kind==='vanish')return '👻 Disappearing message';if(kind==='vanished')return '👻 Opened';if(kind==='gift')return '🎁 '+body;if(kind==='sticker'){const x=stkById(body);return (x?x[2]+' ':'')+'Sticker'}return body};
 const PTS={points:0,today:0,cap:100,day:null,last_spin:null},OWN=new Set();
 const utcToday=()=>new Date().toISOString().slice(0,10);
 const spunToday=()=>PTS.last_spin===utcToday();
@@ -1450,13 +1463,14 @@ function vMini(){const g=S.mg;
  if(g==='tap')return `<div class="card"><div class="mgh"><b id="mgs">💘 0</b><b id="mgt">20s</b></div><div class="tapa" id="mga"><button class="btn" data-a="mgstart" style="width:auto;margin:auto">▶ Start</button></div><p class="small" style="text-align:center;margin:0">Tap the 💖 hearts fast. Avoid 💔 broken hearts (−2).</p><div id="mgr"></div></div>`;
  if(g==='mem')return `<div class="card"><div class="mgh"><b id="mgs">Pairs 0/6</b><b id="mgt">0s</b></div><div class="memg" id="mga"></div><p class="small" style="text-align:center;margin:0">Find all matching pairs. Under 40 seconds = 10 ⭐</p><div id="mgr"></div></div>`;
  return `<div class="card" style="text-align:center"><h2>Daily Spin 🎡</h2><span class="small">One free spin every day</span><div class="wheelw"><div class="ptr">▼</div><div class="wheel" id="wheel">${[5,10,15,20,25,30].map((v,i)=>`<span style="transform:rotate(${i*60+30}deg) translateY(-78px)">${v}</span>`).join('')}</div></div><button class="btn" data-a="mgspin" id="mgspin">Spin</button><div id="mgr"></div></div>`}
-const GAMES=[['ludo','🎲','Ludo','Live · 2 players'],['cards','🃏','Crazy Cards','Live card game'],['tod','💋','Truth or Dare','Flirty cards'],['closer','💞','Get Closer','36 deep questions'],['tot','🎮','This or That','Quick choices'],['rq','💕','Romantic Q&A','Love questions']];
+const gTitle=k=>k==='ludo'?'🎲 Ludo':k==='snakes'?'🐍 Snakes & Ladders':'🃏 Crazy Cards';
+const GAMES=[['ludo','🎲','Ludo','Live · 2 players'],['snakes','🐍','Snakes & Ladders','Live · 2 players'],['cards','🃏','Crazy Cards','Live card game'],['tod','💋','Truth or Dare','Flirty cards'],['closer','💞','Get Closer','36 deep questions'],['tot','🎮','This or That','Quick choices'],['rq','💕','Romantic Q&A','Love questions']];
 function gamesHub(){return `<div class="card"><h2>🎮 Play with a friend</h2><span class="small">Pick a game, then pick who to play with.</span>
   <div class="games3">${GAMES.map(([k,e,n,d])=>`<button class="gtile" data-gpick="${k}"><b>${e}</b>${n}<span>${d}</span></button>`).join('')}</div></div>`}
 function friendPicker(k){const f=friends().sort((a,b)=>(online(b)-online(a))||(((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0))),G0=GAMES.find(x=>x[0]===k);
- const bot=(k==='ludo'||k==='cards')?`<button class="botpick" data-m="gbot:${k}"><b>🤖</b><span><strong>Play with the computer</strong>${f.some(o=>online(o))?'Starts instantly':'No friend online right now? Start instantly!'}</span></button>`:'';
+ const bot=(k==='ludo'||k==='cards'||k==='snakes')?`<button class="botpick" data-m="gbot:${k}"><b>🤖</b><span><strong>Play with the computer</strong>${f.some(o=>online(o))?'Starts instantly':'No friend online right now? Start instantly!'}</span></button>`:'';
  modal(`<h2>${G0[1]} ${G0[2]}: play with…</h2>${bot}${f.length?`<div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{};return `<button data-m="gwith:${esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span>${gtag(u)}</button>`}).join('')}</div>`:(bot?'<div class="small" style="text-align:center">Make friends in Discover or 🎲 Random chat to play with real people.</div>':'<div class="empty">No friends yet. Start a chat from Discover or 🎲 Random chat first.</div>')}<div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
-function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards')return newGame(k,o);
+function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards'||k==='snakes')return newGame(k,o);
  if(k==='tod'){S.lp=o;joinPair(o);S.deck='truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(k==='closer')return openCloser(o);
  S.lp=o;S.lg=k;S.lq=0;const A=ga(o),n=(k==='tot'?Q:RQ).length;while(A.me[k][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(o);render();window.scrollTo(0,0)}
@@ -1512,7 +1526,7 @@ function msgHtml(m,sel){const [side,body,id,seen,kind,path,at,rto,edt,fwd]=m,r=R
  let [tx,tl]=side==='a'&&kind==='text'?trView('m'+id,body):[esc(body),''];if(S.srch&&kind==='text')tx=hiLite(tx,S.srch,id);
  const inner=kind==='voice'?(VURL[path]&&VURL[path]!=='loading'?`<audio controls preload="metadata" src="${esc(VURL[path])}"></audio>`:(loadVoice(path),'🎙️ Loading voice note…')):tx;
  const sw=side==='a'&&kind==='text'&&S.view==='chat'?scamOf(body):'';
- return `<div class="m ${side}${sc}" ${da}>${fwh}${qh}${kind==='voice'?inner:`<span translate="no">${inner}</span>`}${tl}${meta}${rxh}</div>${sw?`<button class="scamw" data-scam="1">${sw} <b>Report</b></button>`:''}`}
+ return `<div class="m ${side}${sc}" ${da}>${fwh}${qh}${kind==='text'?`<span translate="no">${inner}</span>`:inner}${tl}${meta}${rxh}</div>${sw?`<button class="scamw" data-scam="1">${sw} <b>Report</b></button>`:''}`}
 let REC=null;let VC=null;const VBODY={},VOPEN={};let SCHED=[],DASH=null;
 const FX=[['none','🙂','Normal'],['robot','🤖','Robot'],['chip','🐿️','Chipmunk'],['deep','🦁','Deep'],['echo','🏔️','Echo'],['alien','👽','Alien']];
 function vcSheet(){return `<h2>🎭 Voice effects</h2><span class="small">Change your voice before sending. Tap an effect to hear it.</span>
@@ -2002,7 +2016,9 @@ const sfx={
  win(){[[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(([f,a])=>tone(f,.28,{at:a,type:'square',vol:.07}));tone(1047,.7,{at:.8,type:'triangle',vol:.14})},
  lose(){[392,370,349,294].forEach((f,i)=>tone(f,.35,{at:i*.28,type:'triangle',vol:.13,to:i===3?220:undefined}))},
  card(){noise(.12,{freq:3500,q:.6,vol:.22,ft:'highpass'})},
- draw(){noise(.18,{freq:1800,q:.5,vol:.2});tone(300,.08,{at:.1,type:'triangle',vol:.06})}};
+ draw(){noise(.18,{freq:1800,q:.5,vol:.2});tone(300,.08,{at:.1,type:'triangle',vol:.06})},
+ ladder(){[392,494,587,698,784,988,1175].forEach((f,i)=>tone(f,.12,{at:i*.07,type:'triangle',vol:.12}))},
+ snake(){noise(.55,{freq:5200,q:1.2,vol:.22,ft:'highpass'});tone(620,.7,{at:.1,to:110,type:'sawtooth',vol:.08})}};
 function fxLayer(){let L=document.getElementById('gfxl');if(!L){L=document.createElement('div');L.id='gfxl';L.innerHTML='<div id="gemo"></div><div id="dpop" class="dpop"></div><div id="lfx" class="lfx"></div>';document.body.append(L)}L.hidden=S.view!=='lgame';return L}
 const QCHAT=['Hi! 👋','Good luck 🍀','Nice move! 👏','Oops 😅','Hurry up ⏰','You are good 😍','Not fair 😭','Well played 🤝','Rematch? 🔁','Bye 👋'];
 const BOTSAY=['Haha 😄','Thanks! 🤖','Watch me now 😎','Good luck to you too 🍀','Beep boop 🤖💕','Not bad, human 😜','I am learning from you 🤓','Let\'s go! 🚀'];
@@ -2040,13 +2056,70 @@ function cardsWatch(g){const st=g.state,o=gOther(g),P=CPREV[g.id],snap={top:st.t
  if(snap.status==='done'&&P.status!=='done')setTimeout(()=>{if(g.winner===uid)sfx.win();else sfx.lose()},300);else if(snap.turn===uid&&P.turn!==uid&&snap.status==='playing')setTimeout(()=>sfx.turn(),350)}
 const BOT='pehchaan-bot';LIVE[BOT]={nick:'Pehchaan Bot',av:'🤖'};
 const rnd6=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%6;
-function newBotGame(kind){closeModal();const id=-Date.now(),st=kind==='cards'?cardsInit(uid,BOT):{pos:{[uid]:[-1,-1,-1,-1],[BOT]:[-1,-1,-1,-1]},phase:'roll',dice:null,sixes:0,last:''};
+// ---------- Snakes & Ladders (Saamp-Seedhi): the server rolls and moves, so nobody can cheat ----------
+const SJ={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
+const sjump=p=>SJ[p]||p;
+function scell(n){if(n<=0)return [2.5,97.5];const i=n-1,r=Math.floor(i/10),c0=i%10,c=r%2?9-c0:c0;return [c*10+5,(9-r)*10+5]}
+const SROW=[['#ffe3e3','#ffc9c9'],['#fff0d9','#ffd8a8'],['#fff9db','#ffec99'],['#ebfbee','#c3fae8'],['#e7f5ff','#a5d8ff'],['#f3f0ff','#d0bfff'],['#fff0f6','#fcc2d7'],['#e6fcf5','#96f2d7'],['#fff4e6','#ffc078'],['#edf2ff','#bac8ff']];
+const SNC=[['#22c55e','#065f46'],['#f97316','#7c2d12'],['#a855f7','#4c1d95'],['#ef4444','#7f1d1d'],['#0ea5e9','#0c4a6e'],['#eab308','#713f12'],['#ec4899','#831843'],['#14b8a6','#134e4a'],['#84cc16','#365314'],['#6366f1','#312e81']];
+let SBOARD='';
+function sboardSvg(){if(SBOARD)return SBOARD;let h='<svg class="ssvg" viewBox="-1 -1 102 102" aria-hidden="true"><defs>';
+ SNC.forEach(([a,b],i)=>{h+=`<linearGradient id="sg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`});
+ h+='<filter id="ssh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".4" dy=".8" stdDeviation=".6" flood-opacity=".45"/></filter></defs>';
+ for(let n=1;n<=100;n++){const [x,y]=scell(n),r=Math.floor((n-1)/10),c=SROW[r][(n+r)%2];h+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${c}"/><text x="${x-3.9}" y="${y-2.2}" class="sn">${n}</text>`}
+ h+=`<text x="${scell(100)[0]}" y="${scell(100)[1]+2.4}" class="sgoal">🏆</text><text x="${scell(1)[0]+1.5}" y="${scell(1)[1]+3.6}" class="sgo">START</text>`;
+ for(const [a,b] of Object.entries(SJ)){if(+b<=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L*2.1,py=dx/L*2.1;
+  h+=`<g filter="url(#ssh)" class="lad"><line x1="${x1+px}" y1="${y1+py}" x2="${x2+px}" y2="${y2+py}" class="rail"/><line x1="${x1-px}" y1="${y1-py}" x2="${x2-px}" y2="${y2-py}" class="rail"/>`;
+  for(let t=2.6;t<L-1;t+=3.4){const k=t/L,cx=x1+dx*k,cy=y1+dy*k;h+=`<line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" class="rung"/>`}h+='</g>'}
+ let i=0;for(const [a,b] of Object.entries(SJ)){if(+b>=+a)continue;const [x1,y1]=scell(+a),[x2,y2]=scell(+b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=-dy/L,uy=dx/L,k=Math.min(9,L*.22)*(i%2?1:-1);
+  const c1=[x1+dx*.3+ux*k,y1+dy*.3+uy*k],c2=[x1+dx*.7-ux*k,y1+dy*.7-uy*k],d=`M${x1} ${y1}C${c1} ${c2} ${x2} ${y2}`,g=`url(#sg${i%SNC.length})`,dk=SNC[i%SNC.length][1];
+  const hx=x1-dx/L*1.2,hy=y1-dy/L*1.2,an=Math.atan2(dy,dx)*180/Math.PI;
+  h+=`<g filter="url(#ssh)" class="snk"><path d="${d}" stroke="${g}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${dk}" stroke-opacity=".35" stroke-width="3.4" fill="none" stroke-dasharray="1.3 2.2"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width=".7" fill="none" transform="translate(-.5 -.5)"/>
+   <g transform="translate(${hx} ${hy}) rotate(${an})"><path d="M-2.6 0 l-1.6 -.7 m1.6 .7 l-1.6 .7" stroke="#e11d48" stroke-width=".35" fill="none"/><ellipse cx=".4" cy="0" rx="3" ry="2.3" fill="${g}"/><circle cx="-.6" cy="-1" r=".75" fill="#fff"/><circle cx="-.6" cy="1" r=".75" fill="#fff"/><circle cx="-.85" cy="-1" r=".38" fill="#111"/><circle cx="-.85" cy="1" r=".38" fill="#111"/></g></g>`;i++}
+ return SBOARD=h+'</svg>'}
+const SPREV={},SANIM={};
+function snakesWatch(g){const st=g.state||{},mv=st.mv,P=SPREV[g.id];SPREV[g.id]={n:mv?mv.n:0,status:g.status,turn:g.turn};if(!P||!mv||mv.n===P.n)return;
+ const key=g.id;sfx.dice();if(mv.who!==uid)S.rolled=Date.now();setTimeout(()=>dpop(mv.d),380);if(mv.d===6&&mv.to!==100)setTimeout(()=>{sfx.six();lfx('SIX! Roll again 🎲','six')},450);
+ if(mv.mid===mv.from){setTimeout(()=>lfx(mv.from+mv.d>100?'Need exact number 🎯':'No move','cap'),700);return}
+ SANIM[key]={who:mv.who,cur:mv.from,mid:mv.mid,to:mv.to,slide:false};
+ const run=()=>{const A=SANIM[key];if(!A)return;if(A.cur<A.mid){A.cur++;sfx.step();render();setTimeout(run,210);return}
+  if(A.to!==A.mid&&!A.slide){A.slide=true;setTimeout(()=>{const up=A.to>A.mid;A.cur=A.to;if(up){sfx.ladder();lfx('🪜 Ladder! '+A.mid+' → '+A.to,'home')}else{sfx.snake();lfx('🐍 Snake bite! '+A.mid+' → '+A.to,'cap');const b=document.querySelector('.sboard');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}
+   if(g.bot&&Math.random()<.6)botEmo(up?(A.who===BOT?'😎':'😮'):(A.who===BOT?'😭':'😂'),500);render();setTimeout(()=>{delete SANIM[key];if(A.to===100){sfx.home()}render()},950)},260);return}
+  delete SANIM[key];if(A.to===100)sfx.home();render()};
+ setTimeout(run,700)}
+const sBusy=g=>!!SANIM[g.id];
+function spos(g,u){const A=SANIM[g.id];if(A&&A.who===u)return A.cur;return +((g.state.pos||{})[u]||0)}
+function spanel(g,u,pos){const me=u===uid,un=u===BOT?LIVE[BOT]:(LIVE[u]||{}),st=g.state,act=g.turn===u&&g.status==='playing',col=u===g.p1?'p1':'p2';
+ const can=me&&act&&!sBusy(g)&&!S.srolling,rolling=S.rolled&&Date.now()-S.rolled<700,dv=(st.mv&&st.mv.who===u?st.mv.d:0)||st.dice||5;
+ const dice=act?(me?`<button class="dice3 ${rolling?'roll':''} ${can?'go':''}" data-a="sroll" ${can?'':'disabled'} aria-label="Roll dice">${dice3(dv)}</button>`:`<span class="dice3 ${rolling?'roll':''} think">${dice3(dv)}</span>`):'<span class="dice3 idle"></span>';
+ const card=`<div class="pcard ${col} ${act?'on':''}"><span class="pav">${esc(okAv(me?ME.av:un.av))}${act?'<i class="ring"></i>':''}</span><span class="pnm"><b translate="no">${me?'You':esc(un.nick||'Player')}</b><small>📍 ${spos(g,u)||0}/100</small></span></div>`;
+ return `<div class="lpan ${pos}">${pos==='top'?dice+card:card+dice}</div>`}
+function vSnakes(g){snakesWatch(g);const st=g.state||{},o=gOther(g),mine=g.turn===uid&&g.status==='playing',avs={[g.p1]:g.p1===uid?ME.av:(LIVE[g.p1]||{}).av,[g.p2]:g.p2===uid?ME.av:(LIVE[g.p2]||{}).av};
+ const p={};let toks='';for(const u of [g.p1,g.p2]){const n=spos(g,u);let [x,y]=scell(n);const k=n;p[k]=(p[k]||0)+1;if(p[k]>1){x+=2.6;y-=1.6}const A=SANIM[g.id],sl=A&&A.who===u&&A.slide;
+  toks+=`<span class="stok ${u===g.p1?'p1':'p2'} ${sl?'slide':''} ${g.turn===u&&g.status==='playing'?'on':''}" style="left:${x}%;top:${y}%"><b>${esc(okAv(avs[u]||'🙂'))}</b><i></i></span>`}
+ const mv=st.mv,who=mv?(mv.who===uid?'You':esc((mv.who===BOT?LIVE[BOT]:LIVE[mv.who]||{}).nick||'Player')):'';
+ const last=mv?`<small>${who==='You'?'':`<span translate="no">${who}</span> `}<span>${who==='You'?'You rolled':'rolled'}</span> ${mv.d}${mv.to>mv.mid?` · <span>🪜 Ladder!</span> ${mv.mid} → ${mv.to}`:mv.to<mv.mid?` · <span>🐍 Snake!</span> ${mv.mid} → ${mv.to}`:mv.mid===mv.from?` · <span>no move</span>`:` · ${mv.from} → ${mv.to}`}</small>`:'';
+ const tip=g.status!=='playing'?'':mine?(sBusy(g)?'…':mv&&mv.who===uid&&mv.d===6?'🎲 Six! Roll again':'👆 Tap your dice!'):(o===BOT?'🤖 Bot is thinking…':'⏳ '+esc((LIVE[o]||{}).nick||'Friend')+'\'s turn');
+ return `${spanel(g,o,'top')}<div class="swrap"><div class="sboard">${sboardSvg()}${toks}</div></div>${spanel(g,uid,'bot')}<div class="ltip">${tip}${last}</div>`}
+function sLocal(g,who){const st=JSON.parse(JSON.stringify(g.state)),d=rnd6(),cur=+(st.pos[who]||0);let mid=cur+d;if(mid>100)mid=cur;const fin=sjump(mid),oth=who===g.p1?g.p2:g.p1,win=fin===100?who:null;
+ st.dice=d;st.pos[who]=fin;st.mv={who,from:cur,mid,to:fin,d,n:((st.mv||{}).n||0)+1};return {st,next:win?who:d===6?who:oth,winner:win}}
+async function sroll(){let g=GM[S.gid];if(!g||g.kind!=='snakes'||g.turn!==uid||g.status!=='playing'||sBusy(g)||S.srolling)return;S.srolling=true;S.rolled=Date.now();render();
+ try{if(g.bot){const r=sLocal(g,uid);setTimeout(()=>{S.srolling=false;botApply(GM[g.id],r)},350);return}
+  const {data,error}=await sb.rpc('game_snakes_roll',{p_id:g.id});S.srolling=false;
+  if(error){if(!/slow_down/.test(error.message))toast('Move failed: '+error.message);await loadGame(g.id);render();return}
+  g=GM[g.id];if(!g||data.version<=g.version){render();return}
+  GM[g.id]=Object.assign({},g,{state:data.state,turn:data.turn,winner:data.winner,status:data.status,version:data.version,updated_at:new Date().toISOString()});
+  if(data.winner===uid){setTimeout(()=>{confetti();toast('🏆 You won!')},2400)}
+  if(pairCh)pairCh.send({type:'broadcast',event:'gping',payload:{from:uid,id:g.id}}).catch(()=>{});render()}catch(e){S.srolling=false;render()}}
+function sBotStep(id){const g=GM[id];if(!g||g.status!=='playing'||g.turn!==BOT)return;if(sBusy(g)){setTimeout(()=>sBotStep(id),300);return}
+ setTimeout(()=>{const g2=GM[id];if(!g2||g2.turn!==BOT||g2.status!=='playing')return;if(sBusy(g2)){sBotStep(id);return}S.rolled=Date.now();render();setTimeout(()=>{const g3=GM[id];if(g3&&g3.turn===BOT&&g3.status==='playing')botApply(g3,sLocal(g3,BOT))},450)},700)}
+function newBotGame(kind){closeModal();const id=-Date.now(),st=kind==='snakes'?{pos:{[uid]:0,[BOT]:0},dice:null,mv:null}:kind==='cards'?cardsInit(uid,BOT):{pos:{[uid]:[-1,-1,-1,-1],[BOT]:[-1,-1,-1,-1]},phase:'roll',dice:null,sixes:0,last:''};
  GM[id]={id,kind,p1:uid,p2:BOT,state:st,turn:uid,status:'playing',winner:null,version:1,bot:true,updated_at:new Date().toISOString()};openBotGame(id)}
 function goFull(on){try{const d=document;if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{})}catch(_){}}
 function openBotGame(id){goFull(true);S.gchat=false;BOTCHAT=[];S.view='lgame';S.gid=+id;S.lp=BOT;S.rand=null;render();window.scrollTo(0,0);const g=GM[id];if(g&&g.turn===BOT&&g.status==='playing')botTurn(id)}
 function botApply(g,res){const n=GM[g.id]=Object.assign({},g,{state:res.st,turn:res.next,winner:res.winner,status:res.winner?'done':'playing',version:g.version+1,updated_at:new Date().toISOString()});
- if(res.winner===uid){confetti();toast('🏆 You beat the bot!')}else if(res.winner===BOT)toast('🤖 The bot won this time. Rematch?');render();if(n.status==='playing'&&n.turn===BOT)botTurn(n.id)}
-function botTurn(id){if(botTurn.busy===id)return;botTurn.busy=id;const step=()=>{const g=GM[id];if(!g||g.status!=='playing'||g.turn!==BOT||S.gid!==id&&S.view==='lgame'&&false){botTurn.busy=null;return}
+ setTimeout(()=>{if(res.winner===uid){confetti();toast('🏆 You beat the bot!')}else if(res.winner===BOT)toast('🤖 The bot won this time. Rematch?')},g.kind==='snakes'&&res.winner?2600:0);render();if(n.status==='playing'&&n.turn===BOT)botTurn(n.id)}
+function botTurn(id){if(GM[id]&&GM[id].kind==='snakes'){sBotStep(id);return}if(botTurn.busy===id)return;botTurn.busy=id;const step=()=>{const g=GM[id];if(!g||g.status!=='playing'||g.turn!==BOT||S.gid!==id&&S.view==='lgame'&&false){botTurn.busy=null;return}
   if(g.kind==='ludo'){const d=rnd6();const g1=GM[id]=Object.assign({},g,{state:Object.assign({},g.state,{dice:d,phase:'move'})});S.rolled=Date.now();render();
    const mv=[0,1,2,3].filter(i=>lcan(g1.state,BOT,i,d));
    setTimeout(()=>{botTurn.busy=null;if(!mv.length){const st=JSON.parse(JSON.stringify(g1.state));st.phase='roll';st.sixes=0;st.last=`🤖 Rolled ${d}, no move.`;botApply(g1,{st,next:uid,winner:null});return}
@@ -2061,8 +2134,8 @@ function botTurn(id){if(botTurn.busy===id)return;botTurn.busy=id;const step=()=>
  setTimeout(step,600)}
 async function loadGame(id){const r=await sb.from('live_games').select('*').eq('id',id).maybeSingle(),data=Array.isArray(r.data)?r.data[0]:r.data;if(r.error||!data||!data.kind)return GM[id]||null;const old=GM[id];if(!old||data.version>=old.version){if(old&&data.version>old.version)gameNotice(old,data);GM[id]=data}return GM[id]}
 function inviteNotice(g){const seen=new Set(ls.get('pehchaan.ginv')||[]);if(g.p2!==uid||g.status!=='playing'||seen.has(g.id))return;seen.add(g.id);ls.set('pehchaan.ginv',[...seen].slice(-100));
- profilesFor([g.p1]).then(()=>{const u=LIVE[g.p1]||{};toast(`${g.kind==='ludo'?'🎲':'🃏'} ${u.nick||'A friend'} challenged you to ${g.kind==='ludo'?'Ludo':'Crazy Cards'}! Tap to play`,()=>openGame(g.id),9000);render()})}
-function gameNotice(old,n){if(n.status==='done'&&old.status!=='done'){if(n.winner===uid){confetti();toast('🏆 You won!')}else toast(n.state&&n.state.quit===gOther(n)?'Your friend left the game':'😢 You lost. Rematch?')}else if(n.turn===uid&&old.turn!==uid&&S.view!=='lgame')toast(`${n.kind==='ludo'?'🎲':'🃏'} Your turn in the game!`,()=>openGame(n.id))}
+ profilesFor([g.p1]).then(()=>{const u=LIVE[g.p1]||{};toast(`${g.kind==='ludo'?'🎲':g.kind==='snakes'?'🐍':'🃏'} ${u.nick||'A friend'} challenged you to ${g.kind==='ludo'?'Ludo':g.kind==='snakes'?'Snakes & Ladders':'Crazy Cards'}! Tap to play`,()=>openGame(g.id),9000);render()})}
+function gameNotice(old,n){if(n.status==='done'&&old.status!=='done'){if(n.winner===uid){confetti();toast('🏆 You won!')}else toast(n.state&&n.state.quit===gOther(n)?'Your friend left the game':'😢 You lost. Rematch?')}else if(n.turn===uid&&old.turn!==uid&&S.view!=='lgame')toast(`${n.kind==='ludo'?'🎲':n.kind==='snakes'?'🐍':'🃏'} Your turn in the game!`,()=>openGame(n.id))}
 async function openGame(id){id=+id;goFull(true);S.gchat=false;if(GM[id]&&GM[id].bot)return openBotGame(id);const g=await loadGame(id);if(!g){toast('Game not found');return}S.view='lgame';S.gid=id;S.lp=gOther(g);S.rand=null;
  if(gCh)sb.removeChannel(gCh);gCh=sb.channel('game-'+id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_games',filter:'id=eq.'+id},pl=>{const n=pl.new,o=GM[id];if(n&&(!o||n.version>o.version)){if(o)gameNotice(o,n);GM[id]=n;render()}}).subscribe();
  joinPair(S.lp);render();window.scrollTo(0,0);profilesFor([S.lp],true).then(render).catch(()=>{});sync(true)}
@@ -2104,14 +2177,14 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="gfs"><div class="e
  const o=gOther(g),u=o===BOT?LIVE[BOT]:(LIVE[o]||{nick:'Friend',av:'🙂'}),st=g.state||{};
  const ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))&&m[4]!=='game').slice(-8),unread=g.bot?0:((SUM[o]||{}).unread||0);
  const done=g.status==='done'?`<div class="gover"><div class="gob"><div class="goe">${g.winner===uid?'🏆':'😢'}</div><h2>${g.winner===uid?'You won!':esc(u.nick)+' won'}</h2>${st.quit?'<span class="small">Someone left the game</span>':''}<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>${g.bot?'<span class="small">Real people are more fun: <button class="linkb" data-a="invite">invite a friend</button></span>':''}</div></div>`:'';
- return `<div class="gfs ${g.kind}"><div class="gtop"><button class="ib" data-a="gleave" aria-label="Back">${sv('back')}</button><b>${g.kind==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'}${g.bot?' <span class="botb">vs 🤖</span>':''}</b><span class="gtr"><button class="ib" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button>${g.status==='playing'?'<button class="ib" data-a="gquit" aria-label="Leave game">🚪</button>':''}</span></div>
- <div class="gmain">${g.kind==='ludo'?vLudo(g):`<div class="gtable cards">${vCards(g)}</div><div class="ltip">${g.status==='playing'?(g.turn===uid?'⭐ Your turn':(o===BOT?'🤖 Bot is thinking…':'⏳ Waiting for '+esc(u.nick))):''}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}</div>
+ return `<div class="gfs ${g.kind}"><div class="gtop"><button class="ib" data-a="gleave" aria-label="Back">${sv('back')}</button><b>${gTitle(g.kind)}${g.bot?' <span class="botb">vs 🤖</span>':''}</b><span class="gtr"><button class="ib" data-a="snd" aria-label="${SND.on?'Mute game sounds':'Turn on game sounds'}">${SND.on?'🔊':'🔇'}</button>${g.status==='playing'?'<button class="ib" data-a="gquit" aria-label="Leave game">🚪</button>':''}</span></div>
+ <div class="gmain">${g.kind==='snakes'?vSnakes(g):g.kind==='ludo'?vLudo(g):`<div class="gtable cards">${vCards(g)}</div><div class="ltip">${g.status==='playing'?(g.turn===uid?'⭐ Your turn':(o===BOT?'🤖 Bot is thinking…':'⏳ Waiting for '+esc(u.nick))):''}${st.last?`<small>${esc(st.last)}</small>`:''}</div>`}</div>
  <div class="ebar"><button class="ecb" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button>${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
  ${done}
  ${S.gchat?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 ${esc(u.nick)}</b><span><button class="trtog" data-m="clpick">🌐 ${autoTr()?esc(langName(chatLang())||chatLang()):'Translate off'}</button><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></span></div><div class="small trnote">${autoTr()?'Messages are translated into your language automatically ✨':'Turn on to read every language'}</div><div class="qchat">${(queueTr(QCHAT.concat(g.bot?BOTCHAT.filter(x=>x[0]==='a').map(x=>x[1]):ms.filter(m=>m[0]==='a'&&m[4]==='text').map(m=>m[1]))),QCHAT).map(q=>{const t=chatLang()==='en'?q:(trGet(q)||q);return `<button data-qc="${esc(t)}">${esc(t)}</button>`}).join('')}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${g.bot?(BOTCHAT.slice(-20).map(([sd,t])=>{const tr=sd==='a'&&autoTr()?trGet(t):'';return `<div class="m ${sd}"><span translate="no">${esc(tr||t)}</span>${tr?`<span class="trl">🌐 ${esc(t)}</span>`:''}</div>`}).join('')||'<div class="m s">Say something to the bot! 🤖</div>'):(ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>')}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
 function myGamesCard(){const L0=Object.values(GM).filter(g=>g.status==='playing');if(!L0.length)return '';const L=L0.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)).slice(0,6);
  return `<div class="card"><h2>🎲 Live Ludo & 🃏 Cards</h2><span class="small">Your live games. You can chat inside every game.</span>
-  ${L.length?`<div class="list">${L.map(g=>{const o=gOther(g),u=LIVE[o]||{};return `<button class="it" data-game="${g.id}">${avh(o,u.av,'sm')}<span class="pi"><b>${g.kind==='ludo'?'🎲 Ludo':'🃏 Cards'} with ${esc(u.nick||'friend')}</b><span class="small">${g.turn===uid?'⭐ Your turn':'Their turn'}</span></span>${g.turn===uid?'<span class="pill">!</span>':''}</button>`}).join('')}</div>`:''}</div>`}
+  ${L.length?`<div class="list">${L.map(g=>{const o=gOther(g),u=LIVE[o]||{};return `<button class="it" data-game="${g.id}">${avh(o,u.av,'sm')}<span class="pi"><b>${g.kind==='ludo'?'🎲 Ludo':g.kind==='snakes'?'🐍 Snakes & Ladders':'🃏 Cards'} with ${esc(u.nick||'friend')}</b><span class="small">${g.turn===uid?'⭐ Your turn':'Their turn'}</span></span>${g.turn===uid?'<span class="pill">!</span>':''}</button>`}).join('')}</div>`:''}</div>`}
 
 // ---------- romantic chat: themes, reactions, replies, love rain ----------
 const HEARTP='M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z';
@@ -2447,6 +2520,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='reply'){S.reply=+[...S.sel][0];S.sel=new Set();render();setTimeout(()=>{const x=$('cmsg');x&&x.focus()},50);return}
  if(a==='rcancel'){S.reply=null;render();return}
  if(a==='lroll'){b.disabled=true;lroll();return}
+ if(a==='sroll'){b.disabled=true;sroll();return}
  if(a==='gleave'){leaveGame();return}
  if(a==='gquit'){modal(`<h2 style="font-weight:500">Leave this game?</h2><p class="small">${GM[S.gid]&&GM[S.gid].bot?'The game will end.':'Your friend will win.'}</p><div class="dlg"><button data-m="no">Stay</button><button data-m="gquityes" style="color:var(--red)">Leave</button></div>`);return}
  if(a==='cdraw'){const g=GM[S.gid];if(!g||g.turn!==uid||g.state.drew)return;b.disabled=true;const st=JSON.parse(JSON.stringify(g.state));cdraw(st,uid,1);st.drew=true;st.last='Drew a card.';gSubmit(g,{st,next:uid,winner:null});return}
@@ -2590,7 +2664,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1723';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1819';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
