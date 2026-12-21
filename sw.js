@@ -1,22 +1,40 @@
-// Pehchaan service worker: always try the network first so users get updates,
-// fall back to the saved copy when offline. Never caches Supabase or payment calls.
-const CACHE = 'pehchaan-v3';
-const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+// Pehchaan service worker: opens the app instantly from the saved copy and fetches the newest copy
+// in the background. The app checks version.json and refreshes itself when an update is ready.
+// Never caches Supabase, translation or any other live data.
+const CACHE = 'pehchaan-v4';
+const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'];
+const CDN = ['cdn.jsdelivr.net', 'fonts.gstatic.com', 'fonts.googleapis.com'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(
-    fetch(r, { cache: 'no-cache' }).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
+  if (r.method !== 'GET') return;
+  if (u.origin !== location.origin) {
+    if (!CDN.includes(u.hostname)) return;
+    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
+      if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); }
       return res;
-    }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
-  );
+    })));
+    return;
+  }
+  if (u.pathname.endsWith('version.json')) return;
+  const nav = r.mode === 'navigate', home = nav && /\/(index\.html)?$/.test(u.pathname);
+  const key = home ? './' : r, opt = nav ? { ignoreSearch: true } : undefined;
+  const net = () => fetch(r, { cache: 'no-cache' }).then(res => {
+    if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(key, c)); }
+    return res;
+  });
+  if (r.cache === 'reload' || r.cache === 'no-store') { e.respondWith(net().catch(() => caches.match(key, opt))); return; }
+  e.respondWith(caches.match(key, opt).then(m => {
+    const live = net().catch(() => m || (home ? caches.match('./index.html') : Response.error()));
+    if (m) { e.waitUntil(live.then(() => {}, () => {})); return m; }
+    return live;
+  }));
 });
 
 // Phone notifications: show only when the app is not on screen.

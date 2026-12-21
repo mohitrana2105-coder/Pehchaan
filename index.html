@@ -18,6 +18,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#ff4f9a" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://hjewnjloewnqsqgjosdr.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&text=Pehchaan&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -685,6 +687,9 @@ body.night{--card:#1d1330;--bg2:#120a1f;--line:#2e2142}
 #welc h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.15;max-width:340px}#welc p{font-size:16px;line-height:1.55;opacity:.95;max-width:340px;margin:0}
 .wdots{display:flex;gap:8px;margin:10px 0}.wdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;min-height:0;background:rgb(255 255 255/.4);transition:width .3s}.wdots button.on{width:26px;background:#fff}
 .wbtn{width:min(100%,360px);min-height:56px;border-radius:999px;border:0;background:#fff;color:#b0208a;font-size:17px;font-weight:800;box-shadow:0 14px 34px rgb(60 0 80/.35);margin-top:6px}
+.repc{gap:10px!important}.repc.ban{opacity:.85}.rph{display:flex;gap:12px;align-items:center}.rph .pi{flex:1;display:flex;flex-direction:column}
+.bant{background:#ffe1e1!important;color:#c62828!important}.btn.danger{background:linear-gradient(135deg,#ff5a5a,#d81b60)!important}
+.repmsgs{display:flex;flex-direction:column;gap:6px;background:var(--bg2);border-radius:14px;padding:10px;max-height:220px;overflow:auto}.repmsgs div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.repmsgs small{color:var(--mut);flex:none}
 /* chat polish */
 .ch-top{backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 4px 18px rgb(60 10 80/.08)}
 .chatv .m{border-radius:18px;box-shadow:0 1px 1px rgb(0 0 0/.06),0 4px 12px rgb(60 10 80/.06)}
@@ -953,12 +958,13 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group'||S.view==='lgame');
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&(S.tab==='home'||S.tab==='discover'))?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&(S.tab==='home'||S.tab==='discover')));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='home');
  let h;
  if(!uid)h=vJoin();
+ else if(S.banned)h=vBanned();
  else if(S.view==='store')h=vStore();
  else if(S.view==='chat')h=vChat();
  else if(S.view==='game')h=vGame();
@@ -975,13 +981,14 @@ function render(){
  else if(S.view==='vadmin')h=vAdmin();
  else if(S.view==='world')h=vWorld();
  else if(S.view==='roomsv')h=vRooms();
+ else if(S.view==='reports')h=vReports();
  else if(S.view==='editprof')h=vEditProf();
  else if(S.view==='likes')h=likesCard()||'<div class="empty">Loading…</div>';
  else h={home:vHome,discover:vHome,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
  {const L=document.getElementById('gfxl');if(L)L.hidden=S.view!=='lgame'}
  {const v=document.getElementById('vcam');if(v&&VF.stream&&v.srcObject!==VF.stream){v.srcObject=VF.stream;v.play().catch(()=>{})}}
- const tb=$('tabs');tb.hidden=!uid||S.view==='chat'||S.view==='group'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
+ const tb=$('tabs');tb.hidden=!uid||!!S.banned||S.view==='chat'||S.view==='group'||S.view==='room'||S.view==='lgame'||S.view==='game'||S.view==='mini'||S.view==='closer';
  if(!tb.hidden){const u=unreadTotal(),r=incoming().length;
   const th=[['home','home','Home',r],['chats','chat','Chats',u+Object.values(GROUPS).reduce((a,g)=>a+(g.unread||0),0)],['play','game','Play',Object.values(GM).filter(g=>g.status==='playing'&&g.turn===uid).length],['profile','person','Me',0]].map(([k,i,l,b])=>`<button data-tab="${k}" class="${S.tab===k&&!S.view?'on':''}"><span>${sv(i)}</span>${l}${b?`<i class="badge">${b>99?'99+':b}</i>`:''}</button>`).join('');if(th!==render.lastT){render.lastT=th;tb.innerHTML=th}}
  if(render.tabsOnly){render.tabsOnly=false;return}
@@ -1041,6 +1048,20 @@ function vEditProf(){
  <div class="card"><h2>🎙️ Voice intro</h2><span class="small">10 seconds about you. Friends can play it before seeing your photo.</span>
   ${REC&&REC.kind==='intro'?`<div class="rec"><i></i>Recording… ${REC.sec}s / 10s</div><button class="btn" data-a="recstop">■ Stop and save</button>`:`<div class="acts"><button class="btn te" data-a="recintro">${ME.voice?'Record again':'● Record intro'}</button>${ME.voice?`<button class="ghost" data-play="${esc(uid)}">▶ Play mine</button>`:'<span></span>'}</div>`}
   ${S.vnote?`<span class="small">${esc(S.vnote)}</span>`:''}</div>`}
+function vBanned(){const b=S.banned||{};return `<div class="card" style="text-align:center;gap:14px;margin-top:40px"><div style="font-size:64px">🚫</div><h2>Your account is suspended</h2>
+ <span class="small">${esc(b.reason||'This account broke the community rules.')}</span><span class="small">Pehchaan keeps everyone safe. Suspended accounts cannot chat, play or post.</span>
+ <a class="ghost" href="contact.html" style="display:grid;place-items:center;text-decoration:none">Think this is a mistake? Contact us</a></div>`}
+let REPS=null;const REPMSG={};
+async function loadReports(){const r=await sb.rpc('admin_reports');REPS=r.error?[]:(r.data||[]);REPS.n=REPS.filter(x=>x.open>0&&!x.banned).length;render()}
+function vReports(){if(!REPS){loadReports();return '<div class="empty">Loading reports…</div>'}
+ const open=REPS.filter(x=>x.open>0&&!x.banned),banned=REPS.filter(x=>x.banned),rest=REPS.filter(x=>!x.open&&!x.banned);
+ const card=x=>{const m=REPMSG[x.id];return `<div class="card repc ${x.banned?'ban':''}"><div class="rph">${avh(x.id,okAv(x.avatar),'')}<div class="pi"><b translate="no">${esc(x.nickname||'User')} ${gtag({gender:x.gender,age:x.age})} ${x.country?flag(x.country):''}</b><span class="small">🚩 ${x.total} report${x.total>1?'s':''} from ${x.people} ${x.people>1?'people':'person'} · ${esc(seenAgo(x.last).replace('active now','just now'))}</span></div>${x.banned?'<span class="tag bant">Banned</span>':''}</div>
+  <div class="row">${(x.reasons||[]).filter(Boolean).slice(0,5).map(r=>`<span class="chip">${esc(r)}</span>`).join('')}</div>${x.banned&&x.ban_reason?`<span class="small">${esc(x.ban_reason)}</span>`:''}
+  ${m?`<div class="repmsgs">${m.length?m.map(y=>`<div><span>${y.kind==='sticker'?'🎴 sticker':esc(y.body)}</span><small>${esc(seenAgo(y.at).replace('active now','just now'))}</small></div>`).join(''):'<span class="small">No messages to the people who reported.</span>'}</div>`:`<button class="ghost sm" data-repm="${x.id}">👁 See their messages</button>`}
+  <div class="acts">${x.banned?`<button class="ghost" data-unban="${x.id}">♻️ Unban</button>`:`${x.open?`<button class="ghost" data-dismiss="${x.id}">✓ Not a problem</button>`:'<span></span>'}<button class="btn danger" data-ban="${x.id}">🚫 Ban</button>`}</div></div>`};
+ return `<div class="card"><h2>🚩 Reports</h2><span class="small">People reported by users in the last 60 days. 3 reports from different people ban someone automatically. You can unban any time.</span></div>
+ ${open.length?`<div class="sectl">Needs your check (${open.length})</div>${open.map(card).join('')}`:'<div class="empty"><span style="font-size:40px">🎉</span>No open reports. Your community is safe.</div>'}
+ ${banned.length?`<div class="sectl">Banned (${banned.length})</div>${banned.map(card).join('')}`:''}${rest.length?`<div class="sectl">Checked</div>${rest.map(card).join('')}`:''}`}
 function mrow(a,ic,t,sub,right){return `<button class="mrow" ${a}><span class="mic">${ic}</span><span class="mtx"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="mr">${right||'›'}</span></button>`}
 const WSLIDES=[['🎭','Talk first. Face later.','Chat without your real name or photo. Your photo opens only when you <b>both</b> say yes. Real connection, no judging.'],
  ['🌍','Talk to the whole world','Every message is translated for you. Write in Hindi, they read in Portuguese. Find people nearby or in any country.'],
@@ -1364,7 +1385,7 @@ function vProfile(){const pst=pushState(),nl=LIKERS?LIKERS.length:0;
   ${mrow('data-a="'+(lockSet()?'lockoff':'lockon')+'"','🔐','App lock',lockSet()?'On · tap to turn off':'Off')}
   ${mrow('data-a="mycc"','🏳️','My country',ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'Not set')}
   <label class="mrow"><span class="mic">👀</span><span class="mtx"><b>Show me online</b><small>Off = invisible to others</small></span><input type="checkbox" id="showon" ${ME.show?'checked':''}></label></div>
- ${ADMIN?`<div class="mgroup"><div class="mlab">Admin</div>${mrow('data-a="dash"','📊','Dashboard','Users, messages, countries')}${mrow('data-a="vadmin"','🛡️','Selfie checks',(VPEND.n||0)+' waiting')}</div>`:''}
+ ${ADMIN?`<div class="mgroup"><div class="mlab">Admin</div>${mrow('data-a="reports"','🚩','Reports',REPS?(REPS.n?REPS.n+' need your check':'All clear'):'Check reported people',REPS&&REPS.n?`<span class="pill">${REPS.n}</span>`:'')}${mrow('data-a="dash"','📊','Dashboard','Users, messages, countries')}${mrow('data-a="vadmin"','🛡️','Selfie checks',(VPEND.n||0)+' waiting')}</div>`:''}
  <div class="mgroup"><div class="mlab">About</div>${mrow('data-a="welcome"','✨','Why Pehchaan is special','See the tour again')}</div>
  <div class="card"><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span><button class="ghost" data-a="delacc" style="color:var(--co);border-color:var(--co)">Delete my account</button></div>`}
 
@@ -1535,9 +1556,10 @@ async function join(){S.err='';render();
   await goLive();S.tab='home';render()}
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
- sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();
+ sb.rpc('my_status').then(r=>{if(r.data&&r.data.banned){S.banned=r.data;S.view=null;try{presCh&&presCh.untrack()}catch(_){}render()}});
+ sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();setTimeout(loadIce,4000);
  grpCh=sb.channel('grp').on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>gotGroupMsg(p.new)).subscribe();setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
- sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
+ sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){loadReports().then(()=>{if(REPS&&REPS.n)toast('🚩 '+REPS.n+' reported '+(REPS.n>1?'people need':'person needs')+' your check',()=>{S.view='reports';render()},9000)});const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
  loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
  if(!ME.cc){const g=guessCC();if(g){ME.cc=g;sb.from('profiles').update({country:g}).eq('id',uid).then(()=>{})}}
  presCh=sb.channel('online',{config:{presence:{key:uid}}});
@@ -2011,7 +2033,8 @@ async function boostMe(){if(myBoost()){toast('You are already boosted 🚀');ret
 async function superReq(o){const {error}=await sb.rpc('super_request',{p_to:o});
  if(error){rpcErr(error)==='not_enough'?needCoins():toast('Could not send: '+error.message);return}toast('⭐ Super request sent!');await sync(true)}
 // ---------- calls (WebRTC) ----------
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+const ICE0=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];let ICE={iceServers:ICE0},iceAt=0;
+async function loadIce(){if(Date.now()-iceAt<3000e3)return;iceAt=Date.now();try{const {data}=await sb.functions.invoke('turn-creds',{method:'GET'});const x=data&&data.iceServers;if(Array.isArray(x)&&x.length)ICE={iceServers:[...ICE0,...x.filter(v=>v&&v.urls)]}}catch(_){iceAt=0}}
 let inboxCh=null,CALL=null;const outCh={};
 function inbox(){if(inboxCh)return;inboxCh=sb.channel('inbox-'+uid);inboxCh.on('broadcast',{event:'call'},m=>onCallMsg(m.payload||{})).subscribe()}
 function toInbox(o,payload){let ch=outCh[o];const fresh=!ch;if(!ch){ch=outCh[o]=sb.channel('inbox-'+o);ch.subscribe()}
@@ -2021,7 +2044,7 @@ function callUI(stat,btns){const c=CALL;if(!c){$('call').classList.remove('on');
  const bh=btns.map(([k,t,cl,lab])=>`<button data-cb="${k}" class="${cl||''}" aria-label="${lab}">${t}</button>`).join('');if($('cbtns').innerHTML!==bh)$('cbtns').innerHTML=bh}
 function inCallButtons(){const c=CALL;return [['mute',c.muted?'🔇':'🎤',c.muted?'off':'','Mute'],...(c.video?[['cam',c.camOff?'🚫':'📷',c.camOff?'off':'','Camera'],['flip','🔄','','Switch camera']]:[]),['end','📵','end','Hang up']]}
 const getMedia=(video,facing)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:facing||'user',width:{ideal:640},height:{ideal:480}}:false});
-function newPC(){const c=CALL,pc=new RTCPeerConnection(ICE);c.pc=pc;
+function newPC(){loadIce();const c=CALL,pc=new RTCPeerConnection(ICE);c.pc=pc;
  pc.onicecandidate=e=>{if(e.candidate)toInbox(c.o,{t:'ice',id:c.id,cand:e.candidate.toJSON()})};
  pc.ontrack=e=>{const rv=$('rv');if(rv.srcObject!==e.streams[0]){rv.srcObject=e.streams[0];rv.play().catch(()=>{})}};
  pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;const st=pc.connectionState;
@@ -2122,6 +2145,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.like){likeToggle(d.like,b);return}
  if(d.pview){if(S.sel.size)return;openPic(d.pview);return}
  if(d.p1){if(S.sel.size)return;openOnce(d.p1,b);return}
+ if(d.repm){sb.rpc('admin_report_messages',{p_user:d.repm}).then(r=>{REPMSG[d.repm]=r.data||[];render()});return}
+ if(d.dismiss){sb.rpc('admin_dismiss',{p_user:d.dismiss}).then(r=>{toast(r.error?'Error: '+r.error.message:'✓ Marked as checked');REPS=null;render()});return}
+ if(d.unban){sb.rpc('admin_unban',{p_user:d.unban}).then(r=>{toast(r.error?'Error: '+r.error.message:'♻️ Unbanned');REPS=null;render()});return}
+ if(d.ban){modal(`<h2>🚫 Ban this person?</h2><span class="small">They will not be able to chat, play or post. You can unban later.</span>${['Rude or abusive messages','Sexual messages without consent','Spam or scam','Fake profile','Looks under 18'].map(t=>`<button class="ghost" data-m="banr:${d.ban}:${t}">${t}</button>`).join('')}<button class="ghost" data-m="no">Cancel</button>`,'bot');return}
  if(d.emo){sendEmo(d.emo);return}
  if(d.qc){S.gchat=false;render();gameSay(d.qc);return}
  if(d.nudge){sendNudge(d.nudge,b);return}
@@ -2163,6 +2190,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
  if(a==='gchat'){S.gchat=!S.gchat;render();if(S.gchat)setTimeout(()=>{const x=$('gmsgs');if(x)x.scrollTop=x.scrollHeight},30);return}
+ if(a==='reports'){S.view='reports';REPS=null;render();window.scrollTo(0,0);return}
  if(a==='roomsv'){S.view='roomsv';render();window.scrollTo(0,0);return}
  if(a==='editprof'){S.view='editprof';render();window.scrollTo(0,0);return}
  if(a==='likesv'){S.view='likes';loadLikes();render();window.scrollTo(0,0);return}
@@ -2257,6 +2285,7 @@ function act(m,b){const o=S.lp;
  if(m==='psend'){picSend();return}
  if(m&&m.startsWith('bt:')){const t=$('btxt');if(t){t.value=m.slice(3);t.focus()}return}
  if(m==='bthrowgo'){const t=(($('btxt')||{}).value||'').trim();if(!t){toast('Write something first');return}b.disabled=true;sb.rpc('throw_bottle',{p_body:t}).then(r=>{if(r.error){b.disabled=false;toast(BERR[r.error.message]||'Could not throw: '+r.error.message);return}closeModal();SEA.anim='throw';SEA.msg='🍾 Your bottle is floating! You will get a message if someone replies.';render();setTimeout(()=>{SEA.anim='';seaLoad()},1600)});return}
+ if(m&&m.startsWith('banr:')){const [,id,...t]=m.split(':');closeModal();sb.rpc('admin_ban',{p_user:id,p_reason:t.join(':')}).then(r=>{toast(r.error?'Error: '+r.error.message:'🚫 Banned');REPS=null;render()});return}
  if(m==='sched'){ddClose();openSched();return}
  if(m==='srch'){ddClose();S.srch='';SRH=[];render();setTimeout(()=>{const i=$('chsearch');i&&i.focus()},30);return}
  if(m&&m.startsWith('fwu:')){fwdTo('u',m.slice(4));return}
@@ -2348,12 +2377,13 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1301';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1330';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
- if(reopened&&!busy()){location.reload();return}
- if(!updPending){updPending=true;toast('✨ New update ready — tap to refresh',()=>{if(!busy())location.reload()})}}catch(_){}}
+ const freshApp=()=>fetch('./',{cache:'reload'}).catch(()=>{}).finally(()=>location.reload());
+ if(reopened&&!busy()){freshApp();return}
+ if(!updPending){updPending=true;toast('✨ New update ready — tap to refresh',()=>{if(!busy())freshApp()})}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){lastHide=Date.now();return}checkUpdate(Date.now()-lastHide>30000)});
 setInterval(()=>{if(!document.hidden)checkUpdate(false)},3*60*1000);setTimeout(()=>checkUpdate(false),8000);
 startTranslate();
