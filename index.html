@@ -88,6 +88,59 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 #btxt{min-height:90px}
 .botpick{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:0;color:#fff;background:linear-gradient(135deg,#4d96ff,#7b2ff7);margin-bottom:6px}.botpick b{font-size:32px}.botpick span{display:flex;flex-direction:column;font-size:12px;opacity:.95}.botpick strong{font-size:15px}
 .botnote{font-size:13px;text-align:center;color:var(--mut,#666);line-height:1.5}.linkb{background:none;border:0;padding:0;color:var(--acd);font-weight:700;text-decoration:underline;min-height:0;font-size:13px}
+.gtable{padding:14px 10px;border-radius:22px;overflow:hidden;position:relative}
+.gtable.ludo{background:radial-gradient(120% 90% at 50% 10%,#8a5a35,#5b371c 60%,#3e2412);box-shadow:inset 0 0 0 6px #6b4226,inset 0 0 40px #0008}
+.gtable.cards{background:radial-gradient(110% 80% at 50% 35%,#1f9d5a,#0f6b3a 60%,#08401f);box-shadow:inset 0 0 50px #000a}
+.gtable.cards .small{color:#e9ffe9}
+.gtable.ludo .small{color:#ffe9cf}
+.lwrap{perspective:1000px;perspective-origin:50% 0;padding:4px 4px 10px}
+.lboard{transform:rotateX(24deg);transform-origin:50% 100%;border-radius:14px;overflow:visible;background:#fffaf0;border:8px solid #2b1608;box-shadow:0 0 0 2px #c99a5b,0 22px 28px rgb(0 0 0/.55),inset 0 0 12px rgb(0 0 0/.25)}
+.lc{border:.5px solid #d9cbb5;background:linear-gradient(145deg,#fffdf8,#f1e6d2);box-shadow:inset 0 -1px 0 rgb(0 0 0/.06)}
+.lc.p1{background:linear-gradient(145deg,#ff7a95,#e0284f)}
+.lc.p2{background:linear-gradient(145deg,#6aa8ff,#1f5ed8)}
+.lc.safe::after{content:'★';color:#f5b301;text-shadow:0 1px 0 #8a5d00;font-size:12px}
+.yard.p1{background:linear-gradient(145deg,#f0435f,#a50f2d);box-shadow:inset 0 0 0 3px rgb(255 255 255/.25)}
+.yard.p2{background:linear-gradient(145deg,#3a73f0,#143c9e);box-shadow:inset 0 0 0 3px rgb(255 255 255/.25)}
+.yard.n{background:linear-gradient(145deg,#e6dccb,#c8b99f)}
+.yard i{background:radial-gradient(circle at 40% 35%,#fff,#efe7da);border-radius:18%;box-shadow:inset 0 3px 8px rgb(0 0 0/.25)}
+.lctr{background:conic-gradient(from 45deg,#d8cdb9 0 90deg,#1f4fd0 90deg 180deg,#d8cdb9 180deg 270deg,#d81b4a 270deg);box-shadow:inset 0 0 10px rgb(0 0 0/.35)}
+.tok{width:6.2%;height:6.2%;border:0;box-shadow:0 3px 0 rgb(0 0 0/.35),0 6px 8px rgb(0 0 0/.35);transform:translate(-50%,-62%);transition:left .38s cubic-bezier(.3,1.4,.6,1),top .38s cubic-bezier(.3,1.4,.6,1)}
+.tok i{position:absolute;inset:16% 22% 44% 18%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,rgb(255 255 255/0) 70%);opacity:.9;pointer-events:none}
+.tok.p1{background:radial-gradient(circle at 35% 30%,#ff8aa3,#e11d48 45%,#7a0b25)}
+.tok.p2{background:radial-gradient(circle at 35% 30%,#8ab4ff,#2457d6 45%,#0f2a74)}
+.tok.can{animation:hop .7s ease-in-out infinite;z-index:3}
+@keyframes hop{50%{transform:translate(-50%,-90%);box-shadow:0 0 0 4px rgb(255 214 0/.9),0 14px 10px rgb(0 0 0/.25)}}
+.dice3{background:none;border:0;padding:6px;min-height:0;width:84px;height:84px;display:grid;place-items:center;border-radius:20px}
+.dice3.go{background:rgb(255 214 0/.18);box-shadow:0 0 0 3px #ffd600;animation:glow 1.2s ease-in-out infinite}.dice3:disabled{opacity:1;filter:none}
+@keyframes glow{50%{box-shadow:0 0 0 3px #ffd600,0 0 22px #ffd600}}
+.dscene{position:relative;width:52px;height:52px;perspective:300px;display:block}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(25deg) var(--rot);transition:transform .5s cubic-bezier(.2,1.3,.5,1)}
+.dice3.roll .cube{animation:roll3 .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes roll3{0%{transform:rotateX(0) rotateY(0) translateY(-6px)}60%{transform:rotateX(620deg) rotateY(480deg) translateY(-18px)}100%{transform:rotateX(-20deg) rotateY(25deg) var(--rot)}}
+.cube .f{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;gap:2px;border-radius:11px;background:radial-gradient(circle at 30% 25%,#fff,#efefef 60%,#d6d6d6);box-shadow:inset 0 0 6px rgb(0 0 0/.25)}
+.cube .f i{border-radius:50%}.cube .f i.p{background:radial-gradient(circle at 35% 30%,#555,#000);box-shadow:inset 0 1px 1px #0008}.cube .f1 i.p{background:radial-gradient(circle at 35% 30%,#ff5a7a,#b0002a);transform:scale(1.35)}
+.f1{transform:translateZ(26px)}.f6{transform:rotateY(180deg) translateZ(26px)}.f3{transform:rotateY(90deg) translateZ(26px)}.f4{transform:rotateY(-90deg) translateZ(26px)}.f2{transform:rotateX(90deg) translateZ(26px)}.f5{transform:rotateX(-90deg) translateZ(26px)}
+.dsh{position:absolute;left:8%;right:8%;bottom:-12px;height:10px;border-radius:50%;background:radial-gradient(#0007,transparent 70%)}
+.gtable .ctable{perspective:700px}
+.gtable .ucard{border-radius:12px;border:4px solid #fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 1px 0 #ccc,0 3px 0 #bbb,0 8px 14px rgb(0 0 0/.45);overflow:hidden}
+.gtable .ucard::before{content:'';position:absolute;inset:14% 6%;border-radius:50%;background:rgb(255 255 255/.9);transform:rotate(30deg)}
+.gtable .ucard em{position:relative;font-style:normal;font-size:1.25em;font-weight:900;-webkit-text-stroke:1px rgb(0 0 0/.25)}
+.gtable .ucard.c-r em{color:#d32f2f}.ucard.c-y em{color:#e0a000}.ucard.c-g em{color:#2e7d32}.ucard.c-b em{color:#1565c0}.ucard.c-w em{color:#222}
+.gtable .ucard.c-r{background:linear-gradient(145deg,#ff5252,#c62828)}.ucard.c-y{background:linear-gradient(145deg,#ffd54f,#f9a825)}.ucard.c-g{background:linear-gradient(145deg,#66bb6a,#2e7d32)}.ucard.c-b{background:linear-gradient(145deg,#42a5f5,#1565c0)}
+.gtable .ucard.c-w{background:conic-gradient(#e53935 0 25%,#fbc02d 0 50%,#43a047 0 75%,#1e88e5 0)}
+.gtable .ucard small{z-index:1;font-weight:800}.ucard small.br{top:auto;left:auto;bottom:2px;right:5px;transform:rotate(180deg)}
+.gtable .ucard.back{background:radial-gradient(circle at 50% 50%,#3b0a45,#1a0420);border-color:#fff}.ucard.back::before{background:linear-gradient(135deg,#ff4f9a,#9b3cff);transform:rotate(-30deg);inset:18% 10%}
+.gtable .ucard.back.big::after{content:'';position:absolute;inset:0;border-radius:8px;box-shadow:3px 3px 0 -1px #fff,5px 5px 0 -1px #ccc,6px 6px 0 -1px #fff,8px 8px 0 -1px #bbb}
+.gtable .ucard.back.big{color:#fff;font-weight:800;text-shadow:0 1px 3px #000}
+.gtable .ucard.top{transform:rotate(var(--t)) rotateX(8deg);animation:land .35s ease-out}
+.gtable @keyframes land{0%{transform:translateY(-40px) rotate(-25deg) scale(1.15);opacity:.4}100%{transform:rotate(var(--t)) rotateX(8deg)}}
+.gtable .hand{justify-content:center;padding:28px 18px 30px;gap:0;overflow-x:auto;overflow-y:visible}
+.gtable .hand .ucard{margin:0 -9px;transform:rotate(var(--r)) translateY(var(--y));transform-origin:50% 120%;transition:transform .2s}
+.gtable .hand .ucard.ok{transform:rotate(var(--r)) translateY(calc(var(--y) - 16px));box-shadow:0 0 0 3px #ffd600,0 12px 18px rgb(0 0 0/.5)}
+.gtable .hand .ucard:disabled{opacity:1;filter:brightness(.72) saturate(.8)}
+.gtable .opp{padding:6px 0 6px 18px}.opp .ucard{margin-left:-18px;transform:rotate(var(--r));transform-origin:50% -60%;width:34px;height:50px}
+.gtable button:disabled{opacity:1}.gtable .ucard.back.big:disabled{filter:brightness(.8)}
+.gtable.cards .cdot{width:34px!important;height:34px!important;border:3px solid #fff;box-shadow:0 3px 8px #0008}
 .fwl{display:block;font-size:11px;font-style:italic;opacity:.7;margin-bottom:2px}
 mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .srchtop #srchn{margin:0 4px;white-space:nowrap}.srchtop input{flex:1;border:0;background:rgb(255 255 255/.18);color:inherit;border-radius:18px;padding:8px 12px;min-width:0}
@@ -1508,18 +1561,21 @@ async function lroll(){let g=GM[S.gid];if(!g||g.turn!==uid||g.state.phase!=='rol
  const mv=[0,1,2,3].filter(i=>lcan(g.state,uid,i,data.dice));
  if(!mv.length)setTimeout(()=>{const st=JSON.parse(JSON.stringify(GM[g.id].state));st.phase='roll';st.sixes=0;st.last=`Rolled ${data.dice}, no move possible.`;gSubmit(GM[g.id],{st,next:gOther(g),winner:null})},1100);
  else if(mv.length===1||new Set(mv.map(i=>g.state.pos[uid][i])).size===1)setTimeout(()=>{const G2=GM[g.id];if(G2.state.phase==='move'&&G2.turn===uid)gSubmit(G2,lmove(G2,uid,mv[0]))},800)}
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const DROT={1:'rotateX(0deg) rotateY(0deg)',6:'rotateY(180deg)',3:'rotateY(-90deg)',4:'rotateY(90deg)',2:'rotateX(-90deg)',5:'rotateX(90deg)'};
+function dice3(v){return `<span class="dscene"><span class="cube" style="--rot:${DROT[v]}">${[1,6,3,4,2,5].map(n=>`<span class="f f${n}">${[1,2,3,4,5,6,7,8,9].map(k=>`<i${PIPS[n].includes(k)?' class="p"':''}></i>`).join('')}</span>`).join('')}</span><span class="dsh"></span></span>`}
 function vLudo(g){const st=g.state,mine=g.turn===uid&&g.status==='playing',d=st.dice,seen={};let toks='';
  for(const u of [g.p1,g.p2])(st.pos[u]||[]).forEach((s,i)=>{let [r,c]=lcell(g,u,s,i);const k=r+','+c;seen[k]=(seen[k]||0)+1;if(s>=0&&s<56&&seen[k]>1){r+=.18*(seen[k]-1);c+=.18*(seen[k]-1)}
-  const can=mine&&st.phase==='move'&&u===uid&&lcan(st,u,i,d);toks+=`<button class="tok ${u===g.p1?'p1':'p2'} ${can?'can':''}" ${can?`data-tok="${i}"`:'disabled'} style="left:${c/15*100}%;top:${r/15*100}%" aria-label="token ${i+1}"></button>`});
+  const can=mine&&st.phase==='move'&&u===uid&&lcan(st,u,i,d);toks+=`<button class="tok ${u===g.p1?'p1':'p2'} ${can?'can':''}" ${can?`data-tok="${i}"`:'disabled'} style="left:${c/15*100}%;top:${r/15*100}%" aria-label="token ${i+1}"><i></i></button>`});
  const home=u=>(st.pos[u]||[]).filter(s=>s===56).length;
- return `<div class="lboard">${LBOARD}${toks}</div>
-  <div class="gbar" style="margin-top:8px"><span class="small">🏁 You ${home(uid)}/4 · Them ${home(gOther(g))}/4</span><button class="dice ${S.rolled&&Date.now()-S.rolled<700?'roll':''}" data-a="lroll" ${mine&&st.phase==='roll'?'':'disabled'} aria-label="Roll dice">${d?'⚀⚁⚂⚃⚄⚅'[d-1]:'🎲'}</button><span class="small" style="max-width:30%">${mine?(st.phase==='roll'?'Tap the dice!':'Tap a glowing token'):''}</span></div>`}
+ return `<div class="lwrap"><div class="lboard">${LBOARD}${toks}</div></div>
+  <div class="gbar" style="margin-top:8px"><span class="small">🏁 You ${home(uid)}/4 · Them ${home(gOther(g))}/4</span><button class="dice3 ${S.rolled&&Date.now()-S.rolled<700?'roll':''} ${mine&&st.phase==='roll'?'go':''}" data-a="lroll" ${mine&&st.phase==='roll'?'':'disabled'} aria-label="${d?'Dice shows '+d+'. ':''}Roll dice">${dice3(d||5)}</button><span class="small" style="max-width:30%">${mine?(st.phase==='roll'?'Tap the dice!':'Tap a glowing token'):''}</span></div>`}
 function vCards(g){const st=g.state,o=gOther(g),u=LIVE[o]||{nick:'Friend'},mine=g.turn===uid&&g.status==='playing',hand=(st.hands||{})[uid]||[],oh=((st.hands||{})[o]||[]).length;
- return `<div class="opp">${Array.from({length:Math.min(oh,14)},()=>'<div class="ucard back"></div>').join('')}</div><div class="small" style="text-align:center">${esc(u.nick)} has ${oh} card${oh===1?'':'s'}</div>
-  <div class="ctable"><button class="ucard back big" data-a="cdraw" ${mine&&!st.drew?'':'disabled'} aria-label="Draw a card">Draw<br>${(st.deck||[]).length}</button><div class="ucard big c-${ccol(st.top)}">${clab(st.top)}</div><div style="display:grid;justify-items:center;gap:4px"><span class="small">Colour</span><i class="cdot" style="width:32px;height:32px;background:${CHEX[st.color]}"></i></div></div>
+ return `<div class="opp">${Array.from({length:Math.min(oh,14)},(_,i)=>`<div class="ucard back" style="--r:${((i-(Math.min(oh,14)-1)/2)*-4).toFixed(1)}deg"></div>`).join('')}</div><div class="small" style="text-align:center">${esc(u.nick)} has ${oh} card${oh===1?'':'s'}</div>
+  <div class="ctable"><button class="ucard back big" data-a="cdraw" ${mine&&!st.drew?'':'disabled'} aria-label="Draw a card">Draw<br>${(st.deck||[]).length}</button><div class="ucard big top c-${ccol(st.top)}" style="--t:${([...String(st.top)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%13)-6}deg"><small>${clab(st.top)}</small><em>${clab(st.top)}</em><small class="br">${clab(st.top)}</small></div><div style="display:grid;justify-items:center;gap:4px"><span class="small">Colour</span><i class="cdot" style="width:32px;height:32px;background:${CHEX[st.color]}"></i></div></div>
   ${mine&&st.drew?'<button class="ghost sm" data-a="cpass" style="display:block;margin:0 auto">Pass ⏭</button>':''}
   <div class="small" style="text-align:center">${mine?(st.drew?'Play the card you drew, or pass':'Play a glowing card, or draw one'):''}</div>
-  <div class="hand">${hand.map((c,i)=>{const ok=mine&&cplayable(st,c);return `<button class="ucard c-${ccol(c)} ${ok?'ok':''}" ${ok?`data-card="${i}"`:'disabled'}><small>${clab(c)}</small>${clab(c)}</button>`}).join('')}</div>`}
+  <div class="hand">${hand.map((c,i)=>{const ok=mine&&cplayable(st,c),n=hand.length,r=n>1?(i-(n-1)/2)*Math.min(5,40/n):0;return `<button class="ucard c-${ccol(c)} ${ok?'ok':''}" style="--r:${r.toFixed(1)}deg;--y:${(Math.abs(r)*1.2).toFixed(1)}px;z-index:${i+1}" ${ok?`data-card="${i}"`:'disabled'}><small>${clab(c)}</small><em>${clab(c)}</em><small class="br">${clab(c)}</small></button>`}).join('')}</div>`}
 function vLGame(){const g=GM[S.gid];if(!g)return '<div class="card"><div class="empty">Loading game…</div></div>';
  const o=gOther(g),u=LIVE[o]||{nick:'Friend',av:'🙂'},mine=g.turn===uid&&g.status==='playing',st=g.state||{};
  const dot=x=>g.kind==='ludo'?`<i class="cdot" style="background:${x===g.p1?'#be123c':'#1e40af'};width:14px;height:14px"></i>`:'';
@@ -1527,7 +1583,7 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="card"><div class="
  const ms=(LMSG[o]||[]).filter(m=>!HID.has(String(m[2]))&&m[4]!=='game').slice(-6);
  return `<div class="card" style="padding:10px 12px;gap:6px"><div class="gbar"><span class="gplayer ${g.turn===uid&&g.status==='playing'?'on':''}">${dot(uid)}${esc(ME.av)} You</span><b style="font-size:14px">${g.kind==='ludo'?'🎲 Ludo':'🃏 Crazy Cards'}</b><span class="gplayer ${g.turn===o&&g.status==='playing'?'on':''}" translate="no">${dot(o)}${esc(okAv(u.av))} ${esc(u.nick)}</span></div>
   <div style="text-align:center;font-weight:700">${status}</div>${st.last?`<div class="small" style="text-align:center">${esc(st.last)}</div>`:''}</div>
- <div class="card" style="padding:10px">${g.kind==='ludo'?vLudo(g):vCards(g)}</div>
+ <div class="card gtable ${g.kind}">${g.kind==='ludo'?vLudo(g):vCards(g)}</div>
  ${g.bot?`<div class="card" style="gap:8px">${g.status==='done'?`<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>`:''}<div class="botnote">🤖 You are playing with the computer. It's fun practice! Real people are more fun: <button class="linkb" data-a="invite">invite a friend</button> or try <button class="linkb" data-a="random">🎲 Random chat</button>.</div>${g.status==='playing'?'<button class="ghost sm" data-a="gquit" style="justify-self:center;color:var(--red)">Leave game</button>':''}</div>`:`<div class="card" style="gap:8px">${g.status==='done'?`<div class="acts"><button class="ghost" data-a="gleave">Back</button><button class="btn" data-newg="${g.kind}">🔁 Rematch</button></div>`:''}
   <div class="small">💬 Chat with ${esc(u.nick)}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>'}</div>
   <div class="reacts">${['😂','😍','😮','🔥','👏','😜'].map(e=>`<button data-qs="${e}">${e}</button>`).join('')}</div>
@@ -1979,7 +2035,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-0938';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-0954';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
