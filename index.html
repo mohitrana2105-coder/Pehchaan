@@ -56,6 +56,17 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 .ghost{border:1px solid var(--line);padding:6px 14px;color:var(--gr);font-weight:600}
 .sm{width:auto;min-width:0;font-size:13px;padding:4px 14px;min-height:32px}
 .row{display:flex;flex-wrap:wrap;gap:6px}
+.m.ph{padding:4px;max-width:78%}.pbox{display:block;position:relative;padding:0;border:0;background:#0001;border-radius:12px;overflow:hidden;min-width:200px;min-height:140px;width:100%}
+.pbox img{display:block;width:100%;max-height:340px;object-fit:cover}.pbox.blur img{filter:blur(22px) brightness(.85);transform:scale(1.1)}
+.ptap{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 6px #000a}
+.pload{display:grid;place-items:center;height:140px;font-size:13px;opacity:.7}.pcap{padding:6px 6px 0;white-space:pre-wrap;word-break:break-word}
+.ppre{width:100%;max-height:44vh;object-fit:contain;border-radius:14px;background:#0001}
+.onceb{width:100%;background:var(--bg2);border:0;border-radius:14px;padding:10px 12px;text-align:left}
+.tgl{width:46px;height:26px;border-radius:13px;background:#ccc;position:relative;flex:none}.tgl::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tgl.on{background:var(--ac)}.tgl.on::after{left:23px}
+#lbox{position:fixed;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}#lbox[hidden]{display:none}
+#lbox img{max-width:100%;max-height:82vh;object-fit:contain}.lbt{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px;padding-top:max(14px,env(safe-area-inset-top));color:#fff}
+.lbt button,.lbt a{background:#fff2;color:#fff;border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:20px;text-decoration:none}.lbt span{font-size:13px;opacity:.85}
+.lcap{position:absolute;bottom:0;left:0;right:0;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));color:#fff;background:linear-gradient(transparent,#000c);text-align:center}
 .fwl{display:block;font-size:11px;font-style:italic;opacity:.7;margin-bottom:2px}
 mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .srchtop #srchn{margin:0 4px;white-space:nowrap}.srchtop input{flex:1;border:0;background:rgb(255 255 255/.18);color:inherit;border-radius:18px;padding:8px 12px;min-width:0}
@@ -599,7 +610,7 @@ const PACKS={love:{name:'Love',icon:'💕',cost:0,items:[['l1','😘','Kiss kiss
  romance:{name:'Romance',icon:'💍',cost:100,items:[['r1','💍','Marry me?'],['r2','🌙','Good night'],['r3','☀️','Good morning'],['r4','💌','Love letter'],['r5','🧸','Cuddle?'],['r6','🥺','Talk to me']]},
  hot:{name:'Spicy',icon:'🔥',cost:150,items:[['h1','🔥','Hot stuff'],['h2','🥵','Too hot!'],['h3','😈','Trouble'],['h4','🌶️','Spicy!'],['h5','💃','Dance with me'],['h6','🤤',"Can't stop staring"]]}};
 const stkById=id=>{for(const [k,p] of Object.entries(PACKS)){const x=p.items.find(i=>i[0]===id);if(x)return [k,...x]}return null};
-const msgLabel=(kind,body)=>{body=String(body||'');if(kind==='game')return body.startsWith('ludo')?'🎲 Ludo challenge':'🃏 Card game challenge';if(kind==='voice')return '🎙️ Voice note';if(kind==='vanish')return '👻 Disappearing message';if(kind==='vanished')return '👻 Opened';if(kind==='gift')return '🎁 '+body;if(kind==='sticker'){const x=stkById(body);return (x?x[2]+' ':'')+'Sticker'}return body};
+const msgLabel=(kind,body)=>{body=String(body||'');if(kind==='game')return body.startsWith('ludo')?'🎲 Ludo challenge':'🃏 Card game challenge';if(kind==='voice')return '🎙️ Voice note';if(kind==='photo')return '📷 '+(body&&body!=='📷 Photo'?body:'Photo');if(kind==='photo1')return '👻 View-once photo';if(kind==='photo1d')return '👻 Photo opened';if(kind==='vanish')return '👻 Disappearing message';if(kind==='vanished')return '👻 Opened';if(kind==='gift')return '🎁 '+body;if(kind==='sticker'){const x=stkById(body);return (x?x[2]+' ':'')+'Sticker'}return body};
 const PTS={points:0,today:0,cap:100,day:null,last_spin:null},OWN=new Set();
 const utcToday=()=>new Date().toISOString().slice(0,10);
 const spunToday=()=>PTS.last_spin===utcToday();
@@ -807,6 +818,33 @@ async function sendNudge(o,b){if(b)b.disabled=true;const r=await sb.rpc('send_nu
   if(r.error.message==='already_today'||r.error.message==='still_active'){NUDGED[o]=Date.now();ls.set('pehchaan.nudged',NUDGED)}toast(msg||'Could not send: '+r.error.message);render();return}
  NUDGED[o]=Date.now();ls.set('pehchaan.nudged',NUDGED);heartBurst(innerWidth/2,innerHeight/2,'💕');toast('💭 Miss you sent to '+((LIVE[o]||{}).nick||'your friend')+' 💕');sync(true);render()}
 let PINS=ls.get('pehchaan.pins')||[],SRH=[];
+const PURL={},SEENPIC=new Set(ls.get('pehchaan.seenpic')||[]);let PIC=null;
+async function loadPic(path){if(!path||PURL[path]!==undefined)return;PURL[path]='loading';const {data,error}=await sb.storage.from('chatpics').createSignedUrl(path,3600);
+ PURL[path]=!error&&data&&/^(https:|data:image\/)/.test(data.signedUrl)?data.signedUrl:null;render()}
+function picInput(){let i=$('picin');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='picin';i.hidden=true;document.body.append(i);i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.value='';if(f)picPrep(f)})}return i}
+async function picPrep(f){if(!/^image\//.test(f.type||'image/')){toast('Please choose a photo');return}if(f.size>25e6){toast('This photo is too big');return}
+ try{let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){bm=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)})}
+  const W0=bm.width,H0=bm.height,k=Math.min(1,1280/Math.max(W0,H0)),W=Math.round(W0*k),H=Math.round(H0*k),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(bm,0,0,W,H);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!blob)throw new Error('encode');PIC={blob,url:URL.createObjectURL(blob),once:false,busy:false,o:S.lp};picSheet()}
+ catch(e){toast('Could not open this photo')}}
+function picSheet(){const u=LIVE[PIC.o]||{};modal(`<h2>📷 Send photo</h2><span class="small">To <b translate="no">${esc(u.nick||'friend')}</b></span><img class="ppre" src="${esc(PIC.url)}" alt="Preview">
+ <input id="pcap" maxlength="300" placeholder="Add a caption… (optional)" value="${esc(PIC.cap||'')}">
+ <button class="sw onceb" data-m="ponce"><span><b>👻 View once</b><br><span class="small">They can open it one time only, then it is deleted</span></span><span class="tgl ${PIC.once?'on':''}"></span></button>
+ <span class="small">🔒 Only you and ${esc(u.nick||'them')} can see this photo. Location info is removed.</span>
+ <div class="acts"><button class="ghost" data-m="pcancel">Cancel</button><button class="btn" data-m="psend" ${PIC.busy?'disabled':''}>${PIC.busy?'Sending…':'Send '+(PIC.once?'👻':'📷')}</button></div>`,'bot')}
+async function picSend(){if(!PIC||PIC.busy)return;PIC.cap=(($('pcap')||{}).value||'').trim().slice(0,300);PIC.busy=true;picSheet();const P=PIC,path=uid+'/'+P.o+'/'+Date.now()+'.jpg';
+ const up=await sb.storage.from('chatpics').upload(path,P.blob,{contentType:'image/jpeg'});
+ if(up.error){P.busy=false;picSheet();toast('Could not upload: '+up.error.message);return}
+ PURL[path]=P.url;PIC=null;closeModal();try{await sendMsg(P.o,P.once?'👻 View-once photo':(P.cap||'📷 Photo'),P.once?'photo1':'photo',path)}catch(e){toast('Could not send: '+e.message)}}
+function lbox(url,opts){let el=$('lbox');if(!el){el=document.createElement('div');el.id='lbox';document.body.append(el);el.addEventListener('click',e=>{if(e.target.closest('[data-lx]')||e.target===el)lboxClose()})}
+ el.innerHTML=`<div class="lbt"><button data-lx aria-label="Close">✕</button>${opts&&opts.once?'<span>👻 View once · closes for ever</span>':`<a href="${esc(url)}" download="pehchaan-photo.jpg" target="_blank" rel="noopener" aria-label="Save photo">⬇️</a>`}</div><img src="${esc(url)}" alt="Photo">${opts&&opts.cap?`<div class="lcap">${esc(opts.cap)}</div>`:''}`;el.hidden=false;el._done=opts&&opts.done}
+function lboxClose(){const el=$('lbox');if(!el)return;el.hidden=true;el.innerHTML='';const d=el._done;el._done=null;if(d)d()}
+async function openPic(id){const m=(LMSG[S.lp]||[]).find(x=>String(x[2])===String(id));if(!m)return;if(!SEENPIC.has(String(id))&&m[0]==='a'){SEENPIC.add(String(id));ls.set('pehchaan.seenpic',[...SEENPIC].slice(-500));render()}
+ const u=PURL[m[5]];if(!u||u==='loading'){toast('Photo is still loading…');return}lbox(u,{cap:m[1]!=='📷 Photo'?m[1]:''})}
+async function openOnce(id,b){const m=(LMSG[S.lp]||[]).find(x=>String(x[2])===String(id));if(!m||m[4]!=='photo1'||!m[5])return;if(b)b.disabled=true;const path=m[5];
+ const {data,error}=await sb.storage.from('chatpics').createSignedUrl(path,120);if(error||!data){if(b)b.disabled=false;toast('Photo not available');return}
+ await sb.rpc('open_view_once',{p_id:+id});m[4]='photo1d';m[5]=null;if(pairCh)pairCh.send({type:'broadcast',event:'p1seen',payload:{from:uid,id:+id}}).catch(()=>{});
+ lbox(data.signedUrl,{once:true,done:()=>{sb.storage.from('chatpics').remove([path]);render()}})}
 function isPin(k){return PINS.includes(k)}
 function togglePin(k){if(isPin(k))PINS=PINS.filter(x=>x!==k);else{if(PINS.length>=3){toast('You can pin up to 3 chats');return}PINS=[k,...PINS]}ls.set('pehchaan.pins',PINS);toast(isPin(k)?'📌 Chat pinned':'Chat unpinned');render()}
 function hiLite(html,q,id){q=String(q||'').trim();if(!q)return html;const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');let hit=false;const out=html.replace(new RegExp(e,'gi'),x=>{hit=true;return `<mark>${x}</mark>`});return out}
@@ -989,6 +1027,11 @@ function msgHtml(m,sel){const [side,body,id,seen,kind,path,at,rto,edt,fwd]=m,r=R
  const fwh=fwd?'<span class="fwl">↪️ Forwarded</span>':'';const meta=`<span class="mt">${edt?'edited · ':''}${at?hm(at):''}${side==='b'&&kind!=='deleted'?sv(seen?'dcheck':'check',seen?'seen':''):''}</span>`,da=`data-mid="${esc(id)}"`;
  if(kind==='deleted')return `<div class="m ${side} del${sc}" ${da}>${sv('block','bl')}${side==='b'?'You deleted this message':'This message was deleted'}${meta}</div>`;
  if(kind==='gift')return `<div class="m g ${side}${sc}" ${da}>🎁 ${esc(body)}${meta}${rxh}</div>`;
+ if(kind==='photo'){const u=PURL[path],seen=side==='b'||SEENPIC.has(String(id)),cap=body&&body!=='📷 Photo'?`<div class="pcap">${esc(body)}</div>`:'';if(path&&u===undefined)loadPic(path);
+  return `<div class="m ${side} ph${sc}" ${da}>${fwh}${qh}<button class="pbox${seen?'':' blur'}" data-pview="${esc(id)}" aria-label="Open photo">${u&&u!=='loading'?`<img src="${esc(u)}" alt="Photo" loading="lazy">`:`<span class="pload">${u===null?'Photo not available':'📷 Loading…'}</span>`}${seen?'':'<span class="ptap">👁️ Tap to view</span>'}</button>${cap}${meta}${rxh}</div>`}
+ if(kind==='photo1'||kind==='photo1d'){if(side==='b')return `<div class="m b vm${sc}" ${da}>👻 <i>${kind==='photo1'?'View-once photo · not opened yet':'View-once photo · opened'}</i>${meta}</div>`;
+  if(kind==='photo1')return `<div class="m a vm${sc}" ${da}><button class="vopen" data-p1="${esc(id)}">👻 <b>Photo · view once</b><span>Opens one time only</span></button>${meta}</div>`;
+  return `<div class="m a vm del${sc}" ${da}>👻 <i>Photo opened</i>${meta}</div>`}
  if(kind==='vanish'||kind==='vanished'){const live=VBODY[id]&&VOPEN[id]>Date.now();
   if(live)return `<div class="m ${side} vm${sc}" ${da}><span class="vct">👻 ${Math.max(1,Math.ceil((VOPEN[id]-Date.now())/1000))}s</span>${esc(VBODY[id])}${meta}</div>`;
   if(side==='b')return `<div class="m b vm${sc}" ${da}>👻 <i>${kind==='vanish'?'Disappearing message · not opened yet':'Opened · gone forever'}</i>${meta}</div>`;
@@ -1072,7 +1115,7 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  if(ty)body+='<div class="m a typingb"><i></i><i></i><i></i></div>';
  const bar=!fr?`<div class="pbox" style="margin:8px"><b>You are no longer connected</b><span class="small">You can't message ${esc(u.nick)} now.</span><button class="ghost" data-a="back">Back</button></div>`:
   REC&&REC.kind==='note'?`<div class="ch-bar"><div class="rec"><i></i>${REC.sec}s<span style="flex:1"></span><button type="button" class="ib" data-a="reccancel" aria-label="Cancel recording">${sv('trash')}</button></div><button type="button" class="go" data-a="recstop" aria-label="Send voice note">${sv('send')}</button></div>`:
-  (isNight()?`<div class="qchips">${NIGHTQ.map(q=>`<button class="chip" data-qs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="chip" data-a="recnote">🎙️ Goodnight voice note</button></div>`:'')+(S.reply&&(LMSG[o]||[]).some(x=>x[2]===S.reply)?(()=>{const q=(LMSG[o]||[]).find(x=>x[2]===S.reply);return `<div class="replyprev"><span><b>Replying to ${q[0]==='b'?'yourself':esc(u.nick)}</b>${esc(msgLabel(q[4],q[1]).slice(0,80))}</span><button class="ib" data-a="rcancel" aria-label="Cancel reply">✕</button></div>`})():'')+`${S.edit?`<div class="replyprev"><span><b>✏️ Editing message</b>${esc(((LMSG[o]||[]).find(x=>x[2]===S.edit)||[])[1]||'').slice(0,80)}</span><button class="ib" data-a="editx" aria-label="Cancel edit">✕</button></div>`:''}${canNudge(o)&&!sel.size?`<div class="missbar"><span>💭 ${esc(u.nick)} hasn't been here for ${awayDays(o)} days</span><button class="btn sm" data-nudge="${esc(o)}">Miss you 💕</button></div>`:''}${SCHED.filter(x=>x.receiver_id===o).length?`<button class="schedbar" data-a="sched">⏰ ${SCHED.filter(x=>x.receiver_id===o).length} scheduled · tap to see</button>`:''}<form class="ch-bar${S.vanish?' vanish':''}" id="csend"><div class="inp"><button type="button" class="ib" data-a="stk" aria-label="Stickers">${sv('mood')}</button><input id="cmsg" placeholder="${S.vanish?'👻 Disappearing message…':chatTheme(o)==='classic'?'Message':'Type something sweet…'}" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib ghostb${S.vanish?' on':''}" data-a="vtog" aria-label="Disappearing message" aria-pressed="${S.vanish?'true':'false'}">👻</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
+  (isNight()?`<div class="qchips">${NIGHTQ.map(q=>`<button class="chip" data-qs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="chip" data-a="recnote">🎙️ Goodnight voice note</button></div>`:'')+(S.reply&&(LMSG[o]||[]).some(x=>x[2]===S.reply)?(()=>{const q=(LMSG[o]||[]).find(x=>x[2]===S.reply);return `<div class="replyprev"><span><b>Replying to ${q[0]==='b'?'yourself':esc(u.nick)}</b>${esc(msgLabel(q[4],q[1]).slice(0,80))}</span><button class="ib" data-a="rcancel" aria-label="Cancel reply">✕</button></div>`})():'')+`${S.edit?`<div class="replyprev"><span><b>✏️ Editing message</b>${esc(((LMSG[o]||[]).find(x=>x[2]===S.edit)||[])[1]||'').slice(0,80)}</span><button class="ib" data-a="editx" aria-label="Cancel edit">✕</button></div>`:''}${canNudge(o)&&!sel.size?`<div class="missbar"><span>💭 ${esc(u.nick)} hasn't been here for ${awayDays(o)} days</span><button class="btn sm" data-nudge="${esc(o)}">Miss you 💕</button></div>`:''}${SCHED.filter(x=>x.receiver_id===o).length?`<button class="schedbar" data-a="sched">⏰ ${SCHED.filter(x=>x.receiver_id===o).length} scheduled · tap to see</button>`:''}<form class="ch-bar${S.vanish?' vanish':''}" id="csend"><div class="inp"><button type="button" class="ib" data-a="stk" aria-label="Stickers">${sv('mood')}</button><input id="cmsg" placeholder="${S.vanish?'👻 Disappearing message…':chatTheme(o)==='classic'?'Message':'Type something sweet…'}" maxlength="1000" autocomplete="off" enterkeyhint="send"><button type="button" class="ib" data-a="pic" aria-label="Send a photo">📷</button><button type="button" class="ib ghostb${S.vanish?' on':''}" data-a="vtog" aria-label="Disappearing message" aria-pressed="${S.vanish?'true':'false'}">👻</button></div><button type="button" class="go micb" data-a="recnote" aria-label="Record voice note">${sv('mic')}</button><button class="go sendb" aria-label="Send">${sv('send')}</button></form>`;
  const rb=S.rand===o&&!sel.size?`<div class="randbar"><span>🎲 Random chat with a stranger. Be nice!</span><button data-a="rnext">Next ⏭</button></div>`:'';
  const rxb=one&&one[4]!=='deleted'?`<div class="rxbar">${RXE.map(e=>`<button data-rx="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`:'';
  const stop=S.srch!=null&&!sel.size?`<div class="ch-top srchtop"><button class="ib" data-a="srchx" aria-label="Close search">${sv('back')}</button><input id="chsearch" placeholder="Search this chat" value="${esc(S.srch)}" autocomplete="off"><span class="small" id="srchn">${S.srch?(SRH.length?(SRH.length-S.sIdx)+'/'+SRH.length:'0'):''}</span><button class="ib" data-a="srchup" aria-label="Older">▲</button><button class="ib" data-a="srchdn" aria-label="Newer">▼</button></div>`:'';
@@ -1209,8 +1252,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(true)
 async function markSeen(o){await sb.from('messages').update({seen_at:new Date().toISOString()}).eq('sender_id',o).eq('receiver_id',uid).is('seen_at',null)}
 function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)return;
  pairCh=sb.channel('pair-'+[uid,o].sort().join('-'));
+ pairCh.on('broadcast',{event:'p1seen'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='b')r[4]='photo1d'});render()});
  pairCh.on('broadcast',{event:'vseen'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='b'){r[4]='vanished';r[1]=''}});render()});
- pairCh.on('broadcast',{event:'msg'},m=>{const x=m.payload||{};if(x.from!==o)return;gotMsg({id:x.id,sender_id:o,receiver_id:uid,body:String(x.body||'').slice(0,1000),kind:['voice','vanish'].includes(x.kind)?x.kind:'text',media_path:x.media_path||null,reply_to:+x.reply_to||null,forwarded:!!x.fw,created_at:new Date().toISOString()})})
+ pairCh.on('broadcast',{event:'msg'},m=>{const x=m.payload||{};if(x.from!==o)return;gotMsg({id:x.id,sender_id:o,receiver_id:uid,body:String(x.body||'').slice(0,1000),kind:['voice','vanish','photo','photo1'].includes(x.kind)?x.kind:'text',media_path:x.media_path||null,reply_to:+x.reply_to||null,forwarded:!!x.fw,created_at:new Date().toISOString()})})
  pairCh.on('broadcast',{event:'edit'},m=>{const x=m.payload||{};if(x.from!==o)return;(LMSG[o]||[]).forEach(r=>{if(+r[2]===+x.id&&r[0]==='a'&&r[4]==='text'){r[1]=String(x.body||'').slice(0,1000);r[8]=new Date().toISOString()}});render()})
   .on('broadcast',{event:'ping'},m=>{if((m.payload||{}).from===o)sync(true)})
   .on('broadcast',{event:'react'},m=>{const x=m.payload||{};if(x.from!==o||!x.id)return;RX[x.id]=Object.assign({},RX[x.id]);if(x.emoji&&RXE.includes(x.emoji)){RX[x.id].them=x.emoji}else delete RX[x.id].them;render()})
@@ -1236,7 +1280,7 @@ async function unfriend(o){const id=REQ[o];if(id){const {error}=await sb.from('f
  toast(`👋 ${(LIVE[o]||{}).nick||'Friend'} removed`);render();sync(true)}
 function selToggle(id){id=String(id);S.sel.has(id)?S.sel.delete(id):S.sel.add(id);render()}
 function delForMe(ids){ids.forEach(i=>HID.add(String(i)));ls.set('pehchaan.hid',[...HID].slice(-3000));S.sel=new Set();toast(ids.length>1?ids.length+' messages deleted':'Message deleted');render();sync(true)}
-async function delForAll(ids){const o=S.lp,L=LMSG[o]||[];S.sel=new Set();render();let bad=0;const done=[];
+async function delForAll(ids){const o=S.lp,L=LMSG[o]||[];{const pp=L.filter(m=>ids.map(String).includes(String(m[2]))&&m[0]==='b'&&/^photo/.test(m[4])&&m[5]).map(m=>m[5]);if(pp.length)sb.storage.from('chatpics').remove(pp)}S.sel=new Set();render();let bad=0;const done=[];
  for(const id of ids){const m=L.find(x=>String(x[2])===String(id));if(!m||m[0]!=='b')continue;const {error}=await sb.rpc('delete_message',{p_id:+id});if(error){bad++;continue}
   if(m[5])sb.storage.from('voice').remove([m[5]]).catch(()=>{});m[1]='';m[4]='deleted';m[5]=null;done.push(+id)}
  if(done.length&&pairCh)pairCh.send({type:'broadcast',event:'del',payload:{from:uid,ids:done}}).catch(()=>{});
@@ -1629,6 +1673,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.pgen){ME.gender=d.pgen;render();return}
  if(d.grp){if(rowFired&&b.classList.contains('crow')){rowFired=false;return}openGroup(d.grp);return}
  if(d.like){likeToggle(d.like,b);return}
+ if(d.pview){if(S.sel.size)return;openPic(d.pview);return}
+ if(d.p1){if(S.sel.size)return;openOnce(d.p1,b);return}
  if(d.nudge){sendNudge(d.nudge,b);return}
  if(d.vopen){openVanish(d.vopen,b);return}
  if(d.vok){b.disabled=true;vReview(d.vok,true);return}
@@ -1667,6 +1713,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='nearby'){S.view='nearby';NEAR.on=null;NEAR.list=null;render();window.scrollTo(0,0);return}
  if(a==='world'){S.view='world';WORLD.counts=null;WORLD.list={};render();window.scrollTo(0,0);return}
  if(a==='nearon'||a==='nearref'){nearOn();return}
+ if(a==='pic'){picInput().click();return}
  if(a==='editm'){const id=+[...S.sel][0];S.sel=new Set();S.edit=id;S.reply=null;render();setTimeout(()=>{const x=$('cmsg'),m=(LMSG[S.lp]||[]).find(y=>y[2]===id);if(x&&m){x.value=m[1];x.closest('form').classList.add('has');x.focus()}},30);return}
  if(a==='editx'){S.edit=null;const x=$('cmsg');if(x){x.value='';x.closest('form').classList.remove('has')}render();return}
  if(a==='fwd'){fwdSheet();return}
@@ -1742,6 +1789,9 @@ $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal()
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
  if(m==='newgroup2'){ddClose();S.gsel=null;S.gnm='';S.gem='👥';newGroupSheet();return}
+ if(m==='ponce'){PIC.cap=($('pcap')||{}).value||'';PIC.once=!PIC.once;picSheet();return}
+ if(m==='pcancel'){PIC=null;closeModal();return}
+ if(m==='psend'){picSend();return}
  if(m==='sched'){ddClose();openSched();return}
  if(m==='srch'){ddClose();S.srch='';SRH=[];render();setTimeout(()=>{const i=$('chsearch');i&&i.focus()},30);return}
  if(m&&m.startsWith('fwu:')){fwdTo('u',m.slice(4));return}
@@ -1831,7 +1881,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.20-2256';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-0714';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
