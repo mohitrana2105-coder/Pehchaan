@@ -251,13 +251,24 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .sec{font-size:14px;font-weight:600;color:var(--gr)}
 .stkc{width:120px;height:120px;border-radius:24px;display:grid;place-items:center;align-content:center;gap:4px;color:#fff;padding:6px;min-height:0;text-align:center}
 .stkc b{font-size:52px;line-height:1}.stkc span{font-size:13px;font-weight:700;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+.s-laugh{background:linear-gradient(135deg,#ffd166,#ff9f1c)}
+.s-greet{background:linear-gradient(135deg,#7bdff2,#4d96ff)}
+.s-cute{background:linear-gradient(135deg,#b8f2e6,#5ec2b7)}
+.s-mood{background:linear-gradient(135deg,#a0c4ff,#7b6cf6)}
+.s-desi{background:linear-gradient(135deg,#ff9933,#e94e77)}
+.s-pt{background:linear-gradient(135deg,#ff4d4d,#1a1a1a)}
+.s-party{background:linear-gradient(135deg,#f72585,#7209b7)}
+.s-food{background:linear-gradient(135deg,#ffb703,#fb5607)}
+.m.stk .stkc b{animation:stkpop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stkpop{0%{transform:scale(.3) rotate(-15deg)}100%{transform:none}}
+#mod .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:52vh;overflow:auto}#mod .sgrid .stkc b{font-size:34px}#mod .sgrid .stkc span{font-size:11px;line-height:1.1}
 .s-love{background:linear-gradient(135deg,#ff8fab,#ff4d6d)}.s-flirty{background:linear-gradient(135deg,#c77dff,#ff6fb5)}.s-romance{background:linear-gradient(135deg,#ffafcc,#b388eb)}.s-hot{background:linear-gradient(135deg,#ff9e00,#e5243b)}
 .m.stk{background:none!important;box-shadow:none;padding:0}.m.stk .mt{float:none;display:flex;justify-content:flex-end;margin:3px 4px 0}
 .m.stk.sel .stkc{outline:3px solid var(--ac);outline-offset:2px}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sgrid .stkc{width:100%;height:auto;aspect-ratio:1}.sgrid .stkc b{font-size:40px}
 .sgrid.locked .stkc{filter:grayscale(.5);opacity:.55}
 .stkc.mini{width:46px;height:46px;border-radius:14px;padding:0}.stkc.mini b{font-size:26px}
-.stabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.stabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.stabs .chip{flex:none;white-space:nowrap}
 .games3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gtile{background:var(--bg2);border-radius:16px;padding:12px 4px;display:grid;justify-items:center;gap:2px;font-weight:600;font-size:14px;text-align:center;min-height:0}
 .gtile b{font-size:32px;line-height:1.15}.gtile span{font-size:11px;color:var(--mut);font-weight:400}
@@ -605,10 +616,19 @@ const cBoth=o=>{const A=ca(o);return Object.keys(A.me).filter(q=>A.them[q]!=null
 const cLevelBoth=(o,l)=>{const A=ca(o);let n=0;for(let q=l*12;q<l*12+12;q++)if(A.me[q]!=null&&A.them[q]!=null)n++;return n};
 const cUnlocked=(o,l)=>l===0||cLevelBoth(o,l-1)>=10;
 function bond(o){const p=pts(o);let i=0;BONDS.forEach((b,k)=>{if(p>=b[0])i=k});const nx=BONDS[i+1];return {i,name:BONDS[i][1],em:BONDS[i][2],p,next:nx?nx[0]:null,nextName:nx?nx[1]:null,from:BONDS[i][0]}}
-const PACKS={love:{name:'Love',icon:'💕',cost:0,items:[['l1','😘','Kiss kiss'],['l2','🥰','Crush on you'],['l3','💕','Miss you'],['l4','🤗','Big hug'],['l5','🌹','For you'],['l6','😍','Wow!']]},
- flirty:{name:'Flirty',icon:'😉',cost:50,items:[['f1','😉','Hey you'],['f2','😏','I see you'],['f3','💋','Mwah!'],['f4','🫦','Tempting…'],['f5','🍷','Date tonight?'],['f6','😜','Catch me']]},
- romance:{name:'Romance',icon:'💍',cost:100,items:[['r1','💍','Marry me?'],['r2','🌙','Good night'],['r3','☀️','Good morning'],['r4','💌','Love letter'],['r5','🧸','Cuddle?'],['r6','🥺','Talk to me']]},
- hot:{name:'Spicy',icon:'🔥',cost:150,items:[['h1','🔥','Hot stuff'],['h2','🥵','Too hot!'],['h3','😈','Trouble'],['h4','🌶️','Spicy!'],['h5','💃','Dance with me'],['h6','🤤',"Can't stop staring"]]}};
+const PACKS={love:{name:'Love',icon:'💕',items:[['l1','😘','Kiss kiss'],['l2','🥰','Crush on you'],['l3','💕','Miss you'],['l4','🤗','Big hug'],['l5','🌹','For you'],['l6','😍','Wow!'],['l7','❤️','Love you'],['l8','💞','You & me'],['l9','💭','Thinking of you'],['l10','🫶','Love it'],['l11','💘','Cupid got me'],['l12','😚','Muah']]},
+ laugh:{name:'Haha',icon:'😂',items:[['j1','😂','Hahaha'],['j2','🤣','ROFL'],['j3','😆','LOL'],['j4','😄','Mazaa aa gaya'],['j5','🤩','Kya baat!'],['j6','🤪','Pagal hai kya'],['j7','🤦','Facepalm'],['j8','😱','Whaaat?!'],['j9','🤯','Mind blown'],['j10','😅','Oops'],['j11','🤡','Clown'],['j12','🙄','Seriously?']]},
+ greet:{name:'Greetings',icon:'🙏',items:[['g1','☀️','Good morning'],['g2','🌙','Good night'],['g3','🌤️','Good afternoon'],['g4','🙏','Namaste'],['g5','👋','Hello!'],['g6','💐','Thank you'],['g7','🤗','Welcome'],['g8','🫶','Take care'],['g9','😊','See you'],['g10','😴','Sweet dreams'],['g11','🌸','Have a nice day'],['g12','☕','Coffee time']]},
+ cute:{name:'Cute',icon:'🐼',items:[['c1','🐻','Hug me'],['c2','🐼','Panda love'],['c3','😺','Meow'],['c4','🐶','Puppy eyes'],['c5','🐰','Hop hop'],['c6','🧸','Teddy hug'],['c7','🐥','Cheep!'],['c8','🦊','Foxy'],['c9','🐨','Koala hug'],['c10','🦄','Magic'],['c11','🐧','Waddle'],['c12','🐹','So cute']]},
+ mood:{name:'Mood',icon:'😴',items:[['m1','🥱','Bored'],['m2','😴','Sleepy'],['m3','🍕','Hungry'],['m4','😤','Angry'],['m5','😢','Sad'],['m6','😊','Happy'],['m7','💼','Busy'],['m8','😎','Chill'],['m9','🤒','Not well'],['m10','😕','Confused'],['m11','🥳','Excited'],['m12','🙈','Shy']]},
+ desi:{name:'Desi',icon:'🇮🇳',items:[['d1','🙂','Kya haal hai?'],['d2','☕','Chai pe chalein?'],['d3','😩','Arre yaar'],['d4','😎','Bindaas'],['d5','🤙','Jhakaas!'],['d6','😂','Bas kar pagle'],['d7','💖','Pyaar hai'],['d8','🙈','Sharma gaye'],['d9','😏','Bhaav mat kha'],['d10','❤️','Jaan'],['d11','🥺','Kab miloge?'],['d12','😜','Chal jhoothe']]},
+ pt:{name:'Português',icon:'🇦🇴',items:[['p1','👋','Olá!'],['p2','🥺','Saudades'],['p3','❤️','Te amo'],['p4','😍','Que lindo!'],['p5','😘','Beijinhos'],['p6','☀️','Bom dia'],['p7','🌙','Boa noite'],['p8','💃','Kuduro!'],['p9','😎','Fixe!'],['p10','🍹','Vamos sair?'],['p11','🙂','Tás bem?'],['p12','🤗','Kandandu']]},
+ party:{name:'Party',icon:'🎉',items:[['y1','🎂','Happy Birthday'],['y2','🎉','Congrats!'],['y3','🥂','Cheers'],['y4','🪩','Party time'],['y5','💃','Let\'s dance'],['y6','🥳','Yay!'],['y7','🎁','Gift for you'],['y8','🎆','Fireworks'],['y9','🏆','Champion'],['y10','🎊','Celebrate'],['y11','🍰','Cake?'],['y12','🤳','Selfie time']]},
+ food:{name:'Food',icon:'🍕',items:[['k1','🍕','Pizza?'],['k2','🍛','Biryani?'],['k3','🍔','Burger time'],['k4','🍦','Ice cream'],['k5','☕','Coffee?'],['k6','🥟','Momos!'],['k7','🍜','Noodles'],['k8','🍩','Donut worry'],['k9','🍫','Chocolate'],['k10','🥭','Mango season'],['k11','🍿','Movie night'],['k12','🍽️','Let\'s eat!']]},
+ flirty:{name:'Flirty',icon:'😉',items:[['f1','😉','Hey you'],['f2','😏','I see you'],['f3','💋','Mwah!'],['f4','🫦','Tempting…'],['f5','🍷','Date tonight?'],['f6','😜','Catch me'],['f7','😎','Hey cutie'],['f8','👀','Looking good'],['f9','🤭','Hehe'],['f10','😇','Who, me?'],['f11','🙃','Smooth'],['f12','✨','You shine']]},
+ romance:{name:'Romance',icon:'💍',items:[['r1','💍','Marry me?'],['r2','🌙','Good night'],['r3','☀️','Good morning'],['r4','💌','Love letter'],['r5','🧸','Cuddle?'],['r6','🥺','Talk to me'],['r7','💑','Us'],['r8','🌹','Rose for you'],['r9','💐','For my love'],['r10','🕯️','Candle date'],['r11','🎶','Our song'],['r12','🌌','Stars for you']]},
+ hot:{name:'Spicy',icon:'🔥',items:[['h1','🔥','Hot stuff'],['h2','🥵','Too hot!'],['h3','😈','Trouble'],['h4','🌶️','Spicy!'],['h5','💃','Dance with me'],['h6','🤤',"Can't stop staring"],['h7','😘','Come here'],['h8','😳','Oh my!'],['h9','🍒','Sweet'],['h10','🌹','Wild rose'],['h11','😉','Your move'],['h12','💥','Boom']]}};
+const STKR=()=>(ls.get('pehchaan.stkr')||[]).filter(x=>stkById(x));
 const stkById=id=>{for(const [k,p] of Object.entries(PACKS)){const x=p.items.find(i=>i[0]===id);if(x)return [k,...x]}return null};
 const msgLabel=(kind,body)=>{body=String(body||'');if(kind==='game')return body.startsWith('ludo')?'🎲 Ludo challenge':'🃏 Card game challenge';if(kind==='voice')return '🎙️ Voice note';if(kind==='photo')return '📷 '+(body&&body!=='📷 Photo'?body:'Photo');if(kind==='photo1')return '👻 View-once photo';if(kind==='photo1d')return '👻 Photo opened';if(kind==='vanish')return '👻 Disappearing message';if(kind==='vanished')return '👻 Opened';if(kind==='gift')return '🎁 '+body;if(kind==='sticker'){const x=stkById(body);return (x?x[2]+' ':'')+'Sticker'}return body};
 const PTS={points:0,today:0,cap:100,day:null,last_spin:null},OWN=new Set();
@@ -946,11 +966,10 @@ function earnCard(){const sp=spunToday();
   <div class="games3"><button class="gtile" data-mg="tap"><b>💘</b>Heart Tap<span>20 sec · up to 10 ⭐</span></button><button class="gtile" data-mg="mem"><b>🧠</b>Love Memory<span>match pairs · 10 ⭐</span></button><button class="gtile" data-mg="spin"><b>🎡</b>Daily Spin<span>${sp?'used · back tomorrow':'free 5–30 ⭐'}</span></button></div>
   <div class="meter"><i style="width:${Math.min(PTS.today/PTS.cap*100,100)}%"></i></div><span class="small">Play for fun and collect stars. Today ${PTS.today}/${PTS.cap} ⭐</span></div>`}
 function packsCard(){return `<div class="card"><h2>Sticker packs</h2><div class="list">${Object.entries(PACKS).map(([k,p])=>`<div class="it"><div class="stkc mini s-${k}"><b>${p.icon}</b></div><div class="pi"><b>${p.name}</b><span class="small">${p.items.map(x=>x[1]).join(' ')}</span></div><span class="tag">✓ Free</span></div>`).join('')}</div></div>`}
-function stkSheet(){const pk=S.stkPack||'love',P0=PACKS[pk],own=true;
- return `<div class="stabs">${Object.entries(PACKS).map(([k,p])=>`<button class="chip ${k===pk?'on':''}" data-m="sp:${k}">${p.icon} ${p.name}</button>`).join('')}</div>
-  <div class="sgrid ${own?'':'locked'}">${P0.items.map(([id,e,t])=>`<button class="stkc s-${pk}" data-m="${own?'ss:'+id:'nolock'}" aria-label="${esc(t)} sticker"><b>${e}</b><span>${esc(t)}</span></button>`).join('')}</div>
-  ${own?'':`<button class="btn" data-m="unl:${pk}">🔓 Unlock ${P0.name} for ${P0.cost} ⭐</button>`}
-  <div class="dlg" style="justify-content:space-between;align-items:center"><span class="small">All stickers are free 🎉</span><button data-m="no">Close</button></div>`}
+function stkSheet(){const rec=STKR(),pk=S.stkPack||(rec.length?'recent':'love'),items=pk==='recent'?rec.map(id=>{const x=stkById(id);return [x[1],x[2],x[3],x[0]]}):PACKS[pk].items.map(x=>[...x,pk]);
+ return `<div class="stabs">${rec.length?`<button class="chip ${pk==='recent'?'on':''}" data-m="sp:recent">🕘 Recent</button>`:''}${Object.entries(PACKS).map(([k,p])=>`<button class="chip ${k===pk?'on':''}" data-m="sp:${k}">${p.icon} ${p.name}</button>`).join('')}</div>
+  <div class="sgrid">${items.map(([id,e,t,k])=>`<button class="stkc s-${k}" data-m="ss:${id}" aria-label="${esc(t)} sticker"><b>${e}</b><span>${esc(t)}</span></button>`).join('')}</div>
+  <div class="dlg" style="justify-content:space-between;align-items:center"><span class="small">${Object.values(PACKS).reduce((a,p)=>a+p.items.length,0)} stickers · all free 🎉</span><button data-m="no">Close</button></div>`}
 function vCloser(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},A=ca(o),q=Math.max(0,Math.min(S.cq||0,35)),L=Math.floor(q/12),un=cUnlocked(o,L),mine=A.me[q],their=A.them[q],cb=cBoth(o);
  const lv=CLV.map(([n,e],i)=>`<button class="${i===L?'on':''}" data-cq="${cUnlocked(o,i)?i*12:-1}">${e} ${cUnlocked(o,i)?'':'🔒'}<span>${n}</span><span class="small">${cLevelBoth(o,i)}/12</span></button>`).join('');
  let body;
@@ -1823,7 +1842,7 @@ function act(m,b){const o=S.lp;
  if(m&&m.startsWith('mycc:')){ME.cc=m.slice(5);closeModal();sb.from('profiles').update({country:ME.cc}).eq('id',uid).then(r=>toast(r.error?'Could not save: '+r.error.message:'✅ Country saved: '+flag(ME.cc)+' '+ccName(ME.cc)));track();render();return}
  if(m&&m.startsWith('wcc:')){WORLD.cc=m.slice(4);ls.set('pehchaan.wcc',WORLD.cc);closeModal();render();window.scrollTo(0,0);return}
  if(m&&m.startsWith('sp:')){S.stkPack=m.slice(3);modal(stkSheet(),'bot');return}
- if(m&&m.startsWith('ss:')){sendSticker(m.slice(3));return}
+ if(m&&m.startsWith('ss:')){const id=m.slice(3);ls.set('pehchaan.stkr',[id,...STKR().filter(x=>x!==id)].slice(0,12));sendSticker(id);return}
  if(m&&m.startsWith('unl:')){b.disabled=true;unlockPack(m.slice(4),true);return}
  if(m==='nolock'){toast('Unlock this pack to send these stickers');return}
  if(m==='earn'){closeModal();S.view=null;S.tab='play';if(pairCh){sb.removeChannel(pairCh);pairCh=null}render();window.scrollTo(0,0);return}
@@ -1881,7 +1900,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-0714';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-0727';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
