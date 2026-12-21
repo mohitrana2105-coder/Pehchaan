@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.google.com https://*.googleapis.com https://*.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.googleapis.com https://*.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://hjewnjloewnqsqgjosdr.supabase.co; connect-src 'self' https://hjewnjloewnqsqgjosdr.supabase.co wss://hjewnjloewnqsqgjosdr.supabase.co https://*.googleapis.com https://*.google.com https://cdn.jsdelivr.net; frame-src https://*.google.com https://*.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pehchaan">
@@ -1835,7 +1838,7 @@ async function buy(product){toast('Opening payment…');
  const {data,error}=await sb.functions.invoke('create-order',{body:{product}});
  let err=data&&data.error;if(error&&!err){try{const j=await error.context.json();err=j.error;if(j.detail)err+=': '+j.detail}catch(_){err='network'}}
  if(err){toast(/not_configured/.test(err)?'Payments are not switched on yet. Please try again later.':'Could not start payment ('+err+')');return}
- try{await loadScript('https://checkout.razorpay.com/v1/checkout.js')}catch(_){toast('Could not load the payment page. Check your internet.');return}
+ toast('Everything is free now 🎉');return;
  const rz=new window.Razorpay({key:data.key_id,order_id:data.order_id,amount:data.amount,currency:data.currency,name:'Pehchaan',description:data.name,theme:{color:'#00a884'},
   handler:async resp=>{toast('Confirming payment…');const v=await sb.functions.invoke('verify-payment',{body:resp});const ok=v.data&&v.data.ok;
    if(ok){if(v.data.coins!=null)WALLET.coins=v.data.coins;if(v.data.premium_until)WALLET.premium_until=v.data.premium_until;confetti();toast('✅ Payment successful! Thank you 💖');await sync(true)}
@@ -2184,7 +2187,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1026';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1203';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
