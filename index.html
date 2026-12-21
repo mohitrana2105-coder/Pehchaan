@@ -693,7 +693,16 @@ body.night{--card:#1d1330;--bg2:#120a1f;--line:#2e2142}
 .scamw{display:block;align-self:flex-start;height:auto;min-height:0;flex:none;white-space:normal;overflow:visible;font-weight:500;max-width:85%;margin:2px 0 8px;padding:8px 12px;border:1px solid #f5c26b;background:#fff6e0;color:#7a4b00;border-radius:14px;font-size:12.5px;line-height:1.35;text-align:left}.scamw b{color:#c0392b;margin-left:4px;white-space:nowrap}
 .night .scamw{background:#3a2c10;border-color:#7a5a1a;color:#ffd98a}
 .ptap.nsf{background:#c0392b!important;color:#fff!important}
-.repc{gap:10px!important}.repc.ban{opacity:.85}.rph{display:flex;gap:12px;align-items:center}.rph .pi{flex:1;display:flex;flex-direction:column}
+.repc{gap:10px!important}
+.ub{margin:10px 0}.ubt{display:flex;justify-content:space-between;gap:8px;font-size:14px}.ubb{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ubb i{display:block;height:100%;border-radius:8px}.warnt{color:#c0392b}
+.warnbox{background:#fff6e0;border:1px solid #f5c26b;color:#7a4b00;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px}.night .warnbox{background:#3a2c10;color:#ffd98a;border-color:#7a5a1a}
+.bkrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.bkrow>span{display:flex;flex-direction:column}
+.errc{border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}.errm{font-family:ui-monospace,monospace;font-size:13px;word-break:break-word;color:#c0392b}.errc pre{white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:200px;overflow:auto;background:var(--bg2);padding:8px;border-radius:10px}
+.rmore{float:right;background:none;border:0;color:inherit;opacity:.45;font-size:18px;line-height:1;padding:0 0 0 8px;margin:-2px -4px 0 4px;height:auto;min-height:0;width:auto}
+.mlab.cr{padding:12px 18px 4px;font-weight:700;opacity:.7;font-size:13px}
+.newp .it{display:flex;align-items:center;gap:10px;padding:8px 0}.newp .av{position:relative}.newp .av .on{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #fff}.newp .pi{flex:1;min-width:0;display:flex;flex-direction:column}
+.bcol{position:relative}.bcol i.nw{position:absolute;bottom:0;left:22%;right:22%;width:auto;background:#ffc94d!important;border-radius:4px;min-height:0}.lg{display:flex;gap:14px;font-size:12px;opacity:.75;margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ac,#ff4f9a);margin-right:5px}.lg i.nw{background:#ffc94d}
+.hrs{display:flex;align-items:flex-end;gap:2px;height:90px;margin:8px 0}.hrs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.hrs i{display:block;width:100%;background:linear-gradient(#ff6fb5,#8a3df0);border-radius:3px 3px 0 0;min-height:2px}.hrs span{font-size:10px;opacity:.6;height:14px}.repc.ban{opacity:.85}.rph{display:flex;gap:12px;align-items:center}.rph .pi{flex:1;display:flex;flex-direction:column}
 .bant{background:#ffe1e1!important;color:#c62828!important}.btn.danger{background:linear-gradient(135deg,#ff5a5a,#d81b60)!important}
 .repmsgs{display:flex;flex-direction:column;gap:6px;background:var(--bg2);border-radius:14px;padding:10px;max-height:220px;overflow:auto}.repmsgs div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.repmsgs small{color:var(--mut);flex:none}
 /* chat polish */
@@ -717,7 +726,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-1534"></script>
+<script src="pt.js?v=2026.12.21-1706"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -992,7 +1001,7 @@ function render(){
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
  document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group'||S.view==='lgame');
- if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
+ if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='health'?'🛠️ App health':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&(S.tab==='home'||S.tab==='discover'))?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e8"/></linearGradient></defs><path d="M24 43S5 31.5 5 17.5C5 10.6 10.2 6 16 6c3.6 0 6.4 1.8 8 4.4C25.6 7.8 28.4 6 32 6c5.8 0 11 4.6 11 11.5C43 31.5 24 43 24 43z" fill="url(#lgh)"/><path d="M11.5 19.5c4.2-3 9.2-3 12.5 0 3.3-3 8.3-3 12.5 0 0 7.2-3.2 11-7.2 11-3 0-4.1-3-5.3-3s-2.3 3-5.3 3c-4 0-7.2-3.8-7.2-11z" fill="#d6247a"/><ellipse cx="18.3" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/><ellipse cx="29.7" cy="22.4" rx="2.7" ry="1.9" fill="#fff"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
  ab.classList.toggle('home',!uid||(!S.view&&(S.tab==='home'||S.tab==='discover')));document.getElementById('app').classList.toggle('homebg',!!uid&&!S.view&&S.tab==='home');
@@ -1018,6 +1027,7 @@ function render(){
  else if(S.view==='reports')h=vReports();
  else if(S.view==='help')h=vHelp();
  else if(S.view==='fback')h=vFeedback();
+ else if(S.view==='health')h=vHealth();
  else if(S.view==='editprof')h=vEditProf();
  else if(S.view==='likes')h=likesCard()||'<div class="empty">Loading…</div>';
  else h={home:vHome,discover:vHome,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
@@ -1068,6 +1078,7 @@ function vHome(){const others=livePeers.map(p=>p.id).filter(o=>!BLOCKED.has(o)&&
   <button class="htile t2" data-a="world"><b>🌍</b><strong>World</strong><span>Any country, auto-translated</span></button>
   <button class="htile t3" data-a="sea"><b>🍾</b><strong>Bottle</strong><span>A secret message to the sea</span></button>
   <button class="htile t4" data-a="roomsv"><b>👥</b><strong>Rooms</strong><span>Group talk by topic</span></button></div>
+ ${newCard()}
  ${inc.length?`<div class="card"><h2>💌 Want to talk to you</h2><div class="list">${inc.map(o=>personRow(o)).join('')}</div></div>`:''}
  <div class="card"><div class="hrow"><h2>🟢 Online now</h2><div class="seg">${[['all','All'],['female','Women'],['male','Men']].map(([k,l])=>`<button class="${gpref()===k?'on':''}" data-gp="${k}">${l}</button>`).join('')}</div></div>
   ${others.length?`<div class="list">${others.slice(0,30).map(o=>personRow(o)).join('')}</div>`:'<div class="empty"><span style="font-size:40px">🌙</span>No one else is online right now.<button class="btn sm" data-a="invite">📤 Invite friends</button></div>'}</div>`}
@@ -1461,14 +1472,14 @@ function vProfile(){const pst=pushState(),nl=LIKERS?LIKERS.length:0;
  <div class="mgroup"><div class="mlab">You</div>
   ${mrow('data-a="likesv"','❤️','People who like you',nl?nl+' '+(nl===1?'person':'people'):'No likes yet',nl?`<span class="pill">${nl}</span>`:'')}
   ${mrow('data-a="verify"','✅',ME.vf?'Verified':'Get the blue tick',ME.vf?'People know you are real':'Quick selfie, more trust')}
-  ${mrow('data-a="invite"','📤','Invite friends','Share your link on WhatsApp')}</div>
+  ${mrow('data-a="status"','🟢','WhatsApp Status card','Share Pehchaan on your Status')}${mrow('data-a="invite"','📤','Invite friends','Share your link on WhatsApp')}</div>
  <div class="mgroup"><div class="mlab">Settings</div>
   ${mrow('data-a="'+(pst==='default'?'pushon':'pushinfo')+'"','🔔','Notifications',({granted:'On',denied:'Blocked in phone settings',default:'Off · tap to turn on',ios:'Add to Home Screen first',no:'Not supported here'})[pst])}
   ${mrow('data-a="langs"','🌐','Language & translation',esc(langName(curLang())))}
   ${mrow('data-a="'+(lockSet()?'lockoff':'lockon')+'"','🔐','App lock',lockSet()?'On · tap to turn off':'Off')}
   ${mrow('data-a="mycc"','🏳️','My country',ME.cc?flag(ME.cc)+' '+esc(ccName(ME.cc)):'Not set')}
   <label class="mrow"><span class="mic">👀</span><span class="mtx"><b>Show me online</b><small>Off = invisible to others</small></span><input type="checkbox" id="showon" ${ME.show?'checked':''}></label></div>
- ${ADMIN?`<div class="mgroup"><div class="mlab">Admin</div>${mrow('data-a="reports"','🚩','Reports',REPS?(REPS.n?REPS.n+' need your check':'All clear'):'Check reported people',REPS&&REPS.n?`<span class="pill">${REPS.n}</span>`:'')}${mrow('data-a="dash"','📊','Dashboard','Users, messages, countries')}${mrow('data-a="vadmin"','🛡️','Selfie checks',(VPEND.n||0)+' waiting')}${mrow('data-a="fback"','✉️','Feedback',FB?(FB.n?FB.n+' new':'All read'):'Messages from users',FB&&FB.n?`<span class="pill">${FB.n}</span>`:'')}</div>`:''}
+ ${ADMIN?`<div class="mgroup"><div class="mlab">Admin</div>${mrow('data-a="reports"','🚩','Reports',REPS?(REPS.n?REPS.n+' need your check':'All clear'):'Check reported people',REPS&&REPS.n?`<span class="pill">${REPS.n}</span>`:'')}${mrow('data-a="dash"','📊','Dashboard','Users, messages, countries')}${mrow('data-a="vadmin"','🛡️','Selfie checks',(VPEND.n||0)+' waiting')}${mrow('data-a="health"','🛠️','App health',HEALTH?(healthWarn()?healthWarn()+' to check':'All good ✅'):'Space, backups, errors',HEALTH&&healthWarn()?`<span class="pill">${healthWarn()}</span>`:'')}${mrow('data-a="fback"','✉️','Feedback',FB?(FB.n?FB.n+' new':'All read'):'Messages from users',FB&&FB.n?`<span class="pill">${FB.n}</span>`:'')}</div>`:''}
  <div class="mgroup"><div class="mlab">About</div>${mrow('data-a="help"','❓','Help & feedback','Questions, problems, ideas')}${mrow('data-a="welcome"','✨','Why Pehchaan is special','See the tour again')}</div>
  <div class="card"><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span><button class="ghost" data-a="delacc" style="color:var(--co);border-color:var(--co)">Delete my account</button></div>`}
 
@@ -1543,7 +1554,15 @@ function schedSheet(txt){const o=S.lp,u=LIVE[o]||{},mine=SCHED.filter(x=>x.recei
  <button class="btn" data-m="schedgo">⏰ Schedule</button>
  ${mine.length?`<div class="small"><b>Waiting to send</b></div><div class="schl">${mine.map(x=>`<div class="sch"><span><b>${new Date(x.send_at).toLocaleString([],{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b>${esc(x.body)}</span><button class="ghost sm" data-m="schedx:${x.id}">Cancel</button></div>`).join('')}</div>`:''}
  <button class="ghost" data-m="no">Close</button>`}
-async function dashLoad(){const r=await sb.rpc('admin_stats');if(r.error){toast('Error: '+r.error.message);return}DASH=r.data;render()}
+async function dashLoad(){const [r,g]=await Promise.all([sb.rpc('admin_stats'),sb.rpc('admin_growth')]);if(r.error){toast('Error: '+r.error.message);return}DASH=r.data;if(!g.error)HEALTH=g.data;render()}
+function bars2(arr){const mx=Math.max(1,...arr.map(x=>+x.active||0));return `<div class="bars">${arr.map(x=>`<div class="bcol" title="${esc(x.d)}: ${x.active}"><i style="height:${Math.round((+x.active||0)/mx*100)}%"></i><i class="nw" style="height:${Math.round((+x.new||0)/mx*100)}%"></i><span>${+x.active||''}</span></div>`).join('')}</div><div class="bax"><span>${esc(arr[0].d)}</span><span>Today</span></div><div class="lg"><span><i></i>Came back</span><span><i class="nw"></i>New</span></div>`}
+function growthHtml(){const G=HEALTH;if(!G||!G.days)return '';const pc=o=>o&&o.n?Math.round(o.back/o.n*100)+'%':'–';
+ const fm=Math.max(1,...(G.features||[]).map(x=>+x.n)),hm=Math.max(1,...(G.hours||[]).map(Number)),best=(G.hours||[]).indexOf(Math.max(...(G.hours||[0])));
+ return `<div class="card"><h2>📈 Daily active users · 14 days</h2>${bars2(G.days)}</div>
+ <div class="card"><h2>🔁 Do people come back?</h2><div class="dgrid"><div class="dt"><b>${pc(G.d1)}</b><span>Came back next day</span></div><div class="dt"><b>${pc(G.d7)}</b><span>Came back after a week</span></div></div><span class="small">Good apps keep 25–40% on the next day. Fun features and friendly first chats raise this.</span></div>
+ <div class="card"><h2>⭐ What people use · 7 days</h2>${(G.features||[]).slice().sort((a,b)=>b.n-a.n).map(x=>`<div class="hb"><span>${esc(x.k)}</span><i style="width:${Math.round(x.n/fm*100)}%"></i><b>${x.n}</b></div>`).join('')}</div>
+ <div class="card"><h2>🕐 Busy hours (Angola time)</h2><div class="hrs">${(G.hours||[]).map((n,h)=>`<div title="${h}:00 · ${n}"><i style="height:${Math.round(n/hm*100)}%"></i><span>${h%3===0?h:''}</span></div>`).join('')}</div><span class="small"><span>Most chats at</span> ${best}:00. <span>Best time to post your invite on WhatsApp or Facebook.</span></span></div>
+ <div class="card"><h2>🌍 Active countries · 7 days</h2>${(G.active_cc||[]).map(x=>`<div class="hb"><span>${x.cc==='??'?'❔ Unknown':flag(x.cc)+' '+esc(ccName(x.cc))}</span><i style="width:${Math.round(x.n/Math.max(1,G.active_cc[0].n)*100)}%"></i><b>${x.n}</b></div>`).join('')}</div>`}
 function bars(arr){const mx=Math.max(1,...arr.map(x=>+x.n));return `<div class="bars">${arr.map(x=>`<div class="bcol" title="${esc(x.d)}: ${x.n}"><i style="height:${Math.round(+x.n/mx*100)}%"></i><span>${+x.n||''}</span></div>`).join('')}</div><div class="bax"><span>${esc(arr[0].d)}</span><span>Today</span></div>`}
 function vDash(){if(!DASH){dashLoad();return '<div class="empty">Loading dashboard…</div>'}const D=DASH,tot=Math.max(1,D.users);
  const tile=(e,n,l,a)=>`<${a?`button data-a="${a}"`:'div'} class="dt"><b>${e} ${Number(n||0).toLocaleString()}</b><span>${l}</span></${a?'button':'div'}>`;
@@ -1552,6 +1571,7 @@ function vDash(){if(!DASH){dashLoad();return '<div class="empty">Loading dashboa
  <div class="dgrid">${tile('🟢',livePeers.length+1,'Online now')}${tile('👥',D.users,'Total users')}${tile('✨',D.new_today,'New today')}${tile('🔥',D.active_today,'Active in 24 h')}
  ${tile('💬',D.msgs_today,'Messages in 24 h')}${tile('🤝',D.chats,'Chats started')}${tile('✅',D.verified,'Verified')}${tile('🛡️',D.pending_verify,'Selfies waiting','vadmin')}
  ${tile('📅',D.active_7d,'Active in 7 days')}${tile('🎲',D.games_7d,'Games in 7 days')}${tile('🔔',D.push_users,'Notifications on')}${tile('🗨️',D.room_posts_7d,'Room posts 7 days')}</div>
+ ${growthHtml()}
  <div class="card"><h2>New users · 14 days</h2>${bars(D.signups||[])}</div>
  <div class="card"><h2>Messages · 14 days</h2>${bars(D.msgdays||[])}</div>
  <div class="card"><h2>🌍 Countries</h2>${(D.countries||[]).map(x=>`<div class="hb"><span>${x.cc==='??'?'❔ Unknown':flag(x.cc)+' '+esc(ccName(x.cc))}</span><i style="width:${Math.round(x.n/tot*100)}%"></i><b>${x.n}</b></div>`).join('')}</div>
@@ -1641,7 +1661,7 @@ async function join(){S.err='';render();
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
  sb.rpc('my_status').then(r=>{if(r.data&&r.data.banned){S.banned=r.data;S.view=null;try{presCh&&presCh.untrack()}catch(_){}render()}});
- sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();setTimeout(loadIce,4000);
+ sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();setTimeout(loadIce,4000);setTimeout(errFlush,3000);
  grpCh=sb.channel('grp').on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>gotGroupMsg(p.new)).subscribe();setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
  sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){loadReports().then(()=>{if(REPS&&REPS.n)toast('🚩 '+REPS.n+' reported '+(REPS.n>1?'people need':'person needs')+' your check',()=>{S.view='reports';render()},9000)});const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
  loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
@@ -1786,7 +1806,7 @@ async function sendSticker(id){closeModal();const {error}=await sb.rpc('send_sti
  if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});await sync(true)}
 function inviteCard(){const n=REFN||0;
  return `<div class="card love"><h2>📤 Invite your friends</h2><span class="small">Pehchaan is 100% free. More friends online means more people to talk to, day and night! Each friend who joins with your link also gives you +50 ⭐.</span>
-  <span class="small">${n?`${n} ${n===1?'friend has':'friends have'} joined with your link 💪`:'No one yet. Be the first to bring your friends!'}</span><button class="btn" data-a="invite">📤 Share my invite link</button></div>`}
+  <span class="small">${n?`${n} ${n===1?'friend has':'friends have'} joined with your link 💪`:'No one yet. Be the first to bring your friends!'}</span><button class="btn" data-a="invite">📤 Share my invite link</button><button class="ghost" data-a="status">🟢 Make a WhatsApp Status card</button></div>`}
 async function shareCard(o){const u=LIVE[o]||{nick:'Friend',av:'🙂'},b=bond(o),c=compat(o),mu=MUTUAL.has(o);
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1080;const g=cv.getContext('2d');
  const gr=g.createLinearGradient(0,0,1080,1080);gr.addColorStop(0,'#ff6fb5');gr.addColorStop(1,'#6a1fd1');g.fillStyle=gr;g.fillRect(0,0,1080,1080);
@@ -1803,14 +1823,104 @@ async function shareCard(o){const u=LIVE[o]||{nick:'Friend',av:'🙂'},b=bond(o)
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pehchaan-love-card.png';a.click();try{await navigator.clipboard.writeText(text);toast('Card saved. Invite text copied!')}catch(_){toast('Card saved')}}
 // ---------- rooms ----------
 const roomHere=r=>livePeers.filter(x=>x.p.room===r).length+(S.view==='room'&&S.room===r?1:0);
+// ---------- error reports: problems on phones are sent to the admin (no chat text is sent) ----------
+const ERRSEEN=new Set(),ERRQ=[];let ERRN=0;
+function errSend(msg,src,stack){msg=String(msg||'').slice(0,300);if(!msg)return;
+ if(/ResizeObserver loop|^Script error\.?$|Load failed|Failed to fetch|NetworkError|AbortError|aborted|NotAllowedError|play\(\) request|interrupted by a call to pause|Network request failed|The operation was aborted|JWT expired|TypeError: cancelled/i.test(msg))return;
+ const k=msg.slice(0,120);if(ERRSEEN.has(k)||ERRN>=10)return;ERRSEEN.add(k);ERRN++;
+ const row={msg,src:String(src||'').slice(0,200),stack:String(stack||'').slice(0,1200),ver:APP_VERSION,view:String(S.view||S.tab||'').slice(0,40),ua:navigator.userAgent.slice(0,200)};
+ if(typeof uid==='undefined'||!uid){if(ERRQ.length<5)ERRQ.push(row);return}sb.from('app_errors').insert(row).then(()=>{},()=>{})}
+function errFlush(){while(ERRQ.length&&uid)sb.from('app_errors').insert(ERRQ.shift()).then(()=>{},()=>{})}
+window.addEventListener('error',e=>{if(e.message)errSend(e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0),e.error&&e.error.stack)});
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;errSend(r&&r.message||String(r),'promise',r&&r.stack)});
+// ---------- app health (admin): usage, backups, errors ----------
+let HEALTH=null,ERRS=null,BKS=null;const LIM={db:500*1024*1024,st:1024*1024*1024};
+const mb=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+async function loadHealth(){const [g,e,b]=await Promise.all([sb.rpc('admin_growth'),sb.rpc('admin_errors'),sb.rpc('admin_backups')]);
+ HEALTH=g.error?{}:g.data;ERRS=e.error?[]:(e.data||[]);BKS=b.error?[]:(b.data||[]);render()}
+function healthWarn(){if(!HEALTH)return 0;const H=HEALTH;let n=0;if(H.db_bytes/LIM.db>.7)n++;if(H.storage_bytes/LIM.st>.7)n++;if(!H.last_backup||Date.now()-Date.parse(H.last_backup)>9*864e5)n++;return n+((ERRS||[]).length?1:0)}
+function ubar(l,used,lim){const p=Math.min(100,Math.round(used/lim*100)),c=p>=90?'#e0245e':p>=70?'#f39c12':'#2ecc71';
+ return `<div class="ub"><div class="ubt"><b>${l}</b><span>${mb(used)} / ${mb(lim)} · ${p}%</span></div><div class="ubb"><i style="width:${Math.max(2,p)}%;background:${c}"></i></div>${p>=70?`<span class="small warnt">${p>=90?'⚠️ Almost full! Delete old photos or upgrade the Supabase plan.':'⚠️ Getting full. Keep an eye on it.'}</span>`:''}</div>`}
+function vHealth(){if(!HEALTH){loadHealth();return '<div class="empty">Loading…</div>'}const H=HEALTH,lb=H.last_backup?Date.parse(H.last_backup):0,old=!lb||Date.now()-lb>9*864e5;
+ return `<div class="card hero"><h2>🛠️ App health</h2><span>Space used, backups and errors on users' phones.</span><button class="btn" data-a="healthre" style="background:#fff;color:var(--acd)">↻ Refresh</button></div>
+ <div class="card"><h2>📦 Space used (free plan)</h2>${ubar('🗄️ Database',+H.db_bytes||0,LIM.db)}${ubar('🖼️ Photos & files',+H.storage_bytes||0,LIM.st)}<span class="small">${Number(H.storage_files||0).toLocaleString()} files</span></div>
+ <div class="card"><h2>💾 Backups</h2><span class="small">A backup of all chats and profiles is made automatically every Sunday. The newest 8 are kept. Photos are not included.</span>
+  ${old?`<div class="warnbox">⚠️ ${lb?'Last backup is more than a week old.':'No backup yet.'}</div>`:''}
+  <div class="list">${(BKS||[]).map(x=>`<div class="bkrow"><span><b>${esc(new Date(x.at).toLocaleString([],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}</b><span class="small"><span>${x.by==='admin'?'By you':'Automatic'}</span> · ${mb(+x.bytes||0)} · ${Number(x.rows||0).toLocaleString()} rows</span></span><button class="ghost sm" data-bkdl="${esc(x.file)}">⬇️ Download</button></div>`).join('')||'<div class="empty">No backups yet</div>'}</div>
+  <button class="btn" data-a="bknow" ${S.bkbusy?'disabled':''}>${S.bkbusy?'Making backup…':'💾 Backup now'}</button></div>
+ <div class="card"><h2>🐞 Errors on phones · 30 days</h2>${(ERRS||[]).length?ERRS.map(x=>`<div class="errc"><b class="errm" translate="no">${esc(x.msg)}</b>
+  <span class="small"><span>${x.n} times</span> · <span>${x.users} ${x.users===1?'person':'people'}</span> · <span>${esc(seenAgo(x.last).replace('active now','just now'))}</span></span>
+  <span class="small" translate="no">${esc((x.vers||[]).filter(Boolean).join(', '))} · ${esc((x.views||[]).filter(Boolean).join(', '))} · ${esc(x.src||'')}</span>
+  ${x.stack?`<details><summary class="small">Details</summary><pre translate="no">${esc(x.stack)}\n${esc(x.ua||'')}</pre></details>`:''}
+  <div class="acts"><span></span><button class="ghost sm" data-errfix="${esc(x.sig)}">✓ Fixed</button></div></div>`).join(''):'<div class="empty">✅ No errors. Everything is running fine.</div>'}
+  <span class="small">Tip: send the error text to Claude and ask to fix it.</span></div>`}
+async function backupNow(){S.bkbusy=true;render();const {data,error}=await sb.functions.invoke('backup',{body:{}});S.bkbusy=false;
+ let err=data&&data.error;if(error&&!err){try{err=(await error.context.json()).error}catch(_){err='network'}}
+ if(err)toast(/too_soon/.test(err)?'A backup was made a few minutes ago. Try again later.':'Backup failed: '+err);else toast('✅ Backup saved');loadHealth()}
+async function backupDl(f){const {data,error}=await sb.storage.from('backups').createSignedUrl(f,300,{download:true});if(error||!data){toast('Could not open: '+((error&&error.message)||''));return}
+ const a=document.createElement('a');a.href=data.signedUrl;a.download=f;document.body.append(a);a.click();a.remove()}
+// ---------- country rooms, named in the user's language ----------
+const CROOMS={AO:[['luanda','🏙️','Luanda','Meet people from Luanda'],['kizomba','💃','Kizomba & Semba','Music, dance and good vibes'],['futebol','⚽','Football · Girabola','Petro, 1º de Agosto and more'],['benguela','🌊','Benguela & Lobito','Chat with the south coast'],['huambo','⛰️','Huambo','Chat with the highlands']],
+ IN:[['delhi','🏛️','Delhi NCR','Meet people from Delhi'],['mumbai','🌆','Mumbai','The city that never sleeps'],['bolly','🎬','Bollywood Masala','Songs, films and gossip'],['desi','🎶','Desi Beats','Punjabi, Bollywood and indie']],
+ MZ:[['maputo','🏙️','Maputo','Meet people from Maputo'],['marrabenta','🎶','Marrabenta & Pandza','Music and good vibes'],['beira','🌊','Beira','Chat with the centre']],
+ BR:[['saopaulo','🏙️','São Paulo','Meet people from São Paulo'],['rio','🏖️','Rio de Janeiro','Beach, samba and chat'],['funk','🎶','Funk & Sertanejo','Music and good vibes'],['futebol','⚽','Football','Your team, your passion']],
+ PT:[['lisboa','🚋','Lisbon','Meet people from Lisbon'],['porto','🍷','Porto','Meet people from Porto'],['musica','🎸','Fado & Kizomba','Music and good vibes']],
+ NG:[['lagos','🌆','Lagos','Meet people from Lagos'],['abuja','🏛️','Abuja','Meet people from Abuja'],['afro','🎶','Afrobeats','Music and good vibes'],['gist','💬','Naija Gist','Gist and gossip']],
+ PK:[['karachi','🌆','Karachi','Meet people from Karachi'],['lahore','🏛️','Lahore','Meet people from Lahore']],
+ BD:[['dhaka','🌆','Dhaka','Meet people from Dhaka']],NP:[['ktm','🏔️','Kathmandu','Meet people from Kathmandu']],
+ US:[['usa','🗽','USA Chat','Meet people from the USA']],GB:[['uk','🎡','UK Chat','Meet people from the UK']]};
+function myRooms(){const cc=(ME.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return [];const p=cc.toLowerCase()+'-';
+ return (CROOMS[cc]||[['home',flag(cc),ccName(cc),'Chat with people from your country']]).map(([k,e,n,d])=>[p+k,e,n,d])}
+const allRooms=()=>ROOMS.concat(myRooms());
+// ---------- room message report / admin delete ----------
+function rmsgSheet(id){const m=(RM[S.room]||[]).find(x=>String(x.id)===String(id));if(!m)return;const mine=m.user_id===uid;
+ modal(`<h2>💬 Message</h2><p class="small" translate="no">${esc(m.body)}</p><div class="menu">${mine?'':`<button data-m="rrep:${m.id}" style="color:var(--red)">🚩 Report this message</button>`}${ADMIN?`<button data-m="rdel:${m.id}" style="color:var(--red)">🗑️ Delete for everyone (admin)</button>`:''}<button data-m="no">Close</button></div>`,'bot')}
+function roomDrop(id){for(const k in RM){const L=RM[k];const i=L?L.findIndex(x=>String(x.id)===String(id)):-1;if(i>=0){L.splice(i,1);render()}}}
+// ---------- welcome new people (greeting in their language) ----------
+const CCLANG=(()=>{const m={};'AO MZ BR PT CV GW ST TL'.split(' ').forEach(c=>m[c]='pt');'FR SN CI CM CD CG BJ TG ML BF NE GA MG HT GN TD CF BI RW DJ KM MC LU'.split(' ').forEach(c=>m[c]='fr');
+ 'ES MX AR CO PE CL VE EC GT CU BO DO HN PY SV NI CR PA UY GQ PR'.split(' ').forEach(c=>m[c]='es');return m})();
+const GREET={pt:'Olá! Bem-vindo(a) ao Pehchaan 😊 Como estás?',en:'Hi! Welcome to Pehchaan 😊 How are you?',fr:'Salut ! Bienvenue sur Pehchaan 😊 Ça va ?',es:'¡Hola! Bienvenido/a a Pehchaan 😊 ¿Qué tal?'};
+let NEWP=null,NEWPAT=0;const GREETED=new Set(ls.get('pehchaan.greeted')||[]);
+function loadNewP(){if(Date.now()-NEWPAT<120e3)return;NEWPAT=Date.now();sb.rpc('new_people').then(r=>{const a=r&&!r.error&&Array.isArray(r.data)?r.data:[];NEWP=a.filter(x=>!BLOCKED.has(x.id));render()},()=>{})}
+function newCard(){loadNewP();const L=(NEWP||[]).filter(x=>!GREETED.has(x.id)).slice(0,5);if(!L.length)return '';
+ return `<div class="card newp"><h2>🆕 New on Pehchaan</h2><span class="small">Be the first to say hi. A friendly hello helps them stay 💞</span><div class="list">${L.map(x=>`<div class="it"><span class="av sm">${esc(okAv(x.avatar||'🙂'))}${x.online?'<i class="on"></i>':''}</span><span class="pi"><b><span translate="no">${esc(x.nickname||'')}</span> ${x.country?flag(x.country):''}</b><span class="small"><span>Joined</span> <span>${esc(seenAgo(x.created_at).replace('active now','just now'))}</span>${x.age?` · ${x.age}`:''}</span></span><button class="btn sm" data-hi="${esc(x.id)}">👋 Say hi</button></div>`).join('')}</div></div>`}
+async function sayHi(o,b){const p=(NEWP||[]).find(x=>x.id===o)||{},t=GREET[CCLANG[(p.country||'').toUpperCase()]||'en'];if(b)b.disabled=true;
+ const ok=await startChat(o);if(!ok){if(b)b.disabled=false;return}GREETED.add(o);ls.set('pehchaan.greeted',[...GREETED].slice(-200));
+ try{await sendMsg(o,t)}catch(er){toast('Could not send: '+er.message)}render()}
+// ---------- WhatsApp Status card (in the user's language) ----------
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+let QRP=null;function qrLib(){if(!QRP)QRP=new Promise((ok,no)=>{if(window.qrcode)return ok();const s=document.createElement('script');s.src='qr.min.js';s.onload=ok;s.onerror=()=>{QRP=null;no()};document.head.append(s)});return QRP}
+function wrapText(g,t,x,y,w,lh){const ws=String(t).split(' ');let line='';for(const wd of ws){const tt=line?line+' '+wd:wd;if(g.measureText(tt).width>w&&line){g.fillText(line,x,y);line=wd;y+=lh}else line=tt}if(line)g.fillText(line,x,y);return y+lh}
+async function statusCard(){toast('Making your card…',null,1500);try{await qrLib()}catch(_){toast('Could not load, check internet');return}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),link=refLink();
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#ff4f9a');gr.addColorStop(.55,'#b23bd6');gr.addColorStop(1,'#5b2be0');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(255,255,255,.10)';for(let i=0;i<40;i++){g.font=(36+((i*37)%70))+'px sans-serif';g.fillText('♥',(i*263)%W,(i*397)%H)}
+ const F='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',E='"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';
+ g.textAlign='center';g.fillStyle='#fff';g.font='200px '+E;g.fillText('💞',W/2,330);
+ g.font='bold 130px '+F;g.fillText('Pehchaan',W/2,520);
+ g.font='600 58px '+F;g.fillText('Talk first.',W/2,640);g.fillText('Face later.',W/2,715);
+ const pts=['💬 Chat with new people','🌍 Auto-translated chat','🎲 Ludo and card games','🔒 Safe, private and 100% free'];
+ const fit=(t,sz,wt,max)=>{let z=sz;g.font=wt+' '+z+'px '+F;while(g.measureText(ptT(t)).width>max&&z>26){z-=2;g.font=wt+' '+z+'px '+F}};
+ g.textAlign='left';let y=835;for(const p of pts){g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.roundRect(100,y-70,W-200,104,52);g.fill();g.fillStyle='#fff';fit(p,50,'500',W-280);g.fillText(p,150,y);y+=126}
+ // QR code on a white card
+ const q=qrcode(0,'M');q.addData(link);q.make();const n=q.getModuleCount(),box=380,cell=Math.floor(box/n),qs=cell*n,qx=(W-qs)/2,qy=1400;
+ g.fillStyle='#fff';g.beginPath();g.roundRect(qx-40,qy-40,qs+80,qs+80,40);g.fill();g.fillStyle='#2b1055';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(qx+c*cell,qy+r*cell,cell,cell);
+ g.textAlign='center';g.fillStyle='#fff';fit('Scan or tap the link to join 👇',54,'bold',W-120);g.fillText('Scan or tap the link to join 👇',W/2,1320);
+ g.font='600 40px '+F;fit(link.replace(/^https?:\/\//,''),40,'600',W-100);g.fillText(link.replace(/^https?:\/\//,''),W/2,qy+qs+100);
+ const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));const file=new File([blob],'pehchaan-status.png',{type:'image/png'});
+ const txt='Come talk to me on Pehchaan 💞 100% free chat. Talk first, see faces later: '+link;
+ if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:txt}).catch(()=>{});return}
+ const u=URL.createObjectURL(blob);modal(`<h2>📲 Your Status card</h2><img src="${u}" alt="" style="width:100%;border-radius:18px"><span class="small">Save the picture, then open WhatsApp → Status → add it.</span><div class="menu"><a class="btn" href="${u}" download="pehchaan-status.png">⬇️ Save picture</a><button data-m="no">Close</button></div>`,'bot')}
 function vRooms(){const nightNow=isNight(),on=livePeers.length+1;
  return `${nightNow?`<button class="nightban" data-room="night"><b>🌙</b><span><strong>Can't sleep?</strong>${roomHere('night')?roomHere('night')+' awake in Night Owls · ':''}${on} online now. Come talk!</span></button>`:''}
- <div class="card" style="padding:4px 0"><div class="list">${ROOMS.map(([k,e,n,d])=>{const h=roomHere(k);return `<button class="room" data-room="${k}"><span class="re">${e}</span><span class="pi"><b>${n}</b><span class="small">${d}</span></span>${h?`<span class="here">🟢 ${h} here</span>`:''}</button>`}).join('')}</div></div>
+ ${(R2=>R2.length?`<div class="card" style="padding:4px 0"><div class="mlab cr">${flag(ME.cc)} <span>${esc(ccName(ME.cc))}</span></div><div class="list">${R2.map(([k,e,n,d])=>{const h=roomHere(k);return `<button class="room" data-room="${k}"><span class="re">${e}</span><span class="pi"><b>${esc(n)}</b><span class="small">${esc(d)}</span></span>${h?`<span class="here">🟢 ${h} here</span>`:''}</button>`}).join('')}</div></div>`:'')(myRooms())}
+ <div class="card" style="padding:4px 0"><div class="mlab cr">🌐 <span>Everyone</span></div><div class="list">${ROOMS.map(([k,e,n,d])=>{const h=roomHere(k);return `<button class="room" data-room="${k}"><span class="re">${e}</span><span class="pi"><b>${n}</b><span class="small">${d}</span></span>${h?`<span class="here">🟢 ${h} here</span>`:''}</button>`}).join('')}</div></div>
  <div class="card"><span class="small">Rooms are public. Be kind, never share phone numbers or money details. Tap a name to add a friend or block someone.</span></div>`}
-function vRoom(){const r=S.room,R=ROOMS.find(x=>x[0]===r)||ROOMS[0],L=(RM[r]||[]).filter(m=>!BLOCKED.has(m.user_id));
+function vRoom(){const r=S.room,R=allRooms().find(x=>x[0]===r)||ROOMS[0],L=(RM[r]||[]).filter(m=>!BLOCKED.has(m.user_id));
  let last='',body=`<div class="m s">${R[1]} Welcome to ${R[2]}! Be kind and respectful. 💞</div>`;
  for(const m of L){const d=dkey(m.created_at);if(d!==last){last=d;body+=`<div class="day">${dayLabel(m.created_at)}</div>`}const mine=m.user_id===uid;
-  body+=mine?`<div class="m b"><span translate="no">${esc(m.body)}</span><span class="mt">${hm(m.created_at)}</span></div>`:`<div class="m a rm"><button class="rn" data-who="${esc(m.user_id)}" style="color:${nickCol(m.user_id)}"><span translate="no">${esc(okAv(m.avatar))} ${esc(m.nick)}</span>${gtag(LIVE[m.user_id])}</button>${trW('r'+m.id,m.body)}<span class="mt">${hm(m.created_at)}</span></div>`}
+  body+=mine?`<div class="m b">${ADMIN?`<button class="rmore" data-rmsg="${m.id}" aria-label="More">⋮</button>`:''}<span translate="no">${esc(m.body)}</span><span class="mt">${hm(m.created_at)}</span></div>`:`<div class="m a rm"><button class="rmore" data-rmsg="${m.id}" aria-label="More">⋮</button><button class="rn" data-who="${esc(m.user_id)}" style="color:${nickCol(m.user_id)}"><span translate="no">${esc(okAv(m.avatar))} ${esc(m.nick)}</span>${gtag(LIVE[m.user_id])}</button>${trW('r'+m.id,m.body)}<span class="mt">${hm(m.created_at)}</span></div>`}
  queueTr(L.filter(m=>m.user_id!==uid).slice(-30).map(m=>m.body));
  if(!L.length)body+='<div class="m s">No messages yet. Say hi first! 👋</div>';
  return `<div class="chatv"><div class="ch-top"><button class="ib" data-a="rback" aria-label="Back">${sv('back')}</button><span class="av sm" style="background:var(--pill)">${R[1]}</span><div class="who"><b>${R[2]}</b><span>🟢 ${roomHere(r)} here now</span></div></div>
@@ -1818,7 +1928,7 @@ function vRoom(){const r=S.room,R=ROOMS.find(x=>x[0]===r)||ROOMS[0],L=(RM[r]||[]
 async function loadRoom(r){const {data,error}=await sb.from('room_messages').select('id,user_id,nick,avatar,body,created_at').eq('room',r).order('created_at',{ascending:false}).limit(80);
  if(error||S.room!==r)return;profilesFor((data||[]).map(m=>m.user_id)).then(()=>{}).catch(()=>{});const L=(data||[]).slice().reverse(),sig=x=>(x||[]).map(m=>m.id).join();if(sig(L)!==sig(RM[r])){RM[r]=L;render()}}
 function openRoom(r){S.view='room';S.room=r;track();if(roomCh)sb.removeChannel(roomCh);
- roomCh=sb.channel('roomdb-'+r).on('postgres_changes',{event:'INSERT',schema:'public',table:'room_messages',filter:'room=eq.'+r},pl=>{const m=pl.new;if(!m||m.room!==r)return;const L=RM[r]=RM[r]||[];if(!L.some(x=>x.id===m.id)){L.push(m);render()}}).subscribe();
+ roomCh=sb.channel('roomdb-'+r).on('postgres_changes',{event:'DELETE',schema:'public',table:'room_messages'},pl=>{const o=pl.old;if(o&&o.id!=null)roomDrop(o.id)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'room_messages',filter:'room=eq.'+r},pl=>{const m=pl.new;if(!m||m.room!==r)return;const L=RM[r]=RM[r]||[];if(!L.some(x=>x.id===m.id)){L.push(m);render()}}).subscribe();
  render();loadRoom(r)}
 function leaveRoom(){if(roomCh){sb.removeChannel(roomCh);roomCh=null}setTimeout(()=>{if(!S.view){S.view='roomsv';render()}},0);S.view=null;S.tab='rooms';track();render()}
 function whoSheet(o){const m=(RM[S.room]||[]).slice().reverse().find(x=>x.user_id===o)||{},u=LIVE[o]||{},st=u.st;
@@ -2190,7 +2300,7 @@ app.addEventListener('submit',e=>{e.preventDefault();const t=e.target;
  if(t.id==='csend'){const i=$('cmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';t.classList.remove('has');if(S.edit){const id=S.edit;S.edit=null;editMsg(id,v);return}const rp=S.reply;S.reply=null;sendMsg(S.lp,v,S.vanish?'vanish':undefined,undefined,rp).catch(er=>{i.value=v;toast('Could not send: '+er.message)});setTimeout(()=>{const x=$('cmsg');x&&x.focus()},0)}
  if(t.id==='gsend'){const i=$('gmsg'),v=i.value.trim().slice(0,1000);if(!v||!S.lp)return;i.value='';gameSay(v);setTimeout(()=>{const x=$('gmsg');x&&x.focus()},0)}
  if(t.id==='rsend'){const i=$('rmsg'),v=i.value.replace(/\s+/g,' ').trim().slice(0,300),r=S.room;if(!v)return;i.value='';
-  sb.rpc('post_room',{p_room:r,p_body:v}).then(x=>{if(x.error){i.value=v;toast(/slow_down/.test(x.error.message)?'Slow down a little 🙂':'Could not send: '+x.error.message);return}
+  sb.rpc('post_room',{p_room:r,p_body:v}).then(x=>{if(x.error){i.value=v;toast(/slow_down/.test(x.error.message)?'Slow down a little 🙂':/room_not_open/.test(x.error.message)?'This room is only for people from that country':/banned/.test(x.error.message)?'Your account is suspended':'Could not send: '+x.error.message);return}
    const L=RM[r]=RM[r]||[];if(!L.some(m=>m.id===x.data))L.push({id:x.data,user_id:uid,nick:ME.nick,avatar:ME.av,body:v,created_at:new Date().toISOString()});render();setTimeout(()=>{const e=$('rmsg');e&&e.focus()},0)})}
  if(t.id==='cform'){const i=$('cansin'),v=i.value.replace(/\s+/g,' ').trim().slice(0,300),o=S.lp,q=S.cq;if(!v)return;t.querySelector('button').disabled=true;
   sb.from('closer_answers').insert({user_id:uid,other_id:o,q,answer:v}).then(async r=>{if(r.error&&r.error.code!=='23505'){toast('Could not save: '+r.error.message);t.querySelector('button').disabled=false;return}
@@ -2229,6 +2339,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.like){likeToggle(d.like,b);return}
  if(d.pview){if(S.sel.size)return;openPic(d.pview);return}
  if(d.scam){act('report');return}
+ if(d.rmsg){rmsgSheet(d.rmsg);return}
+ if(d.hi){sayHi(d.hi,b);return}
+ if(d.bkdl){backupDl(d.bkdl);return}
+ if(d.errfix){b.disabled=true;sb.rpc('admin_error_fixed',{p_sig:d.errfix}).then(r=>{if(r.error)toast('Error: '+r.error.message);loadHealth()});return}
  if(d.fbk){FBS.txt=(($('fbtxt')||{}).value||'');FBS.kind=d.fbk;render();return}
  if(d.fbdone){b.disabled=true;sb.rpc('admin_feedback_done',{p_id:+d.fbdone,p_done:d.v==='1'}).then(r=>{if(r.error)toast('Error: '+r.error.message);loadFB()});return}
  if(d.p1){if(S.sel.size)return;openOnce(d.p1,b);return}
@@ -2282,6 +2396,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='fbsend'){fbSend();return}
  if(a==='fbagain'){FBS.sent=false;render();return}
  if(a==='fback'){S.view='fback';FB=null;render();window.scrollTo(0,0);return}
+ if(a==='health'){S.view='health';HEALTH=null;render();window.scrollTo(0,0);return}
+ if(a==='healthre'){HEALTH=null;render();return}
+ if(a==='bknow'){backupNow();return}
+ if(a==='status'){statusCard();return}
  if(a==='roomsv'){S.view='roomsv';render();window.scrollTo(0,0);return}
  if(a==='editprof'){S.view='editprof';render();window.scrollTo(0,0);return}
  if(a==='likesv'){S.view='likes';loadLikes();render();window.scrollTo(0,0);return}
@@ -2370,6 +2488,8 @@ $('mod').addEventListener('change',e=>{if(e.target.id==='autotr'){ls.set('pehcha
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')return closeModal();const b=e.target.closest('button');if(b)act(b.dataset.m,b)});
 function act(m,b){const o=S.lp;
  if(m==='no')closeModal();
+ if(m&&m.startsWith('rrep:')){const id=+m.slice(5);closeModal();sb.rpc('report_room_msg',{p_id:id}).then(r=>{if(r.error){toast(/too_many/.test(r.error.message)?'Too many reports today':'Could not report: '+r.error.message);return}if(r.data==='hidden'||r.data==='gone')roomDrop(id);toast(r.data==='hidden'?'🚩 Reported. The message was removed.':'🚩 Thanks! The Pehchaan team will check it.')});return}
+ if(m&&m.startsWith('rdel:')){const id=+m.slice(5);closeModal();sb.rpc('admin_delete_room_msg',{p_id:id}).then(r=>{if(r.error){toast('Error: '+r.error.message);return}roomDrop(id);toast('🗑️ Message deleted')});return}
  if(m&&m.startsWith('nsview:')){const [,id,go]=m.split(':');NSFWOK.add(id);closeModal();if(go==='o')openOnce(id,null,true);else openPic(id,true);render();return}
  if(m==='nsrep'){act('rep',{dataset:{r:'Sent a nude photo'}});return}
  if(m==='newgroup2'){ddClose();S.gsel=null;S.gnm='';S.gem='👥';newGroupSheet();return}
@@ -2470,7 +2590,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-1534';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.21-1706';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
