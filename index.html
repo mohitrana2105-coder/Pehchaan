@@ -1008,6 +1008,76 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .call.mini.vid .cinfo{position:absolute;left:0;right:0;bottom:34px;text-shadow:0 1px 3px #000}
 .call.mini .cbtns{position:relative;bottom:auto;gap:0}.call.mini .cbtns button:not(.end){display:none}.call.mini .cbtns .end{width:32px;height:32px;font-size:15px}
 .call.mini.vid .cbtns{position:absolute;bottom:4px}
+
+/* ===== Game Zone (Play tab) ===== */
+body[data-zone=play]{background:#0b0716;background-image:radial-gradient(120% 55% at 0% -5%,#5a1b86 0,transparent 60%),radial-gradient(80% 45% at 110% 25%,#0d4f86aa 0,transparent 60%),radial-gradient(70% 40% at 50% 110%,#7a1550aa 0,transparent 60%);background-attachment:fixed;color:#f4ecff}
+body[data-zone=play] .appbar{background:#0b0716b3;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 #ffffff12}
+body[data-zone=play] .appbar h1{font-family:'Cinzel',Georgia,serif;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#ffe7a3,#e7a72f);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-zone=play] .appbar .ib{color:#f4ecff}
+body[data-zone=play] .tabs{background:#1a1030e6!important;border:1px solid #ffffff1a!important;box-shadow:0 10px 30px #0009!important}
+body[data-zone=play] .tabs button{color:#bfaee0}
+.gz{display:flex;flex-direction:column;gap:12px;padding:4px 12px 24px}
+.gzhead{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#ffffff14,#ffffff06);border:1px solid #ffffff1c}
+.gzhead .av{box-shadow:0 0 0 2px #e7c66b,0 0 16px #e7c66b66}
+.gzme{flex:1;min-width:0;display:grid;gap:3px}.gzme b{font-size:16px;color:#fff}.gzme span{font-size:12px;color:#d9c8ff}
+.gzxp{height:6px;border-radius:9px;background:#ffffff1a;overflow:hidden}.gzxp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd76a,#ff7ac0);box-shadow:0 0 10px #ffd76a}
+.gzcoin{border-radius:999px;padding:8px 12px;min-height:0;background:linear-gradient(135deg,#3b2410,#8a5a10);color:#ffe7a3;font-weight:800;border:1px solid #e7c66b66;font-size:14px}
+.gzsec{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ffd76a;padding:6px 4px 0}
+.gzlive{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.gzlive::-webkit-scrollbar{display:none}
+.gzg{flex:0 0 108px;display:grid;justify-items:center;gap:3px;padding:12px 6px 10px;border-radius:18px;background:#ffffff10;border:1px solid #ffffff1f;color:#fff;position:relative;min-height:0}
+.gzg>b{position:absolute;top:6px;right:8px;font-size:18px}.gzg span{font-weight:700;font-size:13px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gzg small{font-size:11px;color:#cbb8ef}
+.gzg.my{border-color:#ffd76a;box-shadow:0 0 0 1px #ffd76a,0 0 18px #ffd76a55;animation:gzpulse 1.8s ease-in-out infinite}.gzg.my small{color:#ffd76a;font-weight:700}
+@keyframes gzpulse{50%{box-shadow:0 0 0 1px #ffd76a,0 0 28px #ffd76a99}}
+.gzhero{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:26px;min-height:0;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#ff3d7f,#9b3cff 60%,#3a1a8a);box-shadow:0 14px 34px #9b3cff55,inset 0 1px 0 #ffffff40}
+.gzhero:before{content:'';position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(#ffffff40,transparent 65%)}
+.gzboard{flex:0 0 112px;height:112px;border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px;background:#fff;position:relative;transform:rotate(-8deg);box-shadow:0 10px 24px #0006}
+.gzboard i{border-radius:9px}.gzboard i:nth-child(1){background:#2fb24c}.gzboard i:nth-child(2){background:#2f6fe0}.gzboard i:nth-child(3){background:#e0304f}.gzboard i:nth-child(4){background:#f4c21f}
+.gzboard b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;filter:drop-shadow(0 4px 6px #0007);animation:gzdice 3s ease-in-out infinite}
+@keyframes gzdice{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-25deg) scale(1.1)}90%{transform:rotate(20deg)}}
+.gzht{display:grid;gap:3px;position:relative}.gzht em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#ffe7a3}
+.gzht strong{font-family:'Cinzel',Georgia,serif;font-size:30px;font-weight:900;line-height:1}.gzht small{font-size:12.5px;opacity:.9}
+.gzht u{text-decoration:none;justify-self:start;margin-top:6px;padding:7px 14px;border-radius:999px;background:#fff;color:#7a1f9c;font-weight:800;font-size:13px;box-shadow:0 4px 12px #0004}
+.gzrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gzc{position:relative;display:grid;justify-items:start;gap:2px;text-align:left;padding:14px;border-radius:22px;min-height:118px;color:#fff;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 8px 22px #0005,inset 0 1px 0 #ffffff30}
+.gzc b{font-size:34px;line-height:1.1;margin-bottom:auto;filter:drop-shadow(0 4px 6px #0005)}.gzc strong{font-size:15px;font-weight:800}.gzc small{font-size:11.5px;opacity:.85}
+.gzc em{position:absolute;top:12px;right:12px;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.6px;padding:3px 7px;border-radius:999px;background:#ff2d55;color:#fff;box-shadow:0 0 10px #ff2d55}
+.gzc.w{grid-column:1/-1;min-height:84px}
+.c-sn{background:linear-gradient(145deg,#1f9d55,#0d5c3a)}.c-cd{background:linear-gradient(145deg,#2563eb,#3b1a8a)}
+.c-tod{background:linear-gradient(145deg,#ff3d6e,#a0124a)}.c-hh{background:linear-gradient(145deg,#ff7ab6,#b03cff)}.c-cl{background:linear-gradient(145deg,#c2185b,#5b1a7a)}
+.c-rq{background:linear-gradient(145deg,#ff9a8b,#ff4f9a)}.c-tot{background:linear-gradient(145deg,#7c4dff,#2b1a6a)}
+.gzshoot{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:22px;min-height:0;color:#fff;background:linear-gradient(120deg,#1b2230,#2d3a2a 55%,#4a3a12);border:1px solid #e7c66b55;box-shadow:0 8px 22px #0006}
+.gzx{flex:0 0 58px;height:58px;border-radius:50%;border:3px solid #ff3b3b;position:relative;box-shadow:0 0 14px #ff3b3b88}
+.gzx:before,.gzx:after{content:'';position:absolute;background:#ff3b3b}.gzx:before{left:50%;top:-8px;bottom:-8px;width:2px;transform:translateX(-50%)}.gzx:after{top:50%;left:-8px;right:-8px;height:2px;transform:translateY(-50%)}
+.gzx i{position:absolute;inset:20px;border-radius:50%;background:#ff3b3b}
+.gzst{flex:1;display:grid;gap:2px}.gzst em{font-style:normal;font-size:11px;font-weight:800;color:#ffd76a;letter-spacing:.5px;text-transform:uppercase}.gzst strong{font-size:18px;font-weight:800}.gzst small{font-size:12px;opacity:.8}
+.gzshoot>i,.gzlb>i{font-style:normal;font-size:26px;opacity:.7}
+.gzlb{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;min-height:0;color:#fff;background:linear-gradient(135deg,#3b2410,#8a5a10 55%,#e3a72f);box-shadow:0 8px 22px #b8860b44}
+.gzlb b{font-size:30px}.gzlb span{flex:1;display:grid}.gzlb small{opacity:.85;font-size:12px}
+/* ===== Love zone (Chats list) ===== */
+body[data-zone=chats]{background:light-dark(#fff4f8,#1a0d1f);background-image:radial-gradient(90% 40% at 100% 0,light-dark(#ffd6e7,#4a1840) 0,transparent 70%),radial-gradient(80% 40% at 0 100%,light-dark(#eadcff,#2a1650) 0,transparent 70%);background-attachment:fixed}
+body[data-zone=chats] .appbar{background:light-dark(#fff4f8cc,#1a0d1fcc);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body[data-zone=chats] .appbar h1{font-family:'Pacifico',cursive;font-weight:400;font-size:26px;background:linear-gradient(90deg,#ff4f9a,#9b3cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-zone=chats] .crow{background:light-dark(#ffffffcc,#ffffff0d);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffe1ee,#ffffff14);box-shadow:0 6px 20px rgb(214 36 122/.08)}
+body[data-zone=chats] .crow .av{box-shadow:0 0 0 2px light-dark(#fff,#1a0d1f),0 0 0 4px #ff9cc8}
+/* ===== Home: compact shortcuts ===== */
+.htiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:2px 10px 14px!important}
+.htile{min-height:0!important;padding:10px 2px 8px!important;border:0!important;background:none!important;box-shadow:none!important;align-items:center!important;text-align:center!important;gap:6px!important}
+.htile b{width:58px;height:58px;border-radius:20px!important;display:grid!important;place-items:center;font-size:28px!important;margin:0!important;box-shadow:0 6px 16px rgb(155 60 255/.18)}
+.htile.t1 b{background:linear-gradient(145deg,#ffe0ea,#ffb3cc)!important}.htile.t2 b{background:linear-gradient(145deg,#dff1ff,#a8d4ff)!important}.htile.t3 b{background:linear-gradient(145deg,#ddfbe9,#9fe8c0)!important}.htile.t4 b{background:linear-gradient(145deg,#efe3ff,#cdb2ff)!important}
+.htile strong{font-size:12.5px!important;font-weight:700}.htile span{display:none!important}
+.htile:before,.htile:after{display:none!important}
+/* ===== Chat: softer, warmer love wallpaper ===== */
+.chatv.t-blush .msgs{background-image:radial-gradient(260px 200px at 85% 18%,rgb(255 120 180/.16),transparent 70%),radial-gradient(240px 220px at 10% 70%,rgb(160 100 255/.13),transparent 70%)}
+.chatv .m.s{font-size:11.5px!important;padding:5px 10px!important;border-radius:12px!important;background:light-dark(#ffffffb3,#ffffff12)!important;backdrop-filter:blur(6px);color:light-dark(#8a5a72,#e9c9dc)!important;box-shadow:none!important}
+.chatv .adbar{font-size:11.5px!important}
+.chatv.t-blush .ch-bar .inp{background:light-dark(#ffffffd9,#2a1530d9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid light-dark(#ffd6e7,#ffffff14)}
+.chatv.t-blush .ch-top .av{box-shadow:0 0 0 2px #fff,0 0 0 4px #ff9cc8}
+
+body[data-zone=chats] .nightban{padding:8px 10px 8px 14px!important;border-radius:16px!important;margin:4px 12px 8px!important;min-height:0}
+body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban>span{font-size:0}body[data-zone=chats] .nightban>span strong{font-size:14px;display:block}
+.lovenew{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:14px 12px 4px;padding:14px 16px;border-radius:22px;text-align:left;min-height:0;color:#fff;background:linear-gradient(135deg,#ff6fae,#b04bff);box-shadow:0 10px 24px rgb(214 36 122/.25);position:relative;overflow:hidden}
+.lovenew:before{content:'💗';position:absolute;right:46px;top:-8px;font-size:54px;opacity:.18;transform:rotate(18deg)}
+.lovenew b{font-size:30px}.lovenew span{flex:1;display:grid}.lovenew strong{font-size:15.5px}.lovenew small{font-size:12px;opacity:.9}.lovenew i{font-style:normal;font-size:24px;opacity:.8}
 </style>
 </head>
 <body>
@@ -1022,7 +1092,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-1833"></script>
+<script src="pt.js?v=2026.12.22-1905"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1356,6 +1426,7 @@ function render(){
  else if(S.view==='editprof')h=vEditProf();
  else if(S.view==='likes')h=likesCard()||'<div class="empty">Loading…</div>';
  else h={home:vHome,discover:vHome,chats:vChats,rooms:vRooms,play:vPlay,profile:vProfile}[S.tab]();
+ {const z=!uid||S.banned?'':S.view==='chat'?'chat':!S.view&&S.tab==='play'?'play':!S.view&&S.tab==='chats'?'chats':!S.view&&S.tab==='home'?'home':'';if(document.body.dataset.zone!==z)document.body.dataset.zone=z}
  if(h===render.lastH){render.tabsOnly=true}else{render.lastH=h;app.innerHTML=h}
  {const L=document.getElementById('gfxl');if(L)L.hidden=S.view!=='lgame'}
  {const v=document.getElementById('vcam');if(v&&VF.stream&&v.srcObject!==VF.stream){v.srcObject=VF.stream;v.play().catch(()=>{})}}
@@ -1743,7 +1814,7 @@ function vChats(){const q=(S.q||'').trim().toLowerCase(),fl=S.filt||'all',inc=in
  return `<div class="clist">${head}${nb}${missCard(all)}<div class="sectl">💌 Your chats</div>${[...f.map(o=>({k:'u:'+o,o,t:(SUM[o]||{}).t||0})),...gl.map(g=>({k:'g:'+g.id,g,t:g.t}))].sort((a,b)=>(isPin(b.k)-isPin(a.k))||(b.t-a.t)).map(({o,g,k:pk})=>{if(g)return `<button class="crow" data-grp="${g.id}"><div class="av gav">${esc(g.emoji)}</div><div class="pi"><div class="top"><span class="nm" translate="no">${esc(g.name)} <i class="bondi">👥</i></span><span class="tm ${g.unread?'u':''}">${g.t?listTime(g.t):''}</span></div><div class="bot"><span class="prev" translate="no">${esc(grpLabel(g))}</span><span class="meta">${isPin(pk)?'<span class="pinI">📌</span>':''}${g.unread?`<span class="pill">${g.unread}</span>`:''}</span></div></div></button>`;const u=LIVE[o]||{},s=SUM[o]||{},k=streak(o),ty=(TYPING[o]||0)>Date.now();
   const pv=ty?'<span class="typing">typing…</span>':s.del?`${sv('block')}<i>${s.mine?'You deleted this message':'This message was deleted'}</i>`:s.last?`${s.mine?sv(s.lseen?'dcheck':'check',s.lseen?'seen':''):''}${esc(s.last)}`:'Say hi! 👋';
   return `<button class="crow" data-chat="${esc(o)}">${avh(o,u.av,'',online(o))}<div class="pi"><div class="top"><span class="nm" translate="no">${esc(u.nick||'Friend')}${crown(u)}${gtag(u)}<i class="bondi" title="${bond(o).name}">${bond(o).em}</i></span><span class="tm ${s.unread?'u':''}">${s.t?listTime(s.t):''}</span></div>
-   <div class="bot"><span class="prev"${trMsgs()?"":" translate=\"no\""}>${pv}</span><span class="meta">${isPin(pk)?'<span class="pinI">📌</span>':''}${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}</div>`}
+   <div class="bot"><span class="prev"${trMsgs()?"":" translate=\"no\""}>${pv}</span><span class="meta">${isPin(pk)?'<span class="pinI">📌</span>':''}${k?`<span class="small">🔥${k}</span>`:''}${s.unread?`<span class="pill">${s.unread}</span>`:''}</span></div></div></button>`}).join('')||'<div class="empty">No chats found</div>'}<button class="lovenew" data-a="random"><b>💞</b><span><strong>${ptT('Start a new love story')}</strong><small>${ptT('Talk to someone new · free & anonymous')}</small></span><i>›</i></button></div>`}
 
 function earnCard(){const sp=spunToday();
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Quick games ⭐</h2><b class="ptsb">⭐ ${PTS.points}</b></div>
@@ -1786,10 +1857,18 @@ function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards'||k==='snakes')
  if(k==='tod'){S.lp=o;joinPair(o);S.deck='truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(k==='closer')return openCloser(o);
  S.lp=o;S.lg=k;S.lq=0;const A=ga(o),n=QS(k).length;while(A.me[k][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(o);render();window.scrollTo(0,0)}
-function vPlay(){const f=friends();
- return `${myGamesCard()}<button class="lbban" data-a="lb"><b>🏆</b><span><b>Weekly leaderboard</b><small>Top 3 win coins every Monday</small></span><i>›</i></button>${gamesHub()}`;
- return `${earnCard()}${packsCard()}
-  ${f.length?`<div class="card"><h2>Best matches 💞</h2><div class="list">${f.map(o=>[o,compat(o)]).filter(x=>x[1]).sort((a,b)=>b[1].pct-a[1].pct).slice(0,5).map(([o,c],i)=>`<div class="it"><b style="width:24px">${i+1}</b>${avh(o,(LIVE[o]||{}).av,'sm')}<div class="pi"><b>${esc((LIVE[o]||{}).nick)}</b><span class="small">${c.n} questions played</span></div><b>${c.pct}%</b></div>`).join('')||'<div class="empty">Play a game to see your best matches.</div>'}</div></div>`:''}`}
+function vPlay(){const c=cardGet(),L=c?lvOf(c.xp):null,G=k=>GAMES.find(x=>x[0]===k);
+ const card=(k,cls,tag)=>{const g=G(k);return `<button class="gzc ${cls}" data-gpick="${k}"><b>${g[1]}</b><strong>${g[2]}</strong><small>${g[3]}</small>${tag?`<em>${tag}</em>`:''}</button>`};
+ return `<div class="gz">
+ <div class="gzhead">${avh(uid,ME.av,'sm')}<div class="gzme"><b translate="no">${esc(ME.nick)}</b>${L?`<span>${L.em} Lv ${L.l} · ${esc(ptT(L.name))}</span><div class="gzxp"><i style="width:${L.pct}%"></i></div>`:'<span>…</span>'}</div><button class="gzcoin" data-a="store">🪙 ${(WALLET.coins||0).toLocaleString()}</button></div>
+ ${myGamesCard()}
+ <button class="gzhero" data-gpick="ludo"><span class="gzboard"><i></i><i></i><i></i><i></i><b>🎲</b></span><span class="gzht"><em>🔥 ${ptT('Most played')}</em><strong>Ludo</strong><small>${ptT('Live with a friend or the computer')}</small><u>▶ ${ptT('Play now')}</u></span></button>
+ <button class="gzlb" data-a="lb"><b>🏆</b><span><strong>Weekly leaderboard</strong><small>Top 3 win coins every Monday</small></span><i>›</i></button>
+ <div class="gzsec">⚔️ ${ptT('Live 1 vs 1')}</div>
+ <div class="gzrow">${card('snakes','c-sn','LIVE')}${card('cards','c-cd','LIVE')}</div>
+ <button class="gzshoot" data-gpick="shoot"><span class="gzx"><i></i></span><span class="gzst"><em>🎯 ${ptT('Solo')}</em><strong>Sharp Shooter</strong><small>${ptT('7 guns · 20 missions · sniper')}</small></span><i>›</i></button>
+ <div class="gzsec">💞 ${ptT('Games for two hearts')}</div>
+ <div class="gzrow g2">${card('tod','c-tod')}${card('hh','c-hh')}${card('closer','c-cl')}${card('rq','c-rq')}${card('tot','c-tot w')}</div></div>`}
 
 function badges(){const sent=Object.values(SUM).reduce((a,s)=>a+(s.sentByMe||0),0),night=Object.values(SUM).some(s=>s.night),best=Math.max(0,...friends().map(streak)),games=friends().some(o=>{const A=ga(o);return A.me.tot.filter(Boolean).length>=Q.length||A.me.rq.filter(Boolean).length>=RQ.length}),fc=friends().length;
  return [['💬','Chatterbox','Send 50 messages',sent>=50],['🎮','Game master','Finish a whole game',games],['🦉','Night owl','Chat after 11 PM',night],['🔥','On fire','3-day streak',best>=3],['🤝','Social','Make 3 friends',fc>=3],['❓','Daily thinker','Answer today',DAILY.mine!=null]]}
@@ -2940,9 +3019,8 @@ function vLGame(){const g=GM[S.gid];if(!g)return '<div class="gfs"><div class="e
  ${S.gstk?gStkTray():''}<div class="ebar"><button class="ecb" data-a="gchat" aria-label="Chat">💬${unread?`<i class="gdot">${unread}</i>`:''}</button><button class="esk ${S.gstk?'on':''}" data-a="gstk" aria-label="Stickers">🎴</button>${GEMOJ.map(e=>`<button data-emo="${e}" aria-label="Send ${e}">${e}</button>`).join('')}</div>
  ${done}
  ${S.gchat?`<div class="gchatbox"><div class="gch-h"><b translate="no">💬 ${esc(u.nick)}</b><span><button class="trtog" data-m="clpick">🌐 ${autoTr()?esc(langName(chatLang())||chatLang()):'Translate off'}</button><button class="ib" data-a="gchat" aria-label="Close chat">✕</button></span></div><div class="small trnote">${autoTr()?'Messages are translated into your language automatically ✨':'Turn on to read every language'}</div><div class="qchat">${(queueTr(QCHAT.concat(g.bot?BOTCHAT.filter(x=>x[0]==='a').map(x=>x[1]):ms.filter(m=>m[0]==='a'&&m[4]==='text').map(m=>m[1]))),QCHAT).map(q=>{const t=chatLang()==='en'?q:(trGet(q)||q);return `<button data-qc="${esc(t)}">${esc(t)}</button>`}).join('')}</div><div class="gchat" id="gmsgs"${trMsgs()?'':' translate="no"'}>${g.bot?(BOTCHAT.slice(-20).map(([sd,t])=>{const tr=sd==='a'&&autoTr()?trGet(t):'';return `<div class="m ${sd}"><span translate="no">${esc(tr||t)}</span>${tr?`<span class="trl">🌐 ${esc(t)}</span>`:''}</div>`}).join('')||'<div class="m s">Say something to the bot! 🤖</div>'):(ms.map(m=>msgHtml(m)).join('')||'<div class="m s">Say something while you play! 😄</div>')}</div><form class="bar2" id="gsend"><input id="gmsg" placeholder="Message…" maxlength="1000" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${sv('send')}</button></form></div>`:''}</div>`}
-function myGamesCard(){const L0=Object.values(GM).filter(g=>g.status==='playing');if(!L0.length)return '';const L=L0.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)).slice(0,6);
- return `<div class="card"><h2>🎲 Live Ludo & 🃏 Cards</h2><span class="small">Your live games. You can chat inside every game.</span>
-  ${L.length?`<div class="list">${L.map(g=>{const o=gOther(g),u=LIVE[o]||{};return `<button class="it" data-game="${g.id}">${avh(o,u.av,'sm')}<span class="pi"><b>${g.kind==='ludo'?'🎲 Ludo':g.kind==='snakes'?'🐍 Snakes & Ladders':'🃏 Cards'} with ${esc(u.nick||'friend')}</b><span class="small">${g.turn===uid?'⭐ Your turn':'Their turn'}</span></span>${g.turn===uid?'<span class="pill">!</span>':''}</button>`}).join('')}</div>`:''}</div>`}
+function myGamesCard(){const L=Object.values(GM).filter(g=>g.status==='playing'&&!g.bot).sort((a,b)=>(b.turn===uid)-(a.turn===uid)||Date.parse(b.updated_at)-Date.parse(a.updated_at)).slice(0,8);if(!L.length)return '';
+ return `<div class="gzsec">🟢 ${ptT('Your live games')}</div><div class="gzlive">${L.map(g=>{const o=gOther(g),u=LIVE[o]||{},my=g.turn===uid;return `<button class="gzg ${my?'my':''}" data-game="${g.id}">${avh(o,u.av,'sm')}<b>${g.kind==='ludo'?'🎲':g.kind==='snakes'?'🐍':'🃏'}</b><span translate="no">${esc(u.nick||'Friend')}</span><small>${my?'⭐ '+ptT('Your turn'):ptT('Their turn')}</small></button>`}).join('')}</div>`}
 
 // ---------- romantic chat: themes, reactions, replies, love rain ----------
 const HEARTP='M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z';
@@ -3501,7 +3579,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-1833';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-1905';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
