@@ -122,13 +122,16 @@ h1{margin:14px 0 4px;font-size:34px;font-family:Pacifico,'Brush Script MT',cursi
   var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var isAndroid=/android/i.test(ua);
   var inApp=/FBAN|FBAV|Instagram|Line\/|Snapchat|Twitter|; wv\)|WhatsApp/i.test(ua);
+  // browsers that cannot install web apps (Opera Mini, UC, Phoenix, MIUI, Huawei, Firefox, KaiOS...) get the 'Open in Chrome' screen too
+  var badBrowser=isAndroid&&!/Chrome\/\d/i.test(ua)||/OPR\/|Opera Mini|OPiOS|UCBrowser|UCWEB|PHX\/|MiuiBrowser|HuaweiBrowser|HeyTapBrowser|Firefox|KAIOS|YaBrowser/i.test(ua)&&!/SamsungBrowser/i.test(ua);
+  if(badBrowser)inApp=true;
   var deferred=null;
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
   if(isIOS){show('s-ios');var safari=/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV/i.test(ua);$('ios-other').classList.toggle('hide',safari);}
   else if(isAndroid){
     show(inApp?'s-android-other':'s-android');
     var here=location.href.replace(/^https?:\/\//,'');
-    $('open-chrome').href='intent://'+here+'#Intent;scheme=https;package=com.android.chrome;end';
+    $('open-chrome').href='intent://'+here+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
     if(!inApp){
       $('install').onclick=function(){
         if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted'){show('s-done');setTimeout(function(){location.href=appUrl},1500)}deferred=null})}
