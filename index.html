@@ -1002,7 +1002,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-0856"></script>
+<script src="pt.js?v=2026.12.22-0919"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1904,7 +1904,14 @@ function vMatch(){if(S.matching)return `<div class="card" style="text-align:cent
 
 function matchesToday(){return (ls.get('pehchaan.m.'+today())||0)}
 function myBoost(){const t=ME.boost_until?Date.parse(ME.boost_until):0;return t>Date.now()?t:0}
+// Inside the Google Play app (Trusted Web Activity) we never show outside payments: Play's payments policy.
+var PLAYAPP=(()=>{try{if(/^android-app:\/\/io\.github\.mohitrana2105coder\.pehchaan/.test(document.referrer||''))sessionStorage.setItem('pehchaan.play','1');return sessionStorage.getItem('pehchaan.play')==='1'}catch(_){return false}})();
 function vStore(){const p=isPrem();
+ if(PLAYAPP)return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Store</h2><button class="ghost sm" data-a="back">Back</button></div>
+  <div style="display:flex;gap:12px;align-items:center"><b style="font-size:34px">🪙 ${WALLET.coins}</b><span class="small">coins${p?'<br>👑 Premium until '+esc(new Date(WALLET.premium_until).toLocaleDateString()):''}</span></div></div>
+ <div class="card"><h2>🪙 How to get free coins</h2><ul class="perks"><li>🏆 Finish in the top 3 of a weekly leaderboard</li><li>📅 Win the monthly board</li><li>🎁 Invite friends who join</li></ul>
+  <button class="btn" data-a="lb">🏆 See leaderboards</button></div>
+ <div class="card"><div class="small">Use coins for: 🎁 gifts in chat (🌹10 🍫20 🧸50 💍100) · 🚀 Boost to the top of Discover for 30 min (50) · ⭐ Super request that stands out (20)</div><span class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a> · <a href="child-safety.html">Child safety</a></span></div>`;
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Store</h2><button class="ghost sm" data-a="back">Back</button></div>
   <div style="display:flex;gap:12px;align-items:center"><b style="font-size:34px">🪙 ${WALLET.coins}</b><span class="small">coins${p?'<br>👑 Premium until '+esc(new Date(WALLET.premium_until).toLocaleDateString()):''}</span></div></div>
  <div class="card plan"><h2>👑 Premium</h2><ul class="perks"><li><b>Unlimited</b> live matches (free: ${FREE_MATCHES} a day)</li><li><b>1 free 🚀 Boost</b> every day</li><li><b>👑 badge</b> next to your name</li><li><b>+100 coins</b> every month</li></ul>
@@ -2963,7 +2970,7 @@ async function playIntro(o){const {data:p}=await sb.from('profiles').select('voi
 
 // ---------- money ----------
 function loadScript(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){ok();return}const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.append(sc)})}
-async function buy(product){toast('Opening payment…');
+async function buy(product){if(PLAYAPP)return;toast('Opening payment…');
  const {data,error}=await sb.functions.invoke('create-order',{body:{product}});
  let err=data&&data.error;if(error&&!err){try{const j=await error.context.json();err=j.error;if(j.detail)err+=': '+j.detail}catch(_){err='network'}}
  if(err){toast(/not_configured/.test(err)?'Payments are not switched on yet. Please try again later.':'Could not start payment ('+err+')');return}
@@ -3144,7 +3151,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.pav){ME.av=d.pav;render();return}
  if(d.pint){ME.ints=ME.ints.includes(d.pint)?ME.ints.filter(x=>x!==d.pint):[...ME.ints,d.pint].slice(-3);render();return}
  if(d.mood!=null){ME.mood=ME.mood===d.mood?'':d.mood;render();return}
- if(d.buy){b.disabled=true;buy(d.buy).finally(()=>{b.disabled=false});return}
+ if(d.buy){if(PLAYAPP)return;b.disabled=true;buy(d.buy).finally(()=>{b.disabled=false});return}
  if(d.super){b.disabled=true;superReq(d.super).finally(render);return}
  if(d.add){b.disabled=true;addFriend(d.add).catch(er=>{toast('Could not send request: '+er.message);render()});return}
  if(d.acc){b.disabled=true;acceptFriend(d.acc).catch(er=>{toast('Could not accept: '+er.message);render()});return}
@@ -3381,7 +3388,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-0856';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-0919';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
