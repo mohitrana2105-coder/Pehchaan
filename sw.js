@@ -2,7 +2,7 @@
 // in the background. The app checks version.json and refreshes itself when an update is ready.
 // Never caches Supabase, translation or any other live data.
 const CACHE = 'pehchaan-v5';
-const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
+const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'];
 const CDN = ['cdn.jsdelivr.net', 'fonts.gstatic.com', 'fonts.googleapis.com'];
 self.addEventListener('install', e => {
@@ -46,7 +46,7 @@ self.addEventListener('push', e => {
     if (wins.some(w => w.visibilityState === 'visible')) return;
     await self.registration.showNotification(d.title || 'Pehchaan', {
       body: d.body || 'You have a new message', tag: d.tag || 'pehchaan', renotify: true,
-      icon: 'icons/icon-192.png', vibrate: [120, 60, 120], data: { url: d.url || './' }
+      icon: 'icons/icon-192.png?v=2', vibrate: [120, 60, 120], data: { url: d.url || './' }
     });
   })());
 });
