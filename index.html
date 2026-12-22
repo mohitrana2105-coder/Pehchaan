@@ -12,9 +12,16 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Pehchaan</title>
-<meta property="og:title" content="Pehchaan 💞 Free chat · Find someone who gets you">
-<meta property="og:description" content="Random chat, live Ludo & cards, night rooms, and secret crush. 100% free.">
-<meta property="og:image" content="https://pehchaanapp.github.io/Pehchaan/icons/icon-512.png">
+<meta property="og:site_name" content="Pehchaan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pehchaan · Free chat &amp; games">
+<meta property="og:description" content="Find someone who gets you. Chat, Ludo, Snakes &amp; Ladders and more. Free, safe and private. 18+.">
+<meta property="og:image" content="https://pehchaanapp.github.io/Pehchaan/icons/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pehchaan · Find someone who gets you">
+<meta property="og:url" content="https://pehchaanapp.github.io/Pehchaan/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#ff4f9a" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -995,7 +1002,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.21-2207"></script>
+<script src="pt.js?v=2026.12.22-0648"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -3374,7 +3381,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.21-2207';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-0648';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
