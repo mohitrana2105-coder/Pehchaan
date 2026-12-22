@@ -1002,7 +1002,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-0919"></script>
+<script src="pt.js?v=2026.12.22-1254"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1011,7 +1011,7 @@ const SB_URL='https://hjewnjloewnqsqgjosdr.supabase.co',SB_KEY='sb_publishable_K
 const AV=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🐧','🐰','🐨','🦄','🐻'];
 const INT=['Music','Cricket','Movies','Travel','Food','Gaming','Books','Fitness','Dance','Art','Tech','Fashion'];
 const MOODS=['','Want to chat 💬','Want to play 🎮','Bored 😴','Feeling romantic 💕','Night owl 🌙','Just looking 👀'];
-const Q=[['Tea','Coffee'],['Mountains','Beach'],['Movie at home','Cinema'],['Early bird','Night owl'],['Biryani','Pizza'],['Texting','Calling'],['Dogs','Cats'],['Rain','Sunshine'],['Bollywood','Hollywood'],['Plan everything','Go with the flow']];
+const Q=[['Tea','Coffee'],['Mountains','Beach'],['Movie at home','Cinema'],['Early bird','Night owl'],['Biryani','Pizza'],['Texting','Calling'],['Dogs','Cats'],['Rain','Sunshine'],['Bollywood','Hollywood'],['Plan everything','Go with the flow'],["Red", "Blue"], ["Pink", "Black"], ["Chocolate", "Ice cream"], ["Sweet", "Spicy"], ["Cake", "Mango"], ["Paris", "Dubai"], ["Brazil", "India"], ["Maldives", "Switzerland"], ["Lisbon", "Cape Town"], ["Kizomba", "Bollywood dance"], ["Football", "Cricket"], ["Summer", "Winter"], ["Sunrise", "Sunset"], ["Stay in", "Go out"], ["Gold", "Silver"], ["Roses", "Sunflowers"], ["Message first", "Wait for them"], ["Cook together", "Eat out"], ["Love letters", "Love songs"], ["Hug", "Kiss on the forehead"], ["Big wedding", "Small wedding"], ["Car ride", "Bike ride"], ["Funny", "Romantic"], ["Selfie", "Photo of the view"], ["Long hair", "Short hair"], ["Old songs", "New songs"], ["Morning call", "Goodnight call"], ["A little jealous", "Never jealous"], ["Surprise gift", "Planned gift"], ["City lights", "Village quiet"]];
 const RQ=[
  ['What is your idea of a perfect first date?',['A long walk and deep talk','Candlelight dinner','Something fun, like bowling','A road trip to nowhere']],
  ['How do you show love?',['Kind words','Small surprises and gifts','Spending quality time','Doing things to help']],
@@ -1022,7 +1022,26 @@ const RQ=[
  ['What would you do on a rainy date?',['Chai and pakode together','Dance in the rain','Cosy movie inside']],
  ['What matters most in a partner?',['Honesty','Loyalty','Fun','Ambition']],
  ['Your love language at 2 AM?',['Long voice calls','Memes and reels','Deep talks','Sleeping 😴']],
- ['Best gift?',['Handwritten letter','Surprise trip','Their time','Food!']]];
+ ['Best gift?',['Handwritten letter','Surprise trip','Their time','Food!']],
+ ["What makes you feel truly loved?", ["Being listened to", "A warm hug", "Being remembered in small things", "Being chosen every day"]],
+ ["After a fight, who should say sorry first?", ["Whoever was wrong", "The one who loves more", "Both together", "Me, I hate fights"]],
+ ["How fast do you fall in love?", ["Very fast", "Slowly, step by step", "Only with the right person", "I am scared to fall"]],
+ ["What hurts you the most in love?", ["Lies", "Being ignored", "Broken promises", "Jealousy"]],
+ ["Your dream life together in 5 years?", ["Travelling the world", "A cosy home together", "Building a business together", "Still laughing like kids"]],
+ ["When you miss someone, you…", ["Text them right away", "Listen to our songs", "Look at old photos", "Act like I don't 😅"]],
+ ["Long distance love?", ["Yes, love can wait", "Only for a short time", "No, I need them near"]],
+ ["What do you notice first?", ["Eyes", "Smile", "Voice", "Style"]],
+ ["Your perfect way to say “I love you”?", ["Say it face to face", "Write it in a letter", "Show it, not say it", "A surprise moment"]],
+ ["How often should couples talk?", ["All day long", "Morning and night", "When there is something to say"]],
+ ["What keeps love alive?", ["Trust", "Fun and laughter", "Respect", "Little surprises"]],
+ ["Your heart is…", ["Soft and caring", "Strong but loyal", "Shy but deep", "Wild and free"]],
+ ["When you are sad, you want…", ["A hug, no words", "Someone to listen", "Food and jokes", "Some time alone"]],
+ ["Would you change for love?", ["Yes, if it makes us better", "Small things only", "No, love me as I am"]],
+ ["The best age for marriage?", ["Before 25", "25 to 30", "After 30", "When it feels right"]]];
+// 💑 Him & Her: he answers what he WILL do, she answers what she WANTS. Same answer = perfect for each other.
+const HH=[["When she is upset, what will you do?", "When you are upset, what do you want him to do?", "When your partner is upset, what should happen?", ["A big hug", "Talk calmly", "Some space", "Make them laugh"]], ["How will you surprise her?", "How do you want him to surprise you?", "What is the best surprise for a partner?", ["Flowers 🌹", "Favourite food", "A handwritten letter", "A trip together"]], ["Where will you take her on a first date?", "Where do you want him to take you on a first date?", "Where is the best first date?", ["A nice restaurant", "The beach", "A long drive", "A quiet park"]], ["What will you call her?", "What do you want him to call you?", "What sweet name would you use?", ["Baby", "Amor / Jaan", "Princess / Prince", "Just my name"]], ["How will you show you care for her?", "How should he show that he cares?", "How should a partner show they care?", ["Call every day", "Protect and support", "Remember small things", "Spend time together"]], ["If she is busy all day, you will…", "If you are busy all day, he should…", "If your partner is busy all day…", ["Wait patiently", "Send a sweet message", "Call at night", "Feel a bit jealous 😅"]], ["What will you cook for her?", "What should he cook for you?", "What would you cook for your partner?", ["Breakfast in bed", "A big dinner", "Something sweet", "Order food 😂"]], ["On her birthday you will…", "On your birthday he should…", "On your partner's birthday…", ["Plan a big party", "Spend the whole day together", "Give a special gift", "Wish at 12 midnight"]], ["When she meets your family, you will…", "When you meet his family, you want him to…", "When meeting the family…", ["Stay close by", "Introduce proudly", "Let things flow", "Prepare everyone first"]], ["How will you keep her trust?", "How can he keep your trust?", "How do you keep trust?", ["Always be honest", "Nothing to hide", "Keep every promise", "Always make time"]], ["In a fight, you will…", "In a fight, he should…", "In a fight, a partner should…", ["Say sorry first", "Stay calm and listen", "Wait and talk later", "Hug and end it"]], ["What will you do when she cries?", "When you cry, he should…", "When your partner cries…", ["Wipe the tears and hug", "Stay quiet and listen", "Try to fix the problem", "Make silly jokes"]], ["Your dream home with her?", "Your dream home with him?", "Your dream home together?", ["Big city flat", "House near the beach", "Quiet village home", "Anywhere, if together"]], ["What will you give her on a rainy night?", "What do you want from him on a rainy night?", "What is perfect on a rainy night together?", ["A warm jacket", "Hot tea and talk", "A long call", "A rain dance"]], ["How often will you say “I love you”?", "How often should he say “I love you”?", "How often should couples say “I love you”?", ["Every day", "Only on special days", "Show it, not say it", "Whenever I feel it"]]];
+const hhQ=x=>ME.gender==='male'?x[0]:ME.gender==='female'?x[1]:x[2];
+const QS=g=>g==='tot'?Q:g==='rq'?RQ:HH;
 const DQ=[
  ['If you could live anywhere for a year?',['Mountains','Beach town','Big city','Abroad']],
  ['Perfect Sunday?',['Sleep all day','Friends outing','Movie marathon','Long drive']],
@@ -1253,12 +1272,13 @@ const HIDC=ls.get('pehchaan.hidc')||{};
 const friends=()=>Object.keys(LIVE).filter(k=>LIVE[k].st==='friend'&&!BLOCKED.has(k));
 const listed=o=>!HIDC[o]||((SUM[o]||{}).t||0)>HIDC[o];
 const online=o=>livePeers.some(p=>p.id===o);
-const ga=o=>GA[o]=GA[o]||{me:{tot:[],rq:[]},them:{tot:[],rq:[]}};
+const ga=o=>GA[o]=GA[o]||{me:{tot:[],rq:[],hh:[]},them:{tot:[],rq:[],hh:[]}};
 function addAnswer(r){const mine=r.user_id===uid,o=mine?r.other_id:r.user_id,A=ga(o);(mine?A.me:A.them)[r.game][r.q]={answer:r.answer,own_text:r.own_text?String(r.own_text):''}}
-function compat(o){const A=ga(o);let n=0,m=0;for(const g of ['tot','rq'])A.me[g].forEach((x,i)=>{const y=A.them[g][i];if(x&&y){n++;if(x.answer>=0&&x.answer===y.answer)m++}});return n?{pct:Math.round(m/n*100),n}:null}
+function compat(o){const A=ga(o);let n=0,m=0;for(const g of ['tot','rq','hh'])A.me[g].forEach((x,i)=>{const y=A.them[g][i];if(x&&y){n++;if(x.answer>=0&&x.answer===y.answer)m++}});return n?{pct:Math.round(m/n*100),n}:null}
 function pts(o){const A=ga(o);let p=0;
  A.me.tot.forEach((m,i)=>{const t=A.them.tot[i];if(m&&t)p+=m.answer===t.answer?10:3});
  A.me.rq.forEach((m,i)=>{const t=A.them.rq[i];if(m&&t)p+=(m.answer>=0&&m.answer===t.answer)?15:(m.answer===-1||t.answer===-1)?8:5});
+ A.me.hh.forEach((m,i)=>{const t=A.them.hh[i];if(m&&t)p+=m.answer===t.answer?20:6});
  return p+Math.min(((SUM[o]||{}).count||0)*2,40)+cBoth(o)*6+(MUTUAL.has(o)?30:0)}
 function streak(o){const d=(SUM[o]||{}).both||new Set();let n=0,t=Date.now();if(!d.has(dkey(t)))t-=DAYMS;while(d.has(dkey(t))){n++;t-=DAYMS}return n}
 const unreadTotal=()=>friends().reduce((a,o)=>a+((SUM[o]||{}).unread||0),0);
@@ -1732,7 +1752,7 @@ function vMini(){const g=S.mg;
  if(g==='mem')return `<div class="card"><div class="mgh"><b id="mgs">Pairs 0/6</b><b id="mgt">0s</b></div><div class="memg" id="mga"></div><p class="small" style="text-align:center;margin:0">Find all matching pairs. Under 40 seconds = 10 ⭐</p><div id="mgr"></div></div>`;
  return `<div class="card" style="text-align:center"><h2>Daily Spin 🎡</h2><span class="small">One free spin every day</span><div class="wheelw"><div class="ptr">▼</div><div class="wheel" id="wheel">${[5,10,15,20,25,30].map((v,i)=>`<span style="transform:rotate(${i*60+30}deg) translateY(-78px)">${v}</span>`).join('')}</div></div><button class="btn" data-a="mgspin" id="mgspin">Spin</button><div id="mgr"></div></div>`}
 const gTitle=k=>k==='ludo'?'🎲 Ludo':k==='snakes'?'🐍 Snakes & Ladders':'🃏 Crazy Cards';
-const GAMES=[['shoot','🎯','Sharp Shooter','Solo · shooting range'],['ludo','🎲','Ludo','Live · 2 players'],['snakes','🐍','Snakes & Ladders','Live · 2 players'],['cards','🃏','Crazy Cards','Live card game'],['tod','💋','Truth or Dare','Flirty cards'],['closer','💞','Get Closer','36 deep questions'],['tot','🎮','This or That','Quick choices'],['rq','💕','Romantic Q&A','Love questions']];
+const GAMES=[['shoot','🎯','Sharp Shooter','Solo · shooting range'],['ludo','🎲','Ludo','Live · 2 players'],['snakes','🐍','Snakes & Ladders','Live · 2 players'],['cards','🃏','Crazy Cards','Live card game'],['tod','💋','Truth or Dare','Flirty cards'],['closer','💞','Get Closer','36 deep questions'],['tot','🎮','This or That','Quick choices'],['rq','💕','Romantic Q&A','Love questions'],['hh','💑','Him & Her','Perfect match test']];
 function gamesHub(){return `<div class="card"><h2>🎮 Play with a friend</h2><span class="small">Pick a game, then pick who to play with.</span>
   <div class="games3">${GAMES.map(([k,e,n,d])=>`<button class="gtile" data-gpick="${k}"><b>${e}</b>${n}<span>${d}</span></button>`).join('')}</div></div>`}
 function friendPicker(k){const f=friends().sort((a,b)=>(online(b)-online(a))||(((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0))),G0=GAMES.find(x=>x[0]===k);
@@ -1741,7 +1761,7 @@ function friendPicker(k){const f=friends().sort((a,b)=>(online(b)-online(a))||((
 function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards'||k==='snakes')return newGame(k,o);
  if(k==='tod'){S.lp=o;joinPair(o);S.deck='truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(k==='closer')return openCloser(o);
- S.lp=o;S.lg=k;S.lq=0;const A=ga(o),n=(k==='tot'?Q:RQ).length;while(A.me[k][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(o);render();window.scrollTo(0,0)}
+ S.lp=o;S.lg=k;S.lq=0;const A=ga(o),n=QS(k).length;while(A.me[k][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(o);render();window.scrollTo(0,0)}
 function vPlay(){const f=friends();
  return `${myGamesCard()}<button class="lbban" data-a="lb"><b>🏆</b><span><b>Weekly leaderboard</b><small>Top 3 win coins every Monday</small></span><i>›</i></button>${gamesHub()}`;
  return `${earnCard()}${packsCard()}
@@ -1883,14 +1903,14 @@ function vChat(){const o=S.lp,u=LIVE[o]||{nick:'Friend',av:'🙂'},ty=(TYPING[o]
  const stop=S.srch!=null&&!sel.size?`<div class="ch-top srchtop"><button class="ib" data-a="srchx" aria-label="Close search">${sv('back')}</button><input id="chsearch" placeholder="Search this chat" value="${esc(S.srch)}" autocomplete="off"><span class="small" id="srchn">${S.srch?(SRH.length?(SRH.length-S.sIdx)+'/'+SRH.length:'0'):''}</span><button class="ib" data-a="srchup" aria-label="Older">▲</button><button class="ib" data-a="srchdn" aria-label="Newer">▼</button></div>`:'';
  return `<div class="chatv t-${chatTheme(o)}">${stop||top}${rxb}${rb}${sel.size?'':strip}${info}<div class="msgs" id="msgs"${trMsgs()?"":" translate=\"no\""}>${body}</div>${bar}</div>`}
 
-function vGame(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},g=S.lg,L=g==='tot'?Q.map(x=>[x[0]+' or '+x[1]+'?',x]):RQ,n=L.length,q=Math.min(S.lq,n-1),[title,opts]=L[q],A=ga(o),mine=A.me[g][q],their=A.them[g][q],both=mine&&their;
+function vGame(){const o=S.lp,u=LIVE[o]||{nick:'Friend'},g=S.lg,L=g==='tot'?Q.map(x=>[ptT(x[0])+' '+ptT('or')+' '+ptT(x[1])+'?',x]):g==='hh'?HH.map(x=>[hhQ(x),x[3]]):RQ,n=L.length,q=Math.min(S.lq,n-1),[title,opts]=L[q],A=ga(o),mine=A.me[g][q],their=A.them[g][q],both=mine&&their;
  const lbl=r=>r.answer===-1?'“'+r.own_text+'”':opts[r.answer];
- return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${g==='tot'?'🎮 This or That':'💕 Romantic Q&amp;A'}</b><div class="small">With ${esc(u.nick)} · ${q+1} of ${n} · 💗 ${pts(o)} pts</div></div><button class="ghost sm" data-a="gback">Chat</button></div>
+ return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${g==='tot'?'🎮 This or That':g==='hh'?'💑 Him &amp; Her':'💕 Romantic Q&amp;A'}</b>${g==='hh'?`<div class="small">${ME.gender==='male'?'Answer what you would do. She answers what she wants.':ME.gender==='female'?'Answer what you want. He answers what he would do.':'Answer from your heart.'}</div>`:''}<div class="small">With ${esc(u.nick)} · ${q+1} of ${n} · 💗 ${pts(o)} pts</div></div><button class="ghost sm" data-a="gback">Chat</button></div>
   <div class="rq">${esc(title)}</div>
   <div class="${g==='tot'?'tot':'list'}">${opts.map((t,i)=>`<button data-la="${i}" class="gopt ${mine&&mine.answer===i?'me':''} ${both&&their.answer===i?'her':''}" ${mine?'disabled':''}>${esc(t)}${both&&their.answer===i?` <span class="small">· ${esc(u.nick)}</span>`:''}</button>`).join('')}</div>
   ${!mine&&g==='rq'?`<form class="bar2" id="lown"><input id="lownin" placeholder="Or type your own answer…" maxlength="120" autocomplete="off"><button>Send</button></form>`:''}
   ${mine&&!their?`<p class="small" style="text-align:center">✅ Answer saved. Waiting for ${esc(u.nick)}…</p>`:''}
-  ${both?`<p style="text-align:center;font-weight:800">${mine.answer>=0&&mine.answer===their.answer?(g==='tot'?'✨ Same choice! +10':'💞 You think alike! +15'):(mine.answer===-1||their.answer===-1?'💬 '+esc(u.nick)+': '+esc(lbl(their))+' (+8)':(g==='tot'?'Different choice! +3':'Different hearts, still cute! +5'))}</p>`:''}
+  ${both?`<p style="text-align:center;font-weight:800">${mine.answer>=0&&mine.answer===their.answer?(g==='tot'?'✨ Same choice! +10':g==='hh'?'💘 Perfect for each other! +20':'💞 You think alike! +15'):(mine.answer===-1||their.answer===-1?'💬 '+esc(u.nick)+': '+esc(lbl(their))+' (+8)':(g==='tot'?'Different choice! +3':g==='hh'?'💬 Now you know what '+esc(u.nick)+' feels. +6':'Different hearts, still cute! +5'))}</p>`:''}
   <div class="acts"><button class="ghost" data-a="gprev" ${q===0?'disabled':''}>Previous</button><button class="btn" data-a="gnext">${q<n-1?'Next':'Done'}</button></div></div>`}
 
 function vMatch(){if(S.matching)return `<div class="card" style="text-align:center"><h2>Finding your match…</h2><div class="pulse">${esc(ME.av)}</div><p class="small">Looking for people online who share your interests</p><button class="ghost" data-a="back">Cancel</button></div>`;
@@ -3158,7 +3178,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.chat){if(rowFired&&b.classList.contains('crow')){rowFired=false;return}openChat(d.chat);return}
  if(d.play){d.play===uid?playIntro(uid):playIntro(d.play);return}
  if(d.dq!=null){b.disabled=true;sb.from('daily_answers').insert({user_id:uid,day:today(),answer:+d.dq}).then(r=>{if(r.error&&r.error.code!=='23505')toast('Could not save: '+r.error.message);DAILY.mine=+d.dq;sync(true)});return}
- if(d.pg){S.lp=d.o;S.lg=d.pg;S.lq=0;const A=ga(S.lp),n=(d.pg==='tot'?Q:RQ).length;while(A.me[d.pg][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(S.lp);render();return}
+ if(d.pg){S.lp=d.o;S.lg=d.pg;S.lq=0;const A=ga(S.lp),n=QS(d.pg).length;while(A.me[d.pg][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='play';joinPair(S.lp);render();return}
  if(d.la!=null){b.disabled=true;answerGame(S.lp,S.lg,S.lq,+d.la).catch(er=>toast('Could not save: '+er.message));return}
  if(d.call){startCall(S.lp,d.call==='video');return}
  const a=d.a;
@@ -3257,7 +3277,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='mgstart'){tapStart();return}
  if(a==='mgagain'){S.mg==='tap'?tapStart():memStart();return}
  if(a==='mgspin'){spinGo();return}
- if(a==='games'){modal(`<h2>Play with ${esc((LIVE[S.lp]||{}).nick)}</h2><div class="menu"><button data-m="ng:ludo">🎲 Ludo · live</button><button data-m="ng:cards">🃏 Crazy Cards · live</button><button data-m="tod">💋 Truth or Dare · late-night secrets</button><button data-m="closer">💞 Get Closer · 36 questions</button><button data-m="tot">🎮 This or That</button><button data-m="rq">💕 Romantic Q&amp;A</button></div>`,'bot');return}
+ if(a==='games'){modal(`<h2>Play with ${esc((LIVE[S.lp]||{}).nick)}</h2><div class="menu"><button data-m="ng:ludo">🎲 Ludo · live</button><button data-m="ng:cards">🃏 Crazy Cards · live</button><button data-m="tod">💋 Truth or Dare · late-night secrets</button><button data-m="closer">💞 Get Closer · 36 questions</button><button data-m="tot">🎮 This or That</button><button data-m="rq">💕 Romantic Q&amp;A</button><button data-m="hh">💑 Him &amp; Her · perfect match test</button></div>`,'bot');return}
  if(a==='menu'){dd([['langs',`🌐 Language: ${langName(curLang())}`],['night',`🌙 Night mode: ${({auto:'Auto',on:'On',off:'Off'})[ls.get('pehchaan.night')||'auto']}`],['newgroup2','👥 New group'],['myprof','👤 Profile'],['invite','🔗 Invite friends'],['howto','❓ How Pehchaan works'],['privacy','🔒 Privacy policy']]);return}
  if(a==='info'){S.info=!S.info;render();return}
  if(a==='selx'){S.sel=new Set();render();return}
@@ -3267,7 +3287,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(a==='back'){camStop();VF.job=null;S.sel=new Set();S.info=false;if(S.view==='mini'){mgStop();S.view=null;S.tab='play';render();window.scrollTo(0,0);return}if(S.view==='store'){S.view=S.prevView==='chat'?'chat':null;render();return}const was=S.view;if(was==='chat'&&pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.matching=false;if(was==='chat')S.tab='chats';render()}
  if(a==='gback'){S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}
  if(a==='gprev'){S.lq=Math.max(0,S.lq-1);render()}
- if(a==='gnext'){const n=(S.lg==='tot'?Q:RQ).length;if(S.lq<n-1){S.lq++;render()}else{S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}}
+ if(a==='gnext'){const n=QS(S.lg).length;if(S.lq<n-1){S.lq++;render()}else{S.view=S.from==='play'?null:'chat';if(S.view==='chat')openChat(S.lp);else render()}}
  if(a==='recnote')recStart('note');if(a==='recintro')recStart('intro');if(a==='recstop')recStop(false);if(a==='reccancel')recStop(true);
  if(a==='consent'){b.disabled=true;sb.from('photo_consents').insert({giver:uid,receiver:S.lp}).then(r=>{if(r.error&&r.error.code!=='23505')toast('Could not save: '+r.error.message);else CONS.add(uid+'>'+S.lp);clearPhotos();render()});return}
  if(a==='unshare'){sb.from('photo_consents').delete().eq('giver',uid).eq('receiver',S.lp).then(()=>{CONS.delete(uid+'>'+S.lp);clearPhotos();render()});return}
@@ -3378,7 +3398,7 @@ function act(m,b){const o=S.lp;
  if(m==='delall'){closeModal();delForAll(S.delIds||[]);return}
  if(m&&m.startsWith('g:')){sendGift(m.slice(2));return}
  if(m==='store'){closeModal();S.prevView=S.view;S.view='store';render();window.scrollTo(0,0);return}
- if(m==='tot'||m==='rq'){closeModal();S.lg=m;S.lq=0;const A=ga(o),n=(m==='tot'?Q:RQ).length;while(A.me[m][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='chat';render()}
+ if(m==='tot'||m==='rq'||m==='hh'){closeModal();S.lg=m;S.lq=0;const A=ga(o),n=QS(m).length;while(A.me[m][S.lq]&&S.lq<n-1)S.lq++;S.view='game';S.from='chat';render()}
  if(m==='intro'){closeModal();playIntro(o)}
  if(m==='report')modal(`<h2>Report / Block</h2><p class="small">${esc((LIVE[o]||{}).nick)} will be blocked and can't message or call you. What went wrong?</p><div class="row">${['Abusive messages','Asking for money','Seems under 18','Fake / scam','Just not interested'].map(t=>`<button class="chip" data-m="rep" data-r="${t}">${t}</button>`).join('')}</div><button class="ghost" data-m="no">Cancel</button>`);
  if(m==='rep'){$('modin').innerHTML='<h2>Blocking…</h2>';blockUser(o,b.dataset.r||'Other').then(()=>{$('modin').innerHTML=`<h2>Done</h2><p>Thanks for reporting. ${esc((LIVE[o]||{}).nick)} is blocked.</p><button class="btn" data-m="bdone">OK</button>`},er=>{$('modin').innerHTML=`<h2>Something went wrong</h2><p class="small">${esc(er.message||er)}</p><button class="ghost" data-m="no">Close</button>`})}
@@ -3388,7 +3408,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-0919';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-1254';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
