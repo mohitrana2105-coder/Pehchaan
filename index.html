@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.google.com https://*.googleapis.com https://*.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.googleapis.com https://*.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://hjewnjloewnqsqgjosdr.supabase.co; connect-src 'self' https://hjewnjloewnqsqgjosdr.supabase.co wss://hjewnjloewnqsqgjosdr.supabase.co https://*.googleapis.com https://*.google.com https://cdn.jsdelivr.net; frame-src https://*.google.com https://*.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -176,7 +176,7 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(84px + env(safe-area-inset-b
 @keyframes fxpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-10deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}75%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) scale(.9)}}
 .lboard.shake{animation:shk .45s}@keyframes shk{20%{transform:rotateX(24deg) translateX(-7px)}40%{transform:rotateX(24deg) translateX(7px)}60%{transform:rotateX(24deg) translateX(-4px)}80%{transform:rotateX(24deg) translateX(3px)}}
 .sndb{background:none;border:0;padding:0 2px;min-height:0;font-size:15px;vertical-align:middle}
-.gfs{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#5b2a86,#2a0f4a 55%,#12061f);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.gfs{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);z-index:20;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#5b2a86,#2a0f4a 55%,#12061f);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .gfs.snakes{background:radial-gradient(120% 75% at 50% 10%,#1a7f5a,#0d4f3b 55%,#06261c)}
 .swrap{width:min(100%,calc(100dvh - 330px));margin:0 auto;perspective:1100px}
 .sboard{position:relative;aspect-ratio:1;border-radius:16px;background:#fff;border:7px solid #fff;box-shadow:0 0 0 3px #ffd36b,0 0 0 7px #1f9d5a,0 24px 40px #000a;transform:rotateX(12deg);transform-origin:50% 100%;overflow:visible}
@@ -341,7 +341,7 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .fab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:16px;background:var(--acd);color:var(--onac);display:grid;place-items:center;box-shadow:0 3px 10px rgb(0 0 0/.22);z-index:5;padding:0}
 .fab svg{width:24px;height:24px;fill:currentColor}
 /* chat */
-.chatv{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;background:var(--wall);background-image:radial-gradient(color-mix(in srgb,var(--mut) 13%,transparent) 1px,transparent 1.6px);background-size:22px 22px}
+.chatv{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);z-index:7;display:flex;flex-direction:column;background:var(--wall);background-image:radial-gradient(color-mix(in srgb,var(--mut) 13%,transparent) 1px,transparent 1.6px);background-size:22px 22px}
 .ch-top{display:flex;align-items:center;gap:2px;padding:calc(6px + env(safe-area-inset-top)) 4px 6px 2px;background:var(--card);min-height:58px}
 .ch-top .who{flex:1;display:grid;line-height:1.25;text-align:start;min-height:0;border-radius:6px;padding:2px 6px}
 .ch-top .who b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1007,7 +1007,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-1444"></script>
+<script src="pt.js?v=2026.12.22-1633"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -3425,7 +3425,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-1444';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-1633';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
@@ -3437,6 +3437,12 @@ setInterval(()=>{if(!document.hidden)checkUpdate(false)},3*60*1000);setTimeout((
 startTranslate();
 start().catch(e=>{app.innerHTML=`<div class="card"><h2>Something went wrong</h2><p class="small">${esc(e.message||e)}</p></div>`});
 }
+
+// Keep full-screen chat exactly above the phone keyboard (header never slides off screen)
+(function(){const vv=window.visualViewport;if(!vv)return;const R=document.documentElement.style;
+ const fit=()=>{R.setProperty('--vvh',vv.height+'px');R.setProperty('--vvt',vv.offsetTop+'px');const c=document.querySelector('.chatv');if(c&&document.activeElement&&c.contains(document.activeElement)){const m=c.querySelector('.msgs');if(m&&m.scrollHeight-m.scrollTop-m.clientHeight<220)m.scrollTop=m.scrollHeight}};
+ vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit();
+ document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.chatv'))setTimeout(()=>{window.scrollTo(0,0);fit()},60)})})();
 </script>
 </body>
 </html>
