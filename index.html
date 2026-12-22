@@ -993,6 +993,10 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 
 .adbar{display:block;margin:6px auto 10px;max-width:92%;border:0;border-radius:14px;padding:7px 12px;font-size:12px;background:#9b3cff14;color:inherit;opacity:.85;min-height:0}.adbar.on{background:#d6247a12}.adbar b{color:var(--pk,#d6247a)}
 .adct{font-size:10.5px;opacity:.6;margin:-4px 12px 6px;text-align:left}.adct.b{text-align:right}
+
+.wainv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px 14px;margin:4px 0 10px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;min-height:0;box-shadow:0 6px 16px #128c7e44}
+.wainv>b{font-size:26px}.wainv span{display:flex;flex-direction:column}.wainv span b{font-size:15px}.wainv small{opacity:.9}
+.invban{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff0f7,#f3e8ff);border:1.5px solid #d6247a55}.invban h2{margin:0 0 3px;font-size:17px}.invav{font-size:40px}
 </style>
 </head>
 <body>
@@ -1007,7 +1011,7 @@ body.night .tabs{background:rgb(29 19 48/.85)}
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-1633"></script>
+<script src="pt.js?v=2026.12.22-1758"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1356,7 +1360,7 @@ function render(){
 function refresh(){render()}
 
 function vJoin(){const ok=joinOk(),ay=ageOf(ME.dob);
- return `<button class="lchip" data-a="langs" translate="no">🌐 ${esc(langName(curLang()))}</button><div class="card"><h2>Create your secret identity</h2><p class="small">No real name, no photo on show. Find someone who gets you.</p>
+ return `<button class="lchip" data-a="langs" translate="no">🌐 ${esc(langName(curLang()))}</button>${invBanner()}<div class="card"><h2>Create your secret identity</h2><p class="small">No real name, no photo on show. Find someone who gets you.</p>
   <input id="nick" placeholder="Nickname, e.g. Storm_99" maxlength="16" value="${esc(ME.nick)}" autocomplete="off">
   <div><div class="small">Pick an avatar</div><div class="row">${AV.map(a=>`<button class="av ${ME.av===a?'on':''}" data-av="${a}" aria-label="avatar ${a}">${a}</button>`).join('')}</div></div>
   <div><div class="small">I am</div>${genderPick(ME.gender,'data-jg')}</div>
@@ -1766,7 +1770,7 @@ function gamesHub(){return `<div class="card"><h2>🎮 Play with a friend</h2><s
   <div class="games3">${GAMES.map(([k,e,n,d])=>`<button class="gtile" data-gpick="${k}"><b>${e}</b>${n}<span>${d}</span></button>`).join('')}</div></div>`}
 function friendPicker(k){const f=friends().sort((a,b)=>(online(b)-online(a))||(((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0))),G0=GAMES.find(x=>x[0]===k);
  const bot=(k==='ludo'||k==='cards'||k==='snakes')?`<button class="botpick" data-m="gbot:${k}"><b>🤖</b><span><strong>Play with the computer</strong>${f.some(o=>online(o))?'Starts instantly':'No friend online right now? Start instantly!'}</span></button>`:'';
- modal(`<h2>${G0[1]} ${G0[2]}: play with…</h2>${bot}${f.length?`<div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{};return `<button data-m="gwith:${esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span>${gtag(u)}</button>`}).join('')}</div>`:(bot?'<div class="small" style="text-align:center">Make friends in Discover or 🎲 Random chat to play with real people.</div>':'<div class="empty">No friends yet. Start a chat from Discover or 🎲 Random chat first.</div>')}<div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
+ modal(`<h2>${G0[1]} ${G0[2]}: play with…</h2>${S.gpk==='ludo'||S.gpk==='snakes'?`<button class="wainv" data-m="inv:${S.gpk}"><b>📲</b><span><b>${ptT('Invite a friend on WhatsApp')}</b><small>${ptT('They tap the link and play with you')}</small></span></button>`:''}${bot}${f.length?`<div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{};return `<button data-m="gwith:${esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span>${gtag(u)}</button>`}).join('')}</div>`:(bot?'<div class="small" style="text-align:center">Make friends in Discover or 🎲 Random chat to play with real people.</div>':'<div class="empty">No friends yet. Start a chat from Discover or 🎲 Random chat first.</div>')}<div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
 function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards'||k==='snakes')return newGame(k,o);
  if(k==='tod'){S.lp=o;joinPair(o);S.deck='truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(k==='closer')return openCloser(o);
@@ -1989,7 +1993,7 @@ async function goLive(){
  grpCh=sb.channel('grp').on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>gotGroupMsg(p.new)).subscribe();setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
  sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){loadReports().then(()=>{if(REPS&&REPS.n)toast('🚩 '+REPS.n+' reported '+(REPS.n>1?'people need':'person needs')+' your check',()=>{S.view='reports';render()},9000)});const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
  loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
- geoSync();loadAutodel();
+ geoSync();loadAutodel();setTimeout(invRedeem,900);
  presCh=sb.channel('online',{config:{presence:{key:uid}}});
  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();
    livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,a])=>({id:k,p:a[0]||{}})).filter(x=>typeof x.p.nick==='string');
@@ -2725,6 +2729,22 @@ function vPrizes(){if(!ADPRZ)return '<div class="empty">Loading…</div>';const 
 function przDone(id,sent,note){modal(`<h2>${sent?'✅ Recharge sent?':'⏭️ Skip this prize?'}</h2><p>${sent?'Tap yes only after the recharge went through. The winner gets a message and their number is deleted.':'The winner will not get a recharge for this month. Their number is deleted.'}</p>
  ${sent?`<button class="btn" data-m="przok:${id}:1">Yes, it was sent</button>`:`<button class="btn" data-m="przok:${id}:0:Not real or cheating">Not real / cheating</button><button class="btn" data-m="przok:${id}:0:No number given">No number given</button>`}<button class="ghost" data-m="no">Cancel</button>`,'bot')}
 
+
+// ---------- 🎲 Game invite links (WhatsApp → friend taps → plays with you) ----------
+var INV=(()=>{try{const q=new URLSearchParams(location.search),t=q.get('play');if(t&&/^[A-Za-z0-9xyz]{8,20}$/.test(t)){localStorage.setItem('pehchaan.inv',JSON.stringify({t,at:Date.now()}));q.delete('play');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}const v=JSON.parse(localStorage.getItem('pehchaan.inv')||'null');return v&&Date.now()-v.at<3*864e5?v:null}catch(_){return null}})();
+var INVI=null;
+async function invInfo(){if(!INV||INVI)return;try{const r=await sb.rpc('game_invite_info',{p_token:INV.t});if(r&&!r.error&&r.data){INVI=r.data;render()}}catch(_){}}
+function invBanner(){if(!INV)return '';if(!INVI){invInfo();return ''}const g=INVI.k==='snakes'?'🐍 Saamp-Seedhi':'🎲 Ludo';
+ return `<div class="card invban"><b class="invav">${esc(INVI.a||'🙂')}</b><div><h2><span translate="no">${esc(INVI.n||'A friend')}</span> ${ptT('invited you to play')} ${ptT(g)}!</h2><span class="small">${INVI.ok?ptT('Create your profile in 10 seconds and the game starts right away.'):ptT('This invite has expired, but you can still join and play.')}</span></div></div>`}
+async function invRedeem(){if(!INV||!uid)return;const t=INV.t;INV=null;try{localStorage.removeItem('pehchaan.inv')}catch(_){}
+ const r=await sb.rpc('redeem_game_invite',{p_token:t});if(r.error){if(!/self/.test(r.error.message))toast(/expired|full/.test(r.error.message)?'This game invite has expired':'Could not open the game invite');return}
+ const d=r.data||{};try{await sync(true)}catch(_){}sfx.win&&sfx.win();toast('🎲 '+ptT("Let's play!"));if(d.game)setTimeout(()=>openGame(d.game),400)}
+async function invShare(kind){const r=await sb.rpc('create_game_invite',{p_kind:kind});if(r.error||!r.data){toast(r.error&&/slow/.test(r.error.message)?'Too many invites today, try tomorrow':'Could not make the link');return}
+ const url='https://pehchaanapp.github.io/Pehchaan/?play='+r.data,g=kind==='snakes'?(isPT()?'Cobras e Escadas':'Snakes & Ladders'):'Ludo';
+ const txt=isPT()?`🎲 Bora jogar ${g}? Toca e joga comigo no Pehchaan: ${url}`:`🎲 Let's play ${g}! Tap to play with me on Pehchaan: ${url}`;
+ closeModal();try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+
 // ---------- ⭐ Levels, badges, weekly leaderboard ----------
 const LVT=[[1,'🌱','Newbie'],[5,'🧭','Explorer'],[10,'💫','Charmer'],[20,'⭐','Star'],[35,'🔥','Legend'],[50,'👑','Royal']];
 function lvOf(xp){xp=xp||0;const l=Math.floor(Math.sqrt(xp/40))+1,from=40*(l-1)*(l-1),to=40*l*l;let t=LVT[0];for(const x of LVT)if(l>=x[0])t=x;return {l,from,to,em:t[1],name:t[2],pct:Math.max(2,Math.min(100,(xp-from)/(to-from)*100))}}
@@ -3383,6 +3403,7 @@ function act(m,b){const o=S.lp;
  if(m==='unfriendyes'){closeModal();unfriend(b.dataset.o);return}
  if(m==='rowblock'){S.lp=b.dataset.o;act('report',b);return}
  if(m&&m.startsWith('gbot:')){newBotGame(m.slice(5));return}
+ if(m&&m.startsWith('inv:')){invShare(m.slice(4));return}
  if(m&&m.startsWith('gwith:')){startPicked(S.gpk,m.slice(6));return}
  if(m&&m.startsWith('shch:')){const to=m.slice(5),sc=(SHT.state||{}).score||0;closeModal();sendMsg(to,ptT('🎯 I scored '+sc+' in Sharp Shooter! Can you beat me? Open Play → Sharp Shooter')).then(()=>toast('⚔️ Challenge sent!'),er=>toast('Could not send: '+er.message));return}
  if(m&&m.startsWith('ng:')){closeModal();newGame(m.slice(3),o);return}
@@ -3425,7 +3446,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-1633';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-1758';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
