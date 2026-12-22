@@ -46,7 +46,8 @@ self.addEventListener('push', e => {
     if (wins.some(w => w.visibilityState === 'visible')) return;
     await self.registration.showNotification(d.title || 'Pehchaan', {
       body: d.body || 'You have a new message', tag: d.tag || 'pehchaan', renotify: true,
-      icon: 'icons/icon-192.png?v=2', vibrate: [120, 60, 120], data: { url: d.url || './' }
+      icon: 'icons/icon-192.png?v=2', vibrate: String(d.tag || '').startsWith('call-') ? [400, 200, 400, 200, 400, 200, 400] : [120, 60, 120],
+      requireInteraction: String(d.tag || '').startsWith('call-'), data: { url: d.url || './' }
     });
   })());
 });

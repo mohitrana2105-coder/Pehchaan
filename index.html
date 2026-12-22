@@ -400,7 +400,7 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;background:light-dark(#323739,#e9edef);color:light-dark(#fff,#111b21);padding:10px 16px;border-radius:8px;font-size:14px;max-width:92vw;display:none;cursor:pointer;box-shadow:0 3px 12px rgb(0 0 0/.25)}
 .toast.on{display:block;animation:b .25s}
 /* calls */
-.call{position:fixed;inset:0;z-index:14;background:#0b141a;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+.call{position:fixed;inset:0;z-index:46;background:#0b141a;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
 .call.on{display:flex}
 .call video#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b141a}
 .call video#lv{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:28vw;max-width:130px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;z-index:2;background:#000}
@@ -997,6 +997,17 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 .wainv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px 14px;margin:4px 0 10px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;min-height:0;box-shadow:0 6px 16px #128c7e44}
 .wainv>b{font-size:26px}.wainv span{display:flex;flex-direction:column}.wainv span b{font-size:15px}.wainv small{opacity:.9}
 .invban{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff0f7,#f3e8ff);border:1.5px solid #d6247a55}.invban h2{margin:0 0 3px;font-size:17px}.invav{font-size:40px}
+
+.call .cbtns{gap:12px}.call .cbtns button{width:56px;height:56px}.call .cbtns .gm{background:linear-gradient(135deg,#ffb84d,#ff4f9a)}
+#cmin{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:3;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.16);color:#fff;font-size:22px;display:none}
+.call.live #cmin{display:block}
+.call.mini{inset:auto;left:10px;top:calc(64px + env(safe-area-inset-top));width:96px;height:auto;padding:10px 6px 8px;gap:4px;border-radius:20px;box-shadow:0 10px 28px #0008,0 0 0 2px #1daa61;touch-action:none;cursor:pointer;animation:none}
+.call.mini.vid{height:136px;padding:0;overflow:hidden;justify-content:flex-end}
+.call.mini #cmin,.call.mini #lv,.call.mini #cname{display:none!important}
+.call.mini .cinfo{gap:0}.call.mini .cav{font-size:34px;line-height:1.1}.call.mini #cstat{font-size:12px;font-weight:700}
+.call.mini.vid .cinfo{position:absolute;left:0;right:0;bottom:34px;text-shadow:0 1px 3px #000}
+.call.mini .cbtns{position:relative;bottom:auto;gap:0}.call.mini .cbtns button:not(.end){display:none}.call.mini .cbtns .end{width:32px;height:32px;font-size:15px}
+.call.mini.vid .cbtns{position:absolute;bottom:4px}
 </style>
 </head>
 <body>
@@ -1007,11 +1018,11 @@ body.night .tabs{background:rgb(29 19 48/.85)}
 <nav class="tabs" id="tabs" hidden></nav>
 <div class="modal" id="mod"><div class="card" id="modin"></div></div>
 <div class="toast" id="toast"></div>
-<div class="call" id="call" role="dialog" aria-label="Call"><video id="rv" playsinline autoplay></video><video id="lv" playsinline autoplay muted hidden></video>
+<div class="call" id="call" role="dialog" aria-label="Call"><button id="cmin" aria-label="Minimize call">⌄</button><video id="rv" playsinline autoplay></video><video id="lv" playsinline autoplay muted hidden></video>
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-1758"></script>
+<script src="pt.js?v=2026.12.22-1833"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1989,7 +2000,7 @@ async function join(){S.err='';render();
  catch(e){S.err='Could not join: '+(e.message||e);render()}}
 async function goLive(){
  sb.rpc('my_status').then(r=>{if(r.data&&r.data.banned){S.banned=r.data;S.view=null;try{presCh&&presCh.untrack()}catch(_){}render()}});
- sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();setTimeout(loadIce,4000);setTimeout(errFlush,3000);
+ sb.rpc('touch_active').then(()=>{});loadGroups();loadLikes();loadIce();setTimeout(errFlush,3000);
  grpCh=sb.channel('grp').on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>gotGroupMsg(p.new)).subscribe();setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
  sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){loadReports().then(()=>{if(REPS&&REPS.n)toast('🚩 '+REPS.n+' reported '+(REPS.n>1?'people need':'person needs')+' your check',()=>{S.view='reports';render()},9000)});const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
  loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
@@ -2074,7 +2085,7 @@ function joinPair(o){if(pairCh){sb.removeChannel(pairCh);pairCh=null}if(!o)retur
   .on('broadcast',{event:'del'},m=>{const x=m.payload||{};if(x.from!==o||!Array.isArray(x.ids))return;(LMSG[o]||[]).forEach(r=>{if(x.ids.includes(+r[2])&&r[0]==='a'){r[1]='';r[4]='deleted';r[5]=null}});render();sync(true)})
   .on('broadcast',{event:'typing'},m=>{if((m.payload||{}).from!==o)return;TYPING[o]=Date.now()+3000;render();setTimeout(render,3100)}).subscribe()}
 function sendTyping(){if(!pairCh||Date.now()-lastTyping<2000)return;lastTyping=Date.now();pairCh.send({type:'broadcast',event:'typing',payload:{from:uid}}).catch(()=>{})}
-async function openChat(o){loadSched();if(S.rand&&S.rand!==o)S.rand=null;if(S.lp!==o)S.reply=null;S.view='chat';S.lp=o;S.sel=new Set();S.info=false;render();joinPair(o);await profilesFor([o],true);LMSG[o]=LMSG[o]||[];await sync(true);if(SUM[o])SUM[o].unread=0;markSeen(o);render()}
+async function openChat(o){loadSched();callWarm(o);if(S.rand&&S.rand!==o)S.rand=null;if(S.lp!==o)S.reply=null;S.view='chat';S.lp=o;S.sel=new Set();S.info=false;render();joinPair(o);await profilesFor([o],true);LMSG[o]=LMSG[o]||[];await sync(true);if(SUM[o])SUM[o].unread=0;markSeen(o);render()}
 async function sendMsg(o,body,kind,path,reply,fw){const row={sender_id:uid,receiver_id:o,body,kind:kind||'text',media_path:path||null};if(reply)row.reply_to=+reply;if(fw)row.forwarded=true;
  const {data,error}=await sb.from('messages').insert(row).select('id,created_at').single();if(error)throw error;
  (LMSG[o]=LMSG[o]||[]).push(['b',body,data.id,false,row.kind,row.media_path,data.created_at,row.reply_to||null,null,!!fw]);markNew(data.id);if(row.kind==='text'&&LOVE.test(body))loveRain();if(row.kind==='vanish')S.vanish=false;
@@ -2888,7 +2899,7 @@ async function openGame(id){id=+id;S.gchat=false;if(GM[id]&&GM[id].bot)return op
  joinPair(S.lp);render();window.scrollTo(0,0);profilesFor([S.lp],true).then(render).catch(()=>{});sync(true)}
 function leaveGame(){goFull(false);if(gCh){sb.removeChannel(gCh);gCh=null}if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.tab='play';render();window.scrollTo(0,0)}
 async function newGame(kind,o){if(o===BOT)return newBotGame(kind);const st=kind==='cards'?cardsInit(uid,o):null;const {data,error}=await sb.rpc('game_create',{p_to:o,p_kind:kind,p_state:st});
- if(error){toast(/slow_down/.test(error.message)?'Too many games. Try later.':'Could not start game: '+error.message);return}if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});openGame(data)}
+ if(error){toast(/slow_down/.test(error.message)?'Too many games. Try later.':'Could not start game: '+error.message);return}if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});openGame(data);return data}
 async function gSubmit(g,res){if(g.bot)return botApply(g,res);const {data,error}=await sb.rpc('game_move',{p_id:g.id,p_state:res.st,p_next:res.next,p_winner:res.winner,p_version:g.version});
  if(error){if(!/stale|not_your_turn/.test(error.message))toast('Move failed: '+error.message);await loadGame(g.id);render();return}
  GM[g.id]=Object.assign({},g,{state:res.st,turn:res.next,winner:res.winner,status:res.winner?'done':'playing',version:data});if(res.winner===uid){confetti();toast('🏆 You won!')}
@@ -3047,59 +3058,102 @@ async function boostMe(){if(myBoost()){toast('You are already boosted 🚀');ret
 async function superReq(o){const {error}=await sb.rpc('super_request',{p_to:o});
  if(error){rpcErr(error)==='not_enough'?needCoins():toast('Could not send: '+error.message);return}toast('⭐ Super request sent!');await sync(true)}
 // ---------- calls (WebRTC) ----------
-const ICE0=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];let ICE={iceServers:ICE0},iceAt=0;
-async function loadIce(){if(Date.now()-iceAt<3000e3)return;iceAt=Date.now();try{const {data}=await sb.functions.invoke('turn-creds',{method:'GET'});const x=data&&data.iceServers;if(Array.isArray(x)&&x.length)ICE={iceServers:[...ICE0,...x.filter(v=>v&&v.urls)]}}catch(_){iceAt=0}}
+// Fast start: relay (TURN) servers are kept on the phone, the friend's call line is opened before the call,
+// the call is re-sent until the friend's phone rings (with a push notification if the app is closed),
+// and a dropped connection is repaired (ICE restart) instead of hanging up.
+const ICE0=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+let ICE={iceServers:ICE0,iceCandidatePoolSize:2},iceAt=0,iceP=null;
+function iceSet(x){const t=x.filter(v=>v&&v.urls&&!String(v.urls).startsWith('stun:'));ICE={iceServers:[...ICE0,...t].slice(0,5),iceCandidatePoolSize:2}}
+(()=>{const c=ls.get('pehchaan.ice');if(c&&Array.isArray(c.s)&&Date.now()-c.at<12*3600e3){iceSet(c.s);iceAt=c.at}})();
+function loadIce(force){if(iceP)return iceP;if(!force&&iceAt&&Date.now()-iceAt<3000e3)return Promise.resolve();
+ iceP=sb.functions.invoke('turn-creds',{method:'GET'}).then(({data})=>{const x=data&&data.iceServers;if(Array.isArray(x)&&x.length){iceSet(x);iceAt=Date.now();ls.set('pehchaan.ice',{at:iceAt,s:x})}}).catch(()=>{}).finally(()=>{iceP=null});return iceP}
+const waitIce=()=>iceAt?Promise.resolve():Promise.race([loadIce(),new Promise(r=>setTimeout(r,2500))]);
 let inboxCh=null,CALL=null;const outCh={};
 function inbox(){if(inboxCh)return;inboxCh=sb.channel('inbox-'+uid);inboxCh.on('broadcast',{event:'call'},m=>onCallMsg(m.payload||{})).subscribe()}
-function toInbox(o,payload){let ch=outCh[o];const fresh=!ch;if(!ch){ch=outCh[o]=sb.channel('inbox-'+o);ch.subscribe()}
- const go=()=>ch.send({type:'broadcast',event:'call',payload:Object.assign({from:uid},payload)}).catch(()=>{});setTimeout(go,fresh?400:0)}
-function callUI(stat,btns){const c=CALL;if(!c){$('call').classList.remove('on');return}const u=LIVE[c.o]||{nick:'Friend',av:'🙂'};
- $('call').classList.add('on');$('cav').textContent=c.video&&c.connected?'':okAv(u.av);$('cname').textContent=u.nick;$('cstat').textContent=stat;
+function chOut(o){let c=outCh[o];if(c)return c;const ch=sb.channel('inbox-'+o);c=outCh[o]={ch,ready:new Promise(r=>{ch.subscribe(st=>{if(st==='SUBSCRIBED')r()});setTimeout(r,1500)})};return c}
+function toInbox(o,payload){const c=chOut(o);c.ready.then(()=>c.ch.send({type:'broadcast',event:'call',payload:Object.assign({from:uid},payload)}).catch(()=>{}))}
+function callWarm(o){if(uid&&o&&(LIVE[o]||{}).st==='friend'){chOut(o);loadIce()}}
+function callUI(stat,btns){const c=CALL,el=$('call');if(!c){el.classList.remove('on','mini','live');el.style.left=el.style.top='';return}const u=LIVE[c.o]||{nick:'Friend',av:'🙂'};
+ el.classList.add('on');el.classList.toggle('live',!!c.connected);el.classList.toggle('vid',!!c.video);$('cav').textContent=c.video&&c.connected?'':okAv(u.av);$('cname').textContent=u.nick;$('cstat').textContent=stat;
  const bh=btns.map(([k,t,cl,lab])=>`<button data-cb="${k}" class="${cl||''}" aria-label="${lab}">${t}</button>`).join('');if($('cbtns').innerHTML!==bh)$('cbtns').innerHTML=bh}
-function inCallButtons(){const c=CALL;return [['mute',c.muted?'🔇':'🎤',c.muted?'off':'','Mute'],...(c.video?[['cam',c.camOff?'🚫':'📷',c.camOff?'off':'','Camera'],['flip','🔄','','Switch camera']]:[]),['end','📵','end','Hang up']]}
-const getMedia=(video,facing)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:facing||'user',width:{ideal:640},height:{ideal:480}}:false});
-function newPC(){loadIce();const c=CALL,pc=new RTCPeerConnection(ICE);c.pc=pc;
+function inCallButtons(){const c=CALL;return [['mute',c.muted?'🔇':'🎤',c.muted?'off':'','Mute'],...(c.video?[['cam',c.camOff?'🚫':'📷',c.camOff?'off':'','Camera'],['flip','🔄','','Switch camera']]:[]),...(c.connected?[['game','🎲','gm','Play a game']]:[]),['end','📵','end','Hang up']]}
+function callMini(on){const c=CALL,el=$('call');if(!c)return;c.mini=!!on;el.classList.toggle('mini',!!on);if(!on){el.style.left=el.style.top=''}}
+const getMedia=(video,facing)=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:video?{facingMode:facing||'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}:false});
+function newPC(){const c=CALL,pc=new RTCPeerConnection(ICE);c.pc=pc;
  pc.onicecandidate=e=>{if(e.candidate)toInbox(c.o,{t:'ice',id:c.id,cand:e.candidate.toJSON()})};
  pc.ontrack=e=>{const rv=$('rv');if(rv.srcObject!==e.streams[0]){rv.srcObject=e.streams[0];rv.play().catch(()=>{})}};
  pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;const st=pc.connectionState;
-  if(st==='connected'){c.connected=true;c.t0=c.t0||Date.now();clearTimeout(c.timer);tick()}
-  if(st==='failed')endCall(true,'Could not connect. Your networks may block calls.');
-  if(st==='disconnected')$('cstat').textContent='Reconnecting…'};
+  if(st==='connected'){const first=!c.connected;c.connected=true;c.recon=false;c.fails=0;c.t0=c.t0||Date.now();clearTimeout(c.timer);clearTimeout(c.rt);tick();if(first)try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}}
+  if(st==='disconnected'){c.recon=true;if(c.connected)tick();else callUI('Connecting…',inCallButtons());clearTimeout(c.rt);c.rt=setTimeout(fixConn,2500)}
+  if(st==='failed'){c.recon=true;clearTimeout(c.rt);fixConn()}};
  c.stream.getTracks().forEach(t=>pc.addTrack(t,c.stream));return pc}
-function tick(){const c=CALL;if(!c||!c.connected)return;const s=Math.floor((Date.now()-c.t0)/1000);callUI((c.video?'Video':'Audio')+' call · '+pad(Math.floor(s/60))+':'+pad(s%60),inCallButtons());clearTimeout(c.tk);c.tk=setTimeout(tick,1000)}
+function fixConn(){const c=CALL;if(!c||!c.pc)return;if(c.pc.connectionState==='connected'){c.recon=false;return}
+ c.fails=(c.fails||0)+1;if(c.fails>4){endCall(true,c.connected?'Call dropped. Check your internet.':'Could not connect. Check your internet and try again.');return}
+ if(c.connected)tick();if(c.caller)restartIce();else toInbox(c.o,{t:'fix',id:c.id});clearTimeout(c.rt);c.rt=setTimeout(fixConn,6000)}
+async function restartIce(){const c=CALL;if(!c||!c.pc||!c.answered)return;const pc=c.pc;
+ try{if(pc.signalingState==='have-local-offer')await pc.setLocalDescription({type:'rollback'});if(pc.signalingState!=='stable')return;
+  await pc.setLocalDescription(await pc.createOffer({iceRestart:true}));toInbox(c.o,{t:'reoffer',id:c.id,sdp:pc.localDescription.toJSON()})}catch(_){}}
+function tick(){const c=CALL;if(!c||!c.connected)return;const s=Math.floor((Date.now()-c.t0)/1000);callUI(c.recon?'Reconnecting…':(c.mini?'':(c.video?'Video':'Audio')+' call · ')+pad(Math.floor(s/60))+':'+pad(s%60),inCallButtons());clearTimeout(c.tk);c.tk=setTimeout(tick,1000)}
 function showLocal(){const lv=$('lv');if(CALL&&CALL.video){lv.srcObject=CALL.stream;lv.hidden=false;lv.play().catch(()=>{})}else lv.hidden=true}
 async function startCall(o,video){if(CALL||(LIVE[o]||{}).st!=='friend')return;
  if(video&&!mutual(o)){toast('Video calls open after you both agree to share photos');return}
- CALL={o,video,id:Math.random().toString(36).slice(2),queue:[]};callUI('Starting…',[['end','📵','end','Cancel']]);
- try{CALL.stream=await getMedia(video)}catch(e){CALL=null;callUI();toast('Allow microphone'+(video?' and camera':'')+' access to call');return}
+ const id=Math.random().toString(36).slice(2);CALL={o,video,id,caller:true,queue:[]};chOut(o);callUI('Starting…',[['end','📵','end','Cancel']]);
+ let stream;try{stream=await getMedia(video)}catch(e){if(CALL&&CALL.id===id){CALL=null;callUI()}toast('Allow microphone'+(video?' and camera':'')+' access to call');return}
+ if(!CALL||CALL.id!==id){stream.getTracks().forEach(t=>t.stop());return}CALL.stream=stream;
+ sb.rpc('call_ring',{p_to:o,p_video:!!video}).then(()=>{},()=>{});
+ await waitIce();if(!CALL||CALL.id!==id)return;
  showLocal();const pc=newPC();await pc.setLocalDescription(await pc.createOffer());
- toInbox(o,{t:'offer',id:CALL.id,video,sdp:pc.localDescription.toJSON()});callUI('Calling…',[['end','📵','end','Cancel']]);
- CALL.timer=setTimeout(()=>{if(CALL&&!CALL.connected)endCall(true,'No answer')},35000)}
+ const send=()=>{if(CALL&&CALL.pc===pc&&!CALL.answered)toInbox(o,{t:'offer',id,video,sdp:pc.localDescription.toJSON()})};
+ send();CALL.re=setInterval(()=>{const c=CALL;if(!c||c.id!==id||c.ringing||c.answered){clearInterval(c&&c.id===id?c.re:0);return}c.resent=true;send()},3000);
+ callUI('Calling…',[['end','📵','end','Cancel']]);
+ CALL.timer=setTimeout(()=>{if(CALL&&CALL.id===id&&!CALL.answered)endCall(true,'No answer')},45000)}
 function onCallMsg(m){const o=m.from;if(!o||o===uid)return;
  if(m.t==='offer'){if((LIVE[o]||{}).st!=='friend'||BLOCKED.has(o))return;if(m.video&&!mutual(o))return;
+  if(CALL&&CALL.o===o&&CALL.id===m.id){if(!CALL.pc){CALL.offer=m.sdp;toInbox(o,{t:'ring',id:m.id})}return}
   if(CALL){toInbox(o,{t:'busy',id:m.id});return}
-  CALL={o,video:!!m.video,id:m.id,offer:m.sdp,queue:[]};try{navigator.vibrate&&navigator.vibrate([300,200,300,200,300])}catch(_){}
+  CALL={o,video:!!m.video,id:m.id,offer:m.sdp,queue:[]};toInbox(o,{t:'ring',id:m.id});chOut(o);loadIce();try{navigator.vibrate&&navigator.vibrate([300,200,300,200,300])}catch(_){}
   callUI('Incoming '+(m.video?'video':'audio')+' call…',[['decline','📵','end','Decline'],['accept',m.video?'🎥':'📞','ok','Accept']]);
-  CALL.timer=setTimeout(()=>{if(CALL&&CALL.id===m.id&&!CALL.pc)endCall(false,'Missed call')},35000);return}
- if(!CALL||CALL.o!==o||m.id!==CALL.id)return;
- if(m.t==='answer'&&CALL.pc){CALL.pc.setRemoteDescription(m.sdp).then(()=>{CALL.remoteSet=true;CALL.queue.splice(0).forEach(c=>CALL.pc.addIceCandidate(c).catch(()=>{}))});callUI('Connecting…',inCallButtons())}
- if(m.t==='ice'){if(CALL.pc&&CALL.remoteSet)CALL.pc.addIceCandidate(m.cand).catch(()=>{});else CALL.queue.push(m.cand)}
- if(m.t==='busy')endCall(false,'They are on another call');
- if(m.t==='hangup')endCall(false,CALL.connected?'Call ended':'Call declined')}
+  CALL.timer=setTimeout(()=>{if(CALL&&CALL.id===m.id&&!CALL.pc)endCall(false,'Missed call')},45000);return}
+ if(!CALL||CALL.o!==o||m.id!==CALL.id)return;const c=CALL;
+ if(m.t==='ring'&&c.caller&&!c.answered&&!c.ringing){c.ringing=true;clearInterval(c.re);callUI('Ringing…',[['end','📵','end','Cancel']])}
+ if(m.t==='answer'&&c.pc&&c.caller&&!c.answered){c.answered=true;clearInterval(c.re);clearTimeout(c.timer);
+  c.pc.setRemoteDescription(m.sdp).then(()=>{c.remoteSet=true;c.queue.splice(0).forEach(x=>c.pc.addIceCandidate(x).catch(()=>{}))}).catch(()=>{});
+  callUI('Connecting…',inCallButtons());c.timer=setTimeout(()=>{if(CALL===c&&!c.connected)fixConn()},12000)}
+ if(m.t==='ice'&&m.cand){if(c.pc&&c.remoteSet)c.pc.addIceCandidate(m.cand).catch(()=>{});else c.queue.push(m.cand)}
+ if(m.t==='reoffer'&&c.pc&&!c.caller)(async()=>{const pc=c.pc;try{await pc.setRemoteDescription(m.sdp);await pc.setLocalDescription(await pc.createAnswer());toInbox(o,{t:'reanswer',id:c.id,sdp:pc.localDescription.toJSON()})}catch(_){}})();
+ if(m.t==='reanswer'&&c.pc&&c.pc.signalingState==='have-local-offer')c.pc.setRemoteDescription(m.sdp).catch(()=>{});
+ if(m.t==='fix'&&c.caller&&c.pc&&c.pc.connectionState!=='connected')restartIce();
+ if(m.t==='busy'&&c.caller&&!c.resent&&!c.answered)endCall(false,'They are on another call');
+ if(m.t==='game'&&m.gid&&c.connected){const u=LIVE[o]||{};callMini(true);tick();closeModal();openGame(m.gid);toast('🎲 '+(u.nick||'Friend')+' '+ptT('started a game. Keep talking!'))}
+ if(m.t==='hangup')endCall(false,c.connected?'Call ended':(c.caller?'Call declined':'Missed call'))}
 async function acceptCall(){const c=CALL;if(!c||c.pc)return;clearTimeout(c.timer);callUI('Connecting…',[['end','📵','end','Hang up']]);
  try{c.stream=await getMedia(c.video)}catch(e){toInbox(c.o,{t:'hangup',id:c.id});CALL=null;callUI();toast('Allow microphone'+(c.video?' and camera':'')+' access to answer');return}
- showLocal();const pc=newPC();await pc.setRemoteDescription(c.offer);c.remoteSet=true;c.queue.splice(0).forEach(x=>pc.addIceCandidate(x).catch(()=>{}));
- await pc.setLocalDescription(await pc.createAnswer());toInbox(c.o,{t:'answer',id:c.id,sdp:pc.localDescription.toJSON()});callUI('Connecting…',inCallButtons())}
-function endCall(tell,msg){const c=CALL;if(!c)return;if(tell)toInbox(c.o,{t:'hangup',id:c.id});clearTimeout(c.timer);clearTimeout(c.tk);
+ await waitIce();if(CALL!==c){c.stream.getTracks().forEach(t=>t.stop());return}
+ showLocal();const pc=newPC();c.answered=true;await pc.setRemoteDescription(c.offer);c.remoteSet=true;c.queue.splice(0).forEach(x=>pc.addIceCandidate(x).catch(()=>{}));
+ await pc.setLocalDescription(await pc.createAnswer());toInbox(c.o,{t:'answer',id:c.id,sdp:pc.localDescription.toJSON()});callUI('Connecting…',inCallButtons());
+ c.timer=setTimeout(()=>{if(CALL===c&&!c.connected)fixConn()},12000)}
+function endCall(tell,msg){const c=CALL;if(!c)return;if(tell)toInbox(c.o,{t:'hangup',id:c.id});clearTimeout(c.timer);clearTimeout(c.tk);clearTimeout(c.rt);clearInterval(c.re);
  try{c.pc&&c.pc.close()}catch(_){}(c.stream?c.stream.getTracks():[]).forEach(t=>t.stop());$('rv').srcObject=null;$('lv').srcObject=null;$('lv').hidden=true;
  const dur=c.connected?Math.floor((Date.now()-c.t0)/1000):0;CALL=null;callUI();if(msg)toast((c.video?'🎥 ':'📞 ')+msg+(dur?' · '+Math.floor(dur/60)+'m '+dur%60+'s':''))}
+function callGames(){const c=CALL;if(!c)return;modal(`<h2>🎲 ${ptT('Play while you talk')}</h2><p class="small">${ptT('The call keeps going in a small window.')}</p><div class="menu"><button data-m="cgame:ludo">🎲 Ludo</button><button data-m="cgame:snakes">🐍 Saamp-Seedhi</button><button data-m="cgame:cards">🃏 Crazy Cards</button></div><div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
+async function callGameStart(k){const c=CALL;closeModal();if(!c||!c.connected)return;callMini(true);tick();const gid=await newGame(k,c.o);if(gid&&CALL===c)toInbox(c.o,{t:'game',id:c.id,gid})}
+{const el=$('call');let d=null,moved=false;
+ el.addEventListener('pointerdown',e=>{if(!CALL||!CALL.mini||e.target.closest('button'))return;const r=el.getBoundingClientRect();d={x:e.clientX,y:e.clientY,l:r.left,t:r.top};moved=false;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;
+  el.style.left=Math.max(4,Math.min(innerWidth-el.offsetWidth-4,d.l+dx))+'px';el.style.top=Math.max(4,Math.min(innerHeight-el.offsetHeight-4,d.t+dy))+'px';el.style.right='auto'});
+ el.addEventListener('pointerup',()=>{setTimeout(()=>{d=null},0)});
+ el.addEventListener('click',e=>{if(CALL&&CALL.mini&&!e.target.closest('button')){if(moved){moved=false;return}callMini(false);tick()}},true)}
 $('call').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!CALL)return;const k=b.dataset.cb,c=CALL;
+ if(b.id==='cmin'){callMini(true);tick();return}
  if(k==='accept')acceptCall();if(k==='decline')endCall(true,'Call declined');if(k==='end')endCall(true,c.connected?'Call ended':'Call cancelled');
+ if(k==='game')callGames();
  if(k==='mute'){c.muted=!c.muted;c.stream.getAudioTracks().forEach(t=>t.enabled=!c.muted);c.connected?tick():callUI($('cstat').textContent,inCallButtons())}
  if(k==='cam'){c.camOff=!c.camOff;c.stream.getVideoTracks().forEach(t=>t.enabled=!c.camOff);c.connected?tick():callUI($('cstat').textContent,inCallButtons())}
  if(k==='flip'&&c.video&&c.pc){c.facing=c.facing==='environment'?'user':'environment';try{const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:c.facing}}),nt=ns.getVideoTracks()[0];
   const snd=c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd)await snd.replaceTrack(nt);c.stream.getVideoTracks().forEach(t=>{t.stop();c.stream.removeTrack(t)});c.stream.addTrack(nt);showLocal()}catch(_){}}});
 window.addEventListener('pagehide',()=>{if(CALL)endCall(true)});
+window.addEventListener('online',()=>{const c=CALL;if(c&&c.pc&&c.answered&&c.pc.connectionState!=='connected')fixConn()});
+document.addEventListener('visibilitychange',()=>{const c=CALL;if(!document.hidden&&c&&c.pc&&c.answered&&c.connected&&c.pc.connectionState!=='connected')fixConn()});
 
 // ---------- events ----------
 const saveDraft=()=>{if(!uid)ls.set('pehchaan.draft',{nick:ME.nick,av:ME.av,ints:ME.ints,gender:ME.gender,dob:ME.dob})};
@@ -3404,6 +3458,7 @@ function act(m,b){const o=S.lp;
  if(m==='rowblock'){S.lp=b.dataset.o;act('report',b);return}
  if(m&&m.startsWith('gbot:')){newBotGame(m.slice(5));return}
  if(m&&m.startsWith('inv:')){invShare(m.slice(4));return}
+ if(m&&m.startsWith('cgame:')){callGameStart(m.slice(6));return}
  if(m&&m.startsWith('gwith:')){startPicked(S.gpk,m.slice(6));return}
  if(m&&m.startsWith('shch:')){const to=m.slice(5),sc=(SHT.state||{}).score||0;closeModal();sendMsg(to,ptT('🎯 I scored '+sc+' in Sharp Shooter! Can you beat me? Open Play → Sharp Shooter')).then(()=>toast('⚔️ Challenge sent!'),er=>toast('Could not send: '+er.message));return}
  if(m&&m.startsWith('ng:')){closeModal();newGame(m.slice(3),o);return}
@@ -3446,7 +3501,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-1758';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.22-1833';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
