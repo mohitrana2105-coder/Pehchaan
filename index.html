@@ -1078,6 +1078,7 @@ body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban
 .lovenew{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:14px 12px 4px;padding:14px 16px;border-radius:22px;text-align:left;min-height:0;color:#fff;background:linear-gradient(135deg,#ff6fae,#b04bff);box-shadow:0 10px 24px rgb(214 36 122/.25);position:relative;overflow:hidden}
 .lovenew:before{content:'💗';position:absolute;right:46px;top:-8px;font-size:54px;opacity:.18;transform:rotate(18deg)}
 .lovenew b{font-size:30px}.lovenew span{flex:1;display:grid}.lovenew strong{font-size:15.5px}.lovenew small{font-size:12px;opacity:.9}.lovenew i{font-style:normal;font-size:24px;opacity:.8}
+.gcont{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#ffb84d,#ff4f9a);color:#fff}
 </style>
 </head>
 <body>
@@ -1092,7 +1093,7 @@ body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.22-1905"></script>
+<script src="pt.js?v=2026.12.24-2237"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1852,7 +1853,7 @@ function gamesHub(){return `<div class="card"><h2>🎮 Play with a friend</h2><s
   <div class="games3">${GAMES.map(([k,e,n,d])=>`<button class="gtile" data-gpick="${k}"><b>${e}</b>${n}<span>${d}</span></button>`).join('')}</div></div>`}
 function friendPicker(k){const f=friends().sort((a,b)=>(online(b)-online(a))||(((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0))),G0=GAMES.find(x=>x[0]===k);
  const bot=(k==='ludo'||k==='cards'||k==='snakes')?`<button class="botpick" data-m="gbot:${k}"><b>🤖</b><span><strong>Play with the computer</strong>${f.some(o=>online(o))?'Starts instantly':'No friend online right now? Start instantly!'}</span></button>`:'';
- modal(`<h2>${G0[1]} ${G0[2]}: play with…</h2>${S.gpk==='ludo'||S.gpk==='snakes'?`<button class="wainv" data-m="inv:${S.gpk}"><b>📲</b><span><b>${ptT('Invite a friend on WhatsApp')}</b><small>${ptT('They tap the link and play with you')}</small></span></button>`:''}${bot}${f.length?`<div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{};return `<button data-m="gwith:${esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span>${gtag(u)}</button>`}).join('')}</div>`:(bot?'<div class="small" style="text-align:center">Make friends in Discover or 🎲 Random chat to play with real people.</div>':'<div class="empty">No friends yet. Start a chat from Discover or 🎲 Random chat first.</div>')}<div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
+ modal(`<h2>${G0[1]} ${G0[2]}: play with…</h2>${S.gpk==='ludo'||S.gpk==='snakes'?`<button class="wainv" data-m="inv:${S.gpk}"><b>📲</b><span><b>${ptT('Invite a friend on WhatsApp')}</b><small>${ptT('They tap the link and play with you')}</small></span></button>`:''}${bot}${f.length?`<div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{},ex=S.gpk!=='shoot'&&liveWith(S.gpk,o);return `<button data-m="${ex?'gopen:'+ex.id:'gwith:'+esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span>${gtag(u)}${ex?`<em class="gcont">${ex.turn===uid?'⭐ '+ptT('Your turn'):'▶ '+ptT('Continue')}</em>`:''}</button>`}).join('')}</div>`:(bot?'<div class="small" style="text-align:center">Make friends in Discover or 🎲 Random chat to play with real people.</div>':'<div class="empty">No friends yet. Start a chat from Discover or 🎲 Random chat first.</div>')}<div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
 function startPicked(k,o){closeModal();if(k==='ludo'||k==='cards'||k==='snakes')return newGame(k,o);
  if(k==='tod'){S.lp=o;joinPair(o);S.deck='truth';S.card=Math.floor(Math.random()*99);modal(deckSheet(),'bot');return}
  if(k==='closer')return openCloser(o);
@@ -2113,7 +2114,7 @@ async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;sy
  try{const inChat=(S.view==='chat'||S.view==='game'||S.view==='lgame')&&S.lp;if(S.view==='lgame')loadGame(S.gid).then(()=>render());
   const jobs=[sb.from('messages').select('id,sender_id,receiver_id,body,kind,media_path,created_at,seen_at,reply_to,edited_at,forwarded').or(`sender_id.eq.${uid},receiver_id.eq.${uid}`).order('created_at',{ascending:false}).limit(500)];
   const full=force||Date.now()-lastFull>6000;
-  if(full)jobs.push(sb.from('game_answers').select('*').or(`user_id.eq.${uid},other_id.eq.${uid}`),sb.from('photo_consents').select('giver,receiver'),sb.from('friend_requests').select('*'),sb.from('daily_answers').select('user_id,answer').eq('day',today()),sb.from('wallets').select('coins,premium_until,last_free_boost').eq('user_id',uid),sb.from('points').select('*').eq('user_id',uid),sb.from('sticker_packs').select('pack'),sb.from('closer_answers').select('user_id,other_id,q,answer'),sb.from('crushes').select('to_id'),sb.rpc('mutual_crushes'),S.lp?sb.rpc('closer_status',{p_other:S.lp}):Promise.resolve({data:null}),sb.from('referrals').select('new_id,created_at').eq('referrer_id',uid),sb.from('live_games').select('*').eq('status','playing').order('updated_at',{ascending:false}).limit(10));
+  if(full)jobs.push(sb.from('game_answers').select('*').or(`user_id.eq.${uid},other_id.eq.${uid}`),sb.from('photo_consents').select('giver,receiver'),sb.from('friend_requests').select('*'),sb.from('daily_answers').select('user_id,answer').eq('day',today()),sb.from('wallets').select('coins,premium_until,last_free_boost').eq('user_id',uid),sb.from('points').select('*').eq('user_id',uid),sb.from('sticker_packs').select('pack'),sb.from('closer_answers').select('user_id,other_id,q,answer'),sb.from('crushes').select('to_id'),sb.rpc('mutual_crushes'),S.lp?sb.rpc('closer_status',{p_other:S.lp}):Promise.resolve({data:null}),sb.from('referrals').select('new_id,created_at').eq('referrer_id',uid),sb.from('live_games').select('*').eq('status','playing').order('updated_at',{ascending:false}).limit(60));
   const [mm,gg,cs,fr,dd,ww,pp,sp,cq,cr,mc,cst,rf,lg]=await Promise.all(jobs);if(full&&uid)loadGroups();if(S.view==='room')loadRoom(S.room);
   // summaries
   const sums={},rows=(mm.data||[]).slice().reverse();
@@ -2133,6 +2134,7 @@ async function sync(force){if(!uid||syncing||(document.hidden&&!force))return;sy
    const seen=new Set();for(const r of fr.data||[]){const x=applyReqRow(r);if(x){seen.add(x.o);if(x.prev!==x.st&&!force)await onReq(r)}}
    Object.keys(REQ).forEach(k=>{if(!seen.has(k)){delete REQ[k];if(LIVE[k])LIVE[k].st=null}});
    await profilesFor(Object.keys(REQ));await profilesFor(livePeers.map(p=>p.id),true);
+   if(lg&&!lg.error&&full){const keep=new Set((lg.data||[]).map(g=>g.id));Object.values(GM).forEach(g=>{if(g&&!g.bot&&g.status==='playing'&&!keep.has(g.id)&&g.id!==S.gid)delete GM[g.id]})}
    if(lg&&!lg.error)(lg.data||[]).forEach(g=>{const o=GM[g.id];if(!o)inviteNotice(g);if(!o||g.version>o.version){if(o)gameNotice(o,g);GM[g.id]=g}});
    if(rf&&!rf.error){const n=(rf.data||[]).length;if(REFN!=null&&n>REFN){confetti();toast(`🎉 ${n-REFN>1?n-REFN+' friends':'A friend'} joined with your link! +${(n-REFN)*50} ⭐`)}REFN=n}
    if(cq&&!cq.error){Object.values(CA).forEach(A=>{A.me={};A.them={}});(cq.data||[]).forEach(r=>{if(r.user_id===uid)ca(r.other_id).me[r.q]=String(r.answer);else if(r.other_id===uid)ca(r.user_id).them[r.q]=String(r.answer)})}
@@ -2977,7 +2979,8 @@ async function openGame(id){id=+id;S.gchat=false;if(GM[id]&&GM[id].bot)return op
  if(gCh)sb.removeChannel(gCh);gCh=sb.channel('game-'+id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_games',filter:'id=eq.'+id},pl=>{const n=pl.new,o=GM[id];if(n&&(!o||n.version>o.version)){if(o)gameNotice(o,n);GM[id]=n;render()}}).subscribe();
  joinPair(S.lp);render();window.scrollTo(0,0);profilesFor([S.lp],true).then(render).catch(()=>{});sync(true)}
 function leaveGame(){goFull(false);if(gCh){sb.removeChannel(gCh);gCh=null}if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.tab='play';render();window.scrollTo(0,0)}
-async function newGame(kind,o){if(o===BOT)return newBotGame(kind);const st=kind==='cards'?cardsInit(uid,o):null;const {data,error}=await sb.rpc('game_create',{p_to:o,p_kind:kind,p_state:st});
+var liveWith=(k,o)=>Object.values(GM).find(g=>g&&!g.bot&&g.status==='playing'&&g.kind===k&&(g.p1===o||g.p2===o));
+async function newGame(kind,o){if(o===BOT)return newBotGame(kind);{const ex=liveWith(kind,o);if(ex){closeModal();toast('▶️ '+ptT('You already have this game running. Continuing it.'));openGame(ex.id);return ex.id}}const st=kind==='cards'?cardsInit(uid,o):null;const {data,error}=await sb.rpc('game_create',{p_to:o,p_kind:kind,p_state:st});
  if(error){toast(/slow_down/.test(error.message)?'Too many games. Try later.':'Could not start game: '+error.message);return}if(pairCh)pairCh.send({type:'broadcast',event:'ping',payload:{from:uid}}).catch(()=>{});openGame(data);return data}
 async function gSubmit(g,res){if(g.bot)return botApply(g,res);const {data,error}=await sb.rpc('game_move',{p_id:g.id,p_state:res.st,p_next:res.next,p_winner:res.winner,p_version:g.version});
  if(error){if(!/stale|not_your_turn/.test(error.message))toast('Move failed: '+error.message);await loadGame(g.id);render();return}
@@ -3537,6 +3540,7 @@ function act(m,b){const o=S.lp;
  if(m&&m.startsWith('gbot:')){newBotGame(m.slice(5));return}
  if(m&&m.startsWith('inv:')){invShare(m.slice(4));return}
  if(m&&m.startsWith('cgame:')){callGameStart(m.slice(6));return}
+ if(m&&m.startsWith('gopen:')){closeModal();openGame(+m.slice(6));return}
  if(m&&m.startsWith('gwith:')){startPicked(S.gpk,m.slice(6));return}
  if(m&&m.startsWith('shch:')){const to=m.slice(5),sc=(SHT.state||{}).score||0;closeModal();sendMsg(to,ptT('🎯 I scored '+sc+' in Sharp Shooter! Can you beat me? Open Play → Sharp Shooter')).then(()=>toast('⚔️ Challenge sent!'),er=>toast('Could not send: '+er.message));return}
  if(m&&m.startsWith('ng:')){closeModal();newGame(m.slice(3),o);return}
@@ -3579,7 +3583,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.22-1905';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.24-2237';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
