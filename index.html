@@ -1093,7 +1093,7 @@ body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.24-2237"></script>
+<script src="pt.js?v=2026.12.24-2248"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -2063,7 +2063,8 @@ function track(){if(!presCh)return;if(ME.show)presCh.track({nick:ME.nick,av:ME.a
 async function start(){
  if(!window.supabase){app.innerHTML='<div class="card"><h2>Cannot connect</h2><p class="small">Check your internet and reload.</p></div>';return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);
- const {data:{session}}=await sb.auth.getSession();
+ let {data:{session}}=await sb.auth.getSession();
+ if(!session)session=await dkRestore();
  if(session){const {data}=await sb.from('profiles').select('id,nickname,avatar,interests,age,bio,mood,show_online,boost_until,photo_url,voice_url,ref_code,chat_lang,gender,country,verified').eq('id',session.user.id);
   const prof=Array.isArray(data)?data[0]:data;
   if(prof){uid=session.user.id;loadMe(prof);try{const {data:bd}=await sb.rpc('my_birth_date');if(bd)ME.dob=String(bd)}catch(_){}await goLive();return}}
@@ -2071,6 +2072,7 @@ async function start(){
 function loadMe(p){Object.assign(ME,{nick:String(p.nickname||''),av:okAv(p.avatar),ints:Array.isArray(p.interests)?p.interests.map(String):[],bio:p.bio?String(p.bio):'',mood:p.mood?String(p.mood):'',show:p.show_online!==false,boost_until:p.boost_until||null,photo:!!p.photo_url,voice:!!p.voice_url,ref:p.ref_code?String(p.ref_code):'',gender:G[p.gender]?p.gender:'',ageY:p.age||null,cc:p.country||'',vf:!!p.verified,age:true})}
 async function join(){S.err='';render();
  try{let {data:{session}}=await sb.auth.getSession();
+  if(!session)session=await dkRestore();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
   if(!ME.cc)ME.cc=guessCC();const prow={nickname:ME.nick.trim().slice(0,16),avatar:ME.av,interests:ME.ints.slice(0,3),gender:ME.gender,birth_date:ME.dob};let up=await sb.from('profiles').insert({id:session.user.id,...prow});if(up.error&&(up.error.code==='23505'||/duplicate/i.test(up.error.message)))up=await sb.from('profiles').update(prow).eq('id',session.user.id);if(up.error)throw(/under_18/.test(up.error.message)?new Error('Pehchaan is only for people 18 and older.'):up.error);ME.ageY=ageOf(ME.dob);
   uid=session.user.id;ls.del('pehchaan.draft');if(draftPhoto){await uploadPhoto(draftPhoto);draftPhoto=null}
@@ -2084,7 +2086,7 @@ async function goLive(){
  grpCh=sb.channel('grp').on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>gotGroupMsg(p.new)).subscribe();setInterval(()=>{if(!document.hidden)sb.rpc('touch_active').then(()=>{})},300000);
  sb.rpc('is_admin').then(async r=>{ADMIN=!!r.data;if(ADMIN){loadReports().then(()=>{if(REPS&&REPS.n)toast('🚩 '+REPS.n+' reported '+(REPS.n>1?'people need':'person needs')+' your check',()=>{S.view='reports';render()},9000)});const c=await sb.from('verifications').select('id',{count:'exact',head:true}).eq('status','pending');VPEND.n=c.count||0;if(VPEND.n)toast('🛡️ '+VPEND.n+' selfie'+(VPEND.n>1?'s':'')+' waiting for check',()=>{S.view='vadmin';VPEND=[];render()},9000);render()}});
  loadVf().then(r=>{if(!r)return;const k=r.id+':'+r.status;if((r.status==='approved'||r.status==='rejected')&&ls.get('pehchaan.vfseen')!==k){ls.set('pehchaan.vfseen',k);if(r.status==='approved'){ME.vf=true;confetti();toast('✅ You are verified! Blue tick added.')}else toast('❌ Selfie not approved: '+(r.reason||'')+'. Tap to try again',()=>{S.view='verify';render()},9000)}});
- geoSync();loadAutodel();setTimeout(invRedeem,900);
+ geoSync();loadAutodel();setTimeout(invRedeem,900);setTimeout(dkBind,1500);
  presCh=sb.channel('online',{config:{presence:{key:uid}}});
  presCh.on('presence',{event:'sync'},()=>{const st=presCh.presenceState();
    livePeers=Object.entries(st).filter(([k])=>k!==uid).map(([k,a])=>({id:k,p:a[0]||{}})).filter(x=>typeof x.p.nick==='string');
@@ -2821,6 +2823,23 @@ function vPrizes(){if(!ADPRZ)return '<div class="empty">Loading…</div>';const 
 function przDone(id,sent,note){modal(`<h2>${sent?'✅ Recharge sent?':'⏭️ Skip this prize?'}</h2><p>${sent?'Tap yes only after the recharge went through. The winner gets a message and their number is deleted.':'The winner will not get a recharge for this month. Their number is deleted.'}</p>
  ${sent?`<button class="btn" data-m="przok:${id}:1">Yes, it was sent</button>`:`<button class="btn" data-m="przok:${id}:0:Not real or cheating">Not real / cheating</button><button class="btn" data-m="przok:${id}:0:No number given">No number given</button>`}<button class="ghost" data-m="no">Cancel</button>`,'bot')}
 
+
+
+// ---------- One phone = one account ----------
+// The phone keeps a random device key in three places (localStorage, cookie, IndexedDB).
+// The account gets a login made from that key, so a lost session reopens the SAME account
+// instead of making a new one.
+const DKRE=/^[A-Za-z0-9_-]{40,64}$/;
+function dkIdb(){return new Promise(r=>{try{const q=indexedDB.open('pehchaan',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(_){r(null)}})}
+async function dkIdbGet(){const d=await dkIdb();if(!d)return '';return new Promise(r=>{try{const t=d.transaction('kv').objectStore('kv').get('dk');t.onsuccess=()=>r(t.result||'');t.onerror=()=>r('')}catch(_){r('')}})}
+async function dkIdbSet(v){const d=await dkIdb();if(!d)return;try{const st=d.transaction('kv','readwrite').objectStore('kv');v?st.put(v,'dk'):st.delete('dk')}catch(_){}}
+function dkSave(k){try{localStorage.setItem('pehchaan.dk',k)}catch(_){}try{document.cookie='pdk='+k+';max-age=315360000;path=/;SameSite=Lax;Secure'}catch(_){}dkIdbSet(k)}
+async function dkGet(){let k='';try{k=localStorage.getItem('pehchaan.dk')||''}catch(_){}if(!DKRE.test(k)){const m=document.cookie.match(/(?:^|; )pdk=([A-Za-z0-9_-]{40,64})/);k=m?m[1]:''}if(!DKRE.test(k))k=String(await dkIdbGet()||'');if(!DKRE.test(k))return '';dkSave(k);return k}
+function dkNew(){const b=crypto.getRandomValues(new Uint8Array(32));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function dkEmail(k){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)));return 'd'+[...h].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40)+'@device.pehchaan.app'}
+async function dkRestore(){const k=await dkGet();if(!k)return null;try{const r=await sb.auth.signInWithPassword({email:await dkEmail(k),password:k});return r&&!r.error&&r.data?r.data.session:null}catch(_){return null}}
+async function dkBind(){if(!uid||ls.get('pehchaan.dkb')===uid)return;try{let k=await dkGet();if(!k){k=dkNew();dkSave(k)}const r=await sb.functions.invoke('device-bind',{body:{dk:k}});if(r&&r.data&&r.data.ok)ls.set('pehchaan.dkb',uid)}catch(_){}}
+async function dkClear(){try{localStorage.removeItem('pehchaan.dk')}catch(_){}try{document.cookie='pdk=;max-age=0;path=/'}catch(_){}ls.del('pehchaan.dkb');await dkIdbSet('')}
 
 // ---------- 🎲 Game invite links (WhatsApp → friend taps → plays with you) ----------
 var INV=(()=>{try{const q=new URLSearchParams(location.search),t=q.get('play');if(t&&/^[A-Za-z0-9xyz]{8,20}$/.test(t)){localStorage.setItem('pehchaan.inv',JSON.stringify({t,at:Date.now()}));q.delete('play');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}const v=JSON.parse(localStorage.getItem('pehchaan.inv')||'null');return v&&Date.now()-v.at<3*864e5?v:null}catch(_){return null}})();
@@ -3579,11 +3598,11 @@ function act(m,b){const o=S.lp;
  if(m==='rep'){$('modin').innerHTML='<h2>Blocking…</h2>';blockUser(o,b.dataset.r||'Other').then(()=>{$('modin').innerHTML=`<h2>Done</h2><p>Thanks for reporting. ${esc((LIVE[o]||{}).nick)} is blocked.</p><button class="btn" data-m="bdone">OK</button>`},er=>{$('modin').innerHTML=`<h2>Something went wrong</h2><p class="small">${esc(er.message||er)}</p><button class="ghost" data-m="no">Close</button>`})}
  if(m==='bdone'){closeModal();if(pairCh){sb.removeChannel(pairCh);pairCh=null}S.view=null;S.lp=null;S.tab='chats';render()}
  if(m==='delyes'){$('modin').innerHTML='<h2>Deleting…</h2>';sb.from('profiles').delete().eq('id',uid).then(async r=>{if(r.error){$('modin').innerHTML=`<h2>Could not delete</h2><p class="small">${esc(r.error.message)}</p><button class="ghost" data-m="no">Close</button>`;return}
-   try{presCh&&presCh.untrack()}catch(_){}await sb.auth.signOut().catch(()=>{});ls.del('pehchaan.draft');location.reload()})}
+   try{presCh&&presCh.untrack()}catch(_){}await sb.auth.signOut().catch(()=>{});await dkClear();ls.del('pehchaan.draft');location.reload()})}
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.24-2237';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.24-2248';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
