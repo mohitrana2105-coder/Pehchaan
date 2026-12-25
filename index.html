@@ -1050,7 +1050,7 @@ body[data-zone=play] .tabs button{color:#bfaee0}
 .gzx:before,.gzx:after{content:'';position:absolute;background:#ff3b3b}.gzx:before{left:50%;top:-8px;bottom:-8px;width:2px;transform:translateX(-50%)}.gzx:after{top:50%;left:-8px;right:-8px;height:2px;transform:translateY(-50%)}
 .gzx i{position:absolute;inset:20px;border-radius:50%;background:#ff3b3b}
 .gzst{flex:1;display:grid;gap:2px}.gzst em{font-style:normal;font-size:11px;font-weight:800;color:#ffd76a;letter-spacing:.5px;text-transform:uppercase}.gzst strong{font-size:18px;font-weight:800}.gzst small{font-size:12px;opacity:.8}
-.gzshoot>i,.gzlb>i{font-style:normal;font-size:26px;opacity:.7}
+.gzshoot>i,.gzlb>i,.gzzap>i{font-style:normal;font-size:26px;opacity:.7}
 .gzlb{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:20px;min-height:0;color:#fff;background:linear-gradient(135deg,#3b2410,#8a5a10 55%,#e3a72f);box-shadow:0 8px 22px #b8860b44}
 .gzlb b{font-size:30px}.gzlb span{flex:1;display:grid}.gzlb small{opacity:.85;font-size:12px}
 /* ===== Love zone (Chats list) ===== */
@@ -1079,6 +1079,37 @@ body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban
 .lovenew:before{content:'💗';position:absolute;right:46px;top:-8px;font-size:54px;opacity:.18;transform:rotate(18deg)}
 .lovenew b{font-size:30px}.lovenew span{flex:1;display:grid}.lovenew strong{font-size:15.5px}.lovenew small{font-size:12px;opacity:.9}.lovenew i{font-style:normal;font-size:24px;opacity:.8}
 .gcont{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#ffb84d,#ff4f9a);color:#fff}
+/* ===== Zap Line ===== */
+.zapv{background:#0b0716;background-image:radial-gradient(90% 50% at 10% 0,#1b3f6b 0,transparent 60%),radial-gradient(80% 45% at 100% 100%,#5a3a00aa 0,transparent 60%);color:#f1f6ff;overflow-y:auto;display:block}
+.ztop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
+.ztop button{width:42px;height:42px;border-radius:50%;background:#ffffff14;color:#fff;font-size:28px;line-height:1;min-height:0;padding:0}
+.ztop b{flex:1;font-size:20px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#22e3ff,#ffe14d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zmenu,.zplay,.zwin{max-width:520px;margin:0 auto;padding:6px 16px 30px;display:flex;flex-direction:column;gap:12px}
+.zlogo svg{width:180px;display:block;margin:6px auto 0;filter:drop-shadow(0 0 12px #22e3ff66)}
+.zsub{text-align:center;color:#c9d6f5;margin:0;font-size:14px}
+.zdaily{display:flex;align-items:center;gap:12px;text-align:left;padding:16px 18px;border-radius:22px;min-height:0;color:#0b0716;background:linear-gradient(135deg,#22e3ff,#ffe14d);box-shadow:0 12px 30px #22e3ff44}
+.zdaily span{flex:1;display:grid;gap:2px}.zdaily em{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;opacity:.75}.zdaily strong{font-size:22px;font-weight:900}.zdaily small{font-size:12.5px;font-weight:700;opacity:.8}.zdaily i{font-style:normal;font-size:22px}
+.zboardb{border-radius:16px;padding:12px;min-height:0;background:#ffffff10;border:1px solid #ffe14d55;color:#ffe14d;font-weight:800}
+.zsec{font-size:13px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#22e3ff;padding-top:4px}
+.zlv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.zl{display:grid;gap:2px;justify-items:start;text-align:left;padding:14px 12px;border-radius:18px;min-height:0;color:#fff;border:1px solid #ffffff22}
+.zl strong{font-size:16px}.zl small{opacity:.8;font-size:12px}.zl em{font-style:normal;font-size:11px;font-weight:800;margin-top:6px;padding:2px 8px;border-radius:999px;background:#0006}
+.z-e{background:linear-gradient(145deg,#1fa37a,#0c5c48)}.z-m{background:linear-gradient(145deg,#2f6fe0,#28308a)}.z-h{background:linear-gradient(145deg,#e0455e,#7a1a3a)}
+.zhow{display:grid;gap:6px;padding:14px;border-radius:18px;background:#ffffff0c;border:1px solid #ffffff18;font-size:13.5px;color:#d8e3ff}.zhow b{color:#fff}
+.zbar{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#c9d6f5}.zbar b{font-size:22px;color:#ffe14d;font-variant-numeric:tabular-nums}
+.zbox{display:flex;justify-content:center}.zbox canvas{border-radius:16px;box-shadow:0 14px 40px #0009,0 0 0 1px #ffffff18}
+.zbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zbtns button,.zwbtns button{border-radius:14px;padding:12px 6px;min-height:0;background:#ffffff14;color:#fff;font-weight:800;border:1px solid #ffffff1c}
+.zsmall{text-align:center;color:#9fb0d6;font-size:12.5px;margin:0}
+.zshake{animation:zsh .3s}@keyframes zsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.zwin{align-items:center;text-align:center;padding-top:30px}.zbolt{font-size:70px;filter:drop-shadow(0 0 20px #ffe14d);animation:gzdice 2s infinite}
+.zwin h2{margin:0;font-size:30px}.ztime{font-size:52px;font-weight:900;color:#ffe14d;font-variant-numeric:tabular-nums}
+.zwbtns{display:grid;gap:10px;width:100%}.zwbtns .zgo{background:linear-gradient(135deg,#22e3ff,#ffe14d);color:#0b0716;border:0}
+.zh{margin:6px 0 0;font-size:20px}.zlist{display:grid;gap:6px}
+.zrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#ffffff0d}.zrow.me{background:#ffe14d22;border:1px solid #ffe14d77}
+.zrow b{width:34px}.zav{font-size:22px}.zrow span:not(.zav){flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zrow em{font-style:normal;font-weight:900;color:#ffe14d;font-variant-numeric:tabular-nums}
+.gzzap{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:22px;min-height:0;color:#fff;background:linear-gradient(120deg,#0d2c4d,#1b3f6b 55%,#5a4500);border:1px solid #22e3ff55;box-shadow:0 8px 22px #0006}
+.gzzap .gzzi{flex:0 0 58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#22e3ff,#ffe14d);box-shadow:0 0 16px #22e3ff88}
+.gzzap .gzst em{color:#22e3ff}
 </style>
 </head>
 <body>
@@ -1093,7 +1124,7 @@ body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.25-1409"></script>
+<script src="pt.js?v=2026.12.25-1729"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1394,7 +1425,7 @@ function render(){
  const playing=[...document.querySelectorAll('audio')].some(a=>!a.paused);if(playing){clearTimeout(render.t);render.t=setTimeout(render,1500);return}
  const keep=document.activeElement&&document.activeElement.id&&['cmsg','lownin','bio','csearch','cansin','rmsg','gmsg'].includes(document.activeElement.id)?{id:document.activeElement.id,v:document.activeElement.value}:null;
  const msgEl=$('msgs'),atBottom=!msgEl||msgEl.scrollHeight-msgEl.scrollTop-msgEl.clientHeight<80;
- document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group'||S.view==='lgame'||S.view==='shoot');if(S.view!=='shoot'&&SHT&&SHT.raf)shStop();
+ document.body.classList.toggle('night',isNight());const ab=$('appbar');ab.hidden=!!uid&&(S.view==='chat'||S.view==='room'||S.view==='group'||S.view==='lgame'||S.view==='shoot'||S.view==='zap');if(S.view!=='shoot'&&SHT&&SHT.raf)shStop();
  if(!ab.hidden){const sub=uid&&S.view&&S.view!=='chat',title=!uid?'Pehchaan':S.view==='store'?'Store':S.view==='game'?'Games':S.view==='match'?'Live match':S.view==='lgame'?'Live game':S.view==='closer'?'Get Closer 💞':S.view==='nearby'?'📍 Nearby':S.view==='verify'?'✅ Get verified':S.view==='sea'?'🍾 Message in a Bottle':S.view==='dash'?'📊 Dashboard':S.view==='vadmin'?'🛡️ Verify requests':S.view==='world'?'🌍 Country chat':S.view==='mini'?({tap:'Heart Tap',mem:'Love Memory',spin:'Daily Spin'})[S.mg]:S.view==='reports'?'🚩 Reports':S.view==='help'?'❓ Help':S.view==='fback'?'✉️ Feedback':S.view==='health'?'🛠️ App health':S.view==='lb'?'🏆 Leaderboard':S.view==='prizes'?'📱 Prizes':S.view==='roomsv'?'💬 Rooms':S.view==='editprof'?'Edit profile':S.view==='likes'?'❤️ Likes':({home:'Pehchaan',chats:'Chats',rooms:'Rooms',discover:'Pehchaan',play:'Play',profile:'Me'})[S.tab];
   const abh=`${sub?`<button class="ib" data-a="${S.view==='game'?'gback':S.view==='closer'?'clback':S.view==='lgame'?'gleave':'back'}" aria-label="Back">${sv('back')}</button>`:''}${!uid||(!S.view&&(S.tab==='home'||S.tab==='discover'))?`<h1 aria-label="Pehchaan"><span class="logo" translate="no"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".28" stop-color="#f3d27c"/><stop offset=".55" stop-color="#c8962f"/><stop offset=".78" stop-color="#8f5d14"/><stop offset="1" stop-color="#e7c260"/></linearGradient><radialGradient id="lgb" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#2a2218"/><stop offset="1" stop-color="#050403"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgb)"/><path d="M256 410 C 118 318, 86 236, 116 184 C 148 128, 228 126, 256 190 C 284 126, 364 128, 396 184 C 426 236, 394 318, 256 410 Z" fill="url(#lgg)"/></svg><span>Pehchaan</span></span></h1>`:`<h1 class="pl">${title}</h1>`}${uid?`<button class="ib" data-a="menu" aria-label="Menu">${sv('more')}</button>`:''}`;
   if(abh!==render.lastA){render.lastA=abh;ab.innerHTML=abh}}
@@ -1411,6 +1442,7 @@ function render(){
  else if(S.view==='room')h=vRoom();
  else if(S.view==='lgame')h=vLGame();
  else if(S.view==='shoot')h=vShoot();
+ else if(S.view==='zap')h=vZap();
  else if(S.view==='nearby')h=vNearby();
  else if(S.view==='verify')h=vVerify();
  else if(S.view==='sea')h=vSea();
@@ -1869,6 +1901,7 @@ function vPlay(){const c=cardGet(),L=c?lvOf(c.xp):null,G=k=>GAMES.find(x=>x[0]==
  <div class="gzsec">⚔️ ${ptT('Live 1 vs 1')}</div>
  <div class="gzrow">${card('snakes','c-sn','LIVE')}${card('cards','c-cd','LIVE')}</div>
  <button class="gzshoot" data-gpick="shoot"><span class="gzx"><i></i></span><span class="gzst"><em>🎯 ${ptT('Solo')}</em><strong>Sharp Shooter</strong><small>${ptT('7 guns · 20 missions · sniper')}</small></span><i>›</i></button>
+ <button class="gzzap" data-gpick="zap"><span class="gzzi">⚡</span><span class="gzst"><em>🧩 ${ptT('New · Daily puzzle')}</em><strong>Zap Line</strong><small>${ptT('Join the numbers, fill every square')}</small></span><i>›</i></button>
  <div class="gzsec">💞 ${ptT('Games for two hearts')}</div>
  <div class="gzrow g2">${card('tod','c-tod')}${card('hh','c-hh')}${card('closer','c-cl')}${card('rq','c-rq')}${card('tot','c-tot w')}</div></div>`}
 
@@ -2826,6 +2859,115 @@ function przDone(id,sent,note){modal(`<h2>${sent?'✅ Recharge sent?':'⏭️ Sk
 
 
 
+// ---------- ⚡ Zap Line (connect the dots in order, fill every cell) ----------
+var ZP={scr:'menu',p:null,path:[],t0:0,hints:0,done:false,mode:'',tk:0,res:null,board:null};
+const ZLV={e:['Easy',5,6],m:['Medium',6,8],h:['Hard',7,10]};
+function zRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const zDay=()=>new Date().toISOString().slice(0,10);
+const zDaySeed=d=>+d.replace(/-/g,'');
+function zStore(){return ls.get('pehchaan.zap')||{e:1,m:1,h:1,best:{},day:{}}}
+function zSave(o){ls.set('pehchaan.zap',o)}
+function zGen(n,k,seed){const R=zRng(seed),N=n*n;
+ const nb=i=>{const r=(i/n)|0,c=i%n,o=[];if(r>0)o.push(i-n);if(r<n-1)o.push(i+n);if(c>0)o.push(i-1);if(c<n-1)o.push(i+1);return o};
+ for(let t=0;t<600;t++){const seen=new Uint8Array(N),path=[(R()*N)|0];seen[path[0]]=1;let ok=true;
+  while(path.length<N){const cur=path[path.length-1],opts=nb(cur).filter(j=>!seen[j]);if(!opts.length){ok=false;break}
+   let best=[],bm=9;for(const j of opts){const d=nb(j).filter(q=>!seen[q]).length;if(d<bm){bm=d;best=[j]}else if(d===bm)best.push(j)}
+   const j=best[(R()*best.length)|0];seen[j]=1;path.push(j)}
+  if(!ok)continue;
+  const idx=new Set([0,N-1]);let guard=0;while(idx.size<k&&guard++<5000){const x=1+((R()*(N-2))|0);let near=false;idx.forEach(y=>{if(Math.abs(y-x)<2)near=true});if(!near||guard>3000)idx.add(x)}
+  const ord=[...idx].sort((a,b)=>a-b),num=new Int16Array(N);ord.forEach((pi,i)=>num[path[pi]]=i+1);
+  return {n,k,num,sol:path}}
+ const num=new Int16Array(N),sol=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)sol.push(r*n+(r%2?n-1-c:c));num[sol[0]]=1;num[sol[N-1]]=2;return {n,k:2,num,sol}}
+function zFmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function openZap(){closeModal();S.view='zap';S.gchat=false;render();window.scrollTo(0,0);setTimeout(()=>zUI('menu'),30)}
+function zLeave(){clearInterval(ZP.tk);ZP.scr='menu';S.view=null;S.tab='play';render()}
+function vZap(){return `<div class="gfs zapv" id="zwrap"></div>`}
+function zStart(mode){const st=zStore();ZP.mode=mode;ZP.hints=0;ZP.done=false;ZP.path=[];ZP.t0=0;ZP.res=null;
+ if(mode==='daily'){const d=zDay();ZP.day=d;ZP.p=zGen(6,9,zDaySeed(d)*31+7)}
+ else{const L=ZLV[mode],lv=st[mode]||1;ZP.lv=lv;ZP.p=zGen(L[1],L[2],(mode.charCodeAt(0)*100003+lv*7919)>>>0)}
+ zUI('play')}
+function zUI(scr){ZP.scr=scr;const w=$('zwrap');if(!w)return;clearInterval(ZP.tk);const st=zStore(),d=zDay(),db=st.day&&st.day[d];
+ const top=`<div class="ztop"><button data-z="back" aria-label="Back">‹</button><b>⚡ Zap Line</b><span></span></div>`;
+ if(scr==='menu'){w.innerHTML=top+`<div class="zmenu">
+  <div class="zlogo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 45 L40 15 L60 40 L85 12 L110 30" fill="none" stroke="url(#zg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="zg" x1="0" x2="1"><stop offset="0" stop-color="#22e3ff"/><stop offset="1" stop-color="#ffe14d"/></linearGradient></defs>${[[10,45,1],[60,40,2],[110,30,3]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="9" fill="#0b0716" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${n}</text>`).join('')}</svg></div>
+  <p class="zsub">${ptT('Join the numbers in order. Fill every square.')}</p>
+  <button class="zdaily" data-z="daily"><span><em>📅 ${ptT('Daily puzzle')}</em><strong>${ptT("Today's Zap")}</strong><small>${db?'✅ '+ptT('Your best')+': '+zFmt(db):ptT('Same puzzle for everyone. Be the fastest!')}</small></span><i>▶</i></button>
+  <button class="zboardb" data-z="board">🏆 ${ptT("Today's fastest players")}</button>
+  <div class="zsec">🧩 ${ptT('Practice')}</div>
+  <div class="zlv">${Object.entries(ZLV).map(([k,L])=>`<button class="zl z-${k}" data-z="lv:${k}"><strong>${ptT(L[0])}</strong><small>${L[1]}×${L[1]}</small><em>${ptT('Level')} ${st[k]||1}</em></button>`).join('')}</div>
+  <div class="zhow"><b>${ptT('How to play')}</b><span>☝️ ${ptT('Start on 1 and drag through every square.')}</span><span>🔢 ${ptT('Pass the numbers in order: 1, 2, 3…')}</span><span>↩️ ${ptT('Drag back or tap Undo to fix a mistake.')}</span></div></div>`}
+ if(scr==='play'){const p=ZP.p,title=ZP.mode==='daily'?ptT("Today's Zap"):ptT(ZLV[ZP.mode][0])+' · '+ptT('Level')+' '+ZP.lv;
+  w.innerHTML=top+`<div class="zplay"><div class="zbar"><span>${title}</span><b id="zt">0:00</b></div>
+  <div class="zbox"><canvas id="zcv"></canvas></div>
+  <div class="zbtns"><button data-z="undo">↩️ ${ptT('Undo')}</button><button data-z="hint">💡 ${ptT('Hint')}</button><button data-z="reset">🔄 ${ptT('Reset')}</button></div>
+  <p class="zsmall">${ZP.mode==='daily'?ptT('Each hint adds 10 seconds.'):ptT('Start on 1 and drag through every square.')}</p></div>`;
+  zCanvas();ZP.tk=setInterval(zTick,250)}
+ if(scr==='win'){const r=ZP.res||{},ms=ZP.ms;
+  w.innerHTML=top+`<div class="zwin"><div class="zbolt">⚡</div><h2>${ptT('Solved!')}</h2><div class="ztime">${zFmt(ms)}</div>
+  ${ZP.mode==='daily'?`<p id="zrank">${r.rank?`🏆 #${r.rank} ${ptT('of')} ${r.players} ${ptT('today')}`:ptT('Saving your time…')}</p>`:`<p>${ptT(ZLV[ZP.mode][0])} · ${ptT('Level')} ${ZP.lv} ✅</p>`}
+  ${ZP.hints?`<p class="zsmall">💡 ${ZP.hints} ${ptT('hints used')}</p>`:''}
+  <div class="zwbtns">${ZP.mode==='daily'?`<button class="zgo" data-z="board">🏆 ${ptT("Today's fastest players")}</button>`:`<button class="zgo" data-z="lv:${ZP.mode}">▶ ${ptT('Next level')}</button>`}
+  <button data-z="share">📲 ${ptT('Challenge a friend')}</button><button data-z="menu">${ptT('Menu')}</button></div></div>`;
+  try{confetti&&confetti()}catch(_){}}
+ if(scr==='board'){const L=ZP.board;w.innerHTML=top+`<div class="zmenu"><h2 class="zh">🏆 ${ptT("Today's fastest players")}</h2>
+  ${L==null?`<p class="zsub">…</p>`:L.length?`<div class="zlist">${L.map((x,i)=>`<div class="zrow ${x.me?'me':''}"><b>${i<3?['🥇','🥈','🥉'][i]:'#'+(i+1)}</b><span class="zav">${esc(okAv(x.a))}</span><span translate="no">${esc(x.n||'Player')} ${x.c?flag(x.c):''}</span><em>${zFmt(x.ms)}</em></div>`).join('')}</div>`:`<p class="zsub">${ptT('No one has solved today’s puzzle yet. Be the first!')}</p>`}
+  <button class="zdaily" data-z="daily"><span><em>📅 ${ptT('Daily puzzle')}</em><strong>${ptT('Play today’s Zap')}</strong></span><i>▶</i></button></div>`;
+  if(L==null)sb.rpc('zap_board',{p_day:zDay()}).then(r=>{ZP.board=r&&!r.error&&Array.isArray(r.data)?r.data:[];if(ZP.scr==='board')zUI('board')})}
+ if(!w.onclick)w.onclick=zClick}
+function zClick(e){const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;
+ if(z==='back'){if(ZP.scr==='menu')zLeave();else zUI('menu');return}
+ if(z==='menu')return zUI('menu');
+ if(z==='daily')return zStart('daily');
+ if(z.startsWith('lv:'))return zStart(z.slice(3));
+ if(z==='board'){ZP.board=null;return zUI('board')}
+ if(z==='undo'){if(ZP.done)return;if(ZP.path.length>1)ZP.path.pop();else ZP.path=[];zDraw();return}
+ if(z==='reset'){if(ZP.done)return;ZP.path=[];zDraw();return}
+ if(z==='hint'){if(ZP.done)return;const s=ZP.p.sol;let i=0;while(i<ZP.path.length&&ZP.path[i]===s[i])i++;ZP.path=s.slice(0,Math.min(s.length,Math.max(i,1)+1));ZP.hints++;if(!ZP.t0)ZP.t0=Date.now();zDraw();zCheck();return}
+ if(z==='share'){const t=ZP.mode==='daily'?`⚡ I solved today's Zap Line on Pehchaan in ${zFmt(ZP.ms)}! Can you beat me? 👉 https://pehchaanapp.github.io/Pehchaan/?lang=en`:`⚡ I just beat ${ZLV[ZP.mode][0]} level ${ZP.lv} of Zap Line on Pehchaan! Try it 👉 https://pehchaanapp.github.io/Pehchaan/?lang=en`;
+  (navigator.share?navigator.share({text:t}).catch(()=>{}):Promise.reject()).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank'));return}}
+function zTick(){const el=$('zt');if(!el){clearInterval(ZP.tk);return}if(!ZP.t0||ZP.done)return;el.textContent=zFmt(Date.now()-ZP.t0+(ZP.mode==='daily'?ZP.hints*10000:0))}
+function zCanvas(){const cv=$('zcv');if(!cv)return;const box=cv.parentNode,W=Math.min(box.clientWidth||340,460),dpr=Math.min(3,window.devicePixelRatio||1);
+ cv.style.width=W+'px';cv.style.height=W+'px';cv.width=W*dpr;cv.height=W*dpr;ZP.W=W;ZP.dpr=dpr;
+ let drag=false;const cell=e=>{const r=cv.getBoundingClientRect(),n=ZP.p.n,x=(e.clientX-r.left)/r.width*n,y=(e.clientY-r.top)/r.height*n;if(x<0||y<0||x>=n||y>=n)return -1;return ((y|0)*n)+(x|0)};
+ cv.onpointerdown=e=>{if(ZP.done)return;const c=cell(e);if(c<0)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}const i=ZP.path.indexOf(c);
+  if(i>=0){ZP.path=ZP.path.slice(0,i+1);drag=true}else if(!ZP.path.length&&ZP.p.num[c]===1){ZP.path=[c];drag=true;if(!ZP.t0)ZP.t0=Date.now()}else if(ZP.path.length&&zAdj(ZP.path[ZP.path.length-1],c)){drag=true;zStep(c)}else{zShake();return}zDraw()};
+ cv.onpointermove=e=>{if(!drag||ZP.done)return;const c=cell(e);if(c<0)return;const P=ZP.path,t=P[P.length-1];if(c===t)return;
+  if(P.length>1&&c===P[P.length-2]){P.pop();zDraw();return}
+  const n=ZP.p.n,tr=(t/n)|0,tc=t%n,cr=(c/n)|0,cc=c%n;
+  if(tr===cr||tc===cc){const dr=Math.sign(cr-tr),dc=Math.sign(cc-tc);let x=t;while(x!==c){const nx=x+dr*n+dc;if(!zStep(nx))break;x=nx}}
+  zDraw()};
+ const up=()=>{drag=false};cv.onpointerup=up;cv.onpointercancel=up;cv.style.touchAction='none';
+ zDraw()}
+function zAdj(a,b){const n=ZP.p.n;return (Math.abs(a-b)===n)||(Math.abs(a-b)===1&&((a/n)|0)===((b/n)|0))}
+function zNext(){let m=0;for(const c of ZP.path){const v=ZP.p.num[c];if(v>m)m=v}return m+1}
+function zStep(c){const P=ZP.path,p=ZP.p;if(!P.length||P.indexOf(c)>=0||!zAdj(P[P.length-1],c))return false;
+ const last=P[P.length-1];if(p.num[last]===p.k)return false;
+ const v=p.num[c];if(v&&v!==zNext()){zShake();return false}
+ P.push(c);if(v){try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}}zCheck();return true}
+function zShake(){const b=$('zcv');if(!b)return;b.classList.remove('zshake');void b.offsetWidth;b.classList.add('zshake');try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(_){}}
+function zCheck(){const p=ZP.p,P=ZP.path;if(ZP.done||P.length!==p.n*p.n||p.num[P[P.length-1]]!==p.k)return;
+ ZP.done=true;ZP.ms=Date.now()-(ZP.t0||Date.now())+(ZP.mode==='daily'?ZP.hints*10000:0);zDraw();try{sfx.win&&sfx.win()}catch(_){}
+ const st=zStore();
+ if(ZP.mode==='daily'){st.day=st.day||{};const d=ZP.day;if(!st.day[d]||ZP.ms<st.day[d])st.day[d]=ZP.ms;Object.keys(st.day).sort().slice(0,-7).forEach(k=>delete st.day[k]);zSave(st);
+  if(uid)sb.rpc('zap_score',{p_day:d,p_ms:Math.max(3000,Math.round(ZP.ms))}).then(r=>{if(r&&!r.error&&r.data){ZP.res=r.data;const el=$('zrank');if(el)el.innerHTML=`🏆 #${r.data.rank} ${ptT('of')} ${r.data.players} ${ptT('today')}`;if(r.data.first)toast('⭐ +30 XP');try{loadCard&&loadCard()}catch(_){}}})}
+ else{st[ZP.mode]=(st[ZP.mode]||1)+1;zSave(st)}
+ setTimeout(()=>{if(ZP.done&&ZP.scr==='play')zUI('win')},900)}
+function zDraw(){const cv=$('zcv');if(!cv||!ZP.p)return;const g=cv.getContext('2d'),p=ZP.p,n=p.n,W=ZP.W,cs=W/n,dpr=ZP.dpr;
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,W);
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ g.fillStyle='#160f2b';rr(0,0,W,W,16);g.fill();
+ const inP=new Set(ZP.path);
+ for(let i=0;i<n*n;i++){const x=(i%n)*cs,y=((i/n)|0)*cs;g.fillStyle=inP.has(i)?'rgba(34,227,255,.10)':'rgba(255,255,255,.06)';rr(x+3,y+3,cs-6,cs-6,8);g.fill()}
+ const P=ZP.path,cen=i=>[(i%n)*cs+cs/2,((i/n)|0)*cs+cs/2];
+ if(P.length){const gr=g.createLinearGradient(0,0,W,W);gr.addColorStop(0,'#22e3ff');gr.addColorStop(1,'#ffe14d');
+  g.lineCap='round';g.lineJoin='round';
+  g.strokeStyle=ZP.done?'rgba(255,225,77,.35)':'rgba(34,227,255,.25)';g.lineWidth=cs*0.62;g.beginPath();P.forEach((c,i)=>{const [x,y]=cen(c);i?g.lineTo(x,y):g.moveTo(x,y)});if(P.length===1){const [x,y]=cen(P[0]);g.lineTo(x+.01,y)}g.stroke();
+  g.strokeStyle=gr;g.lineWidth=cs*0.42;g.beginPath();P.forEach((c,i)=>{const [x,y]=cen(c);i?g.lineTo(x,y):g.moveTo(x,y)});if(P.length===1){const [x,y]=cen(P[0]);g.lineTo(x+.01,y)}g.stroke()}
+ for(let i=0;i<n*n;i++){const v=p.num[i];if(!v)continue;const [x,y]=cen(i),on=inP.has(i);
+  g.beginPath();g.arc(x,y,cs*0.3,0,7);g.fillStyle=on?'#0b0716':'#000';g.fill();g.lineWidth=3;g.strokeStyle=on?'#ffe14d':'#fff';g.stroke();
+  g.fillStyle='#fff';g.font=`800 ${Math.round(cs*0.3)}px Inter,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(String(v),x,y+1)}
+ if(P.length&&!ZP.done){const [x,y]=cen(P[P.length-1]);g.beginPath();g.arc(x,y,cs*0.12,0,7);g.fillStyle='#fff';g.fill()}}
+
 // ---------- One phone = one account ----------
 // The phone keeps a random device key in three places (localStorage, cookie, IndexedDB).
 // The account gets a login made from that key, so a lost session reopens the SAME account
@@ -3303,7 +3445,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.tab){S.tab=d.tab;S.view=null;render();window.scrollTo(0,0);return}
  if(d.filt){S.filt=d.filt;render();return}
  if(d.game){openGame(d.game);return}
- if(d.gpick){if(d.gpick==='shoot'){openShoot();return}S.gpk=d.gpick;friendPicker(d.gpick);return}
+ if(d.gpick){if(d.gpick==='shoot'){openShoot();return}if(d.gpick==='zap'){openZap();return}S.gpk=d.gpick;friendPicker(d.gpick);return}
  if(d.newg){newGame(d.newg,S.lp);return}
  if(d.tok!=null){const g=GM[S.gid];if(g&&g.turn===uid&&g.state.phase==='move'){b.disabled=true;gSubmit(g,lmove(g,uid,+d.tok))}return}
  if(d.card!=null){const g=GM[S.gid],c=g&&g.state.hands[uid][+d.card];if(!c)return;if(c==='W'||c==='F'){S.wild=+d.card;modal(`<h2>Pick a colour</h2><div class="wcol">${CCOL.map(k=>`<button data-m="wc:${k}" style="background:${CHEX[k]}" aria-label="${k}"></button>`).join('')}</div>`,'bot');return}b.disabled=true;gSubmit(g,cplay(g,+d.card));return}
@@ -3603,7 +3745,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.25-1409';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.25-1729';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
