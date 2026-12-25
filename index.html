@@ -1143,7 +1143,7 @@ body[data-zone=chats] .nightban>b{font-size:20px}body[data-zone=chats] .nightban
  <div class="cinfo"><div class="cav" id="cav"></div><b id="cname" style="font-size:24px"></b><span id="cstat"></span></div>
  <div class="cbtns" id="cbtns"></div></div>
 
-<script src="pt.js?v=2026.12.25-1734"></script>
+<script src="pt.js?v=2026.12.25-1738"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1902,7 +1902,7 @@ function vMini(){const g=S.mg;
 const gTitle=k=>k==='ludo'?'🎲 Ludo':k==='snakes'?'🐍 Snakes & Ladders':'🃏 Crazy Cards';
 const GAMES=[['shoot','🎯','Sharp Shooter','Solo · shooting range'],['ludo','🎲','Ludo','Live · 2 players'],['snakes','🐍','Snakes & Ladders','Live · 2 players'],['cards','🃏','Crazy Cards','Live card game'],['tod','💋','Truth or Dare','Flirty cards'],['closer','💞','Get Closer','36 deep questions'],['tot','🎮','This or That','Quick choices'],['rq','💕','Romantic Q&A','Love questions'],['hh','💑','Him & Her','Perfect match test']];
 function gamesHub(){return `<div class="card"><h2>🎮 Play with a friend</h2><span class="small">Pick a game, then pick who to play with.</span>
-  <div class="games3">${GAMES.map(([k,e,n,d])=>`<button class="gtile" data-gpick="${k}"><b>${e}</b>${n}<span>${d}</span></button>`).join('')}</div></div>`}
+  <div class="games3">${GAMES.filter(g=>g[0]!=="cards").map(([k,e,n,d])=>`<button class="gtile" data-gpick="${k}"><b>${e}</b>${n}<span>${d}</span></button>`).join('')}</div></div>`}
 function friendPicker(k){const f=friends().sort((a,b)=>(online(b)-online(a))||(((SUM[b]||{}).t||0)-((SUM[a]||{}).t||0))),G0=GAMES.find(x=>x[0]===k);
  const bot=(k==='ludo'||k==='cards'||k==='snakes')?`<button class="botpick" data-m="gbot:${k}"><b>🤖</b><span><strong>Play with the computer</strong>${f.some(o=>online(o))?'Starts instantly':'No friend online right now? Start instantly!'}</span></button>`:'';
  modal(`<h2>${G0[1]} ${G0[2]}: play with…</h2>${S.gpk==='ludo'||S.gpk==='snakes'?`<button class="wainv" data-m="inv:${S.gpk}"><b>📲</b><span><b>${ptT('Invite a friend on WhatsApp')}</b><small>${ptT('They tap the link and play with you')}</small></span></button>`:''}${bot}${f.length?`<div class="menu" style="max-height:52dvh;overflow:auto">${f.map(o=>{const u=LIVE[o]||{},ex=S.gpk!=='shoot'&&liveWith(S.gpk,o);return `<button data-m="${ex?'gopen:'+ex.id:'gwith:'+esc(o)}" style="display:flex;gap:10px;align-items:center">${avh(o,u.av,'sm',online(o))}<span translate="no">${esc(u.nick||'Friend')}</span>${gtag(u)}${ex?`<em class="gcont">${ex.turn===uid?'⭐ '+ptT('Your turn'):'▶ '+ptT('Continue')}</em>`:''}</button>`}).join('')}</div>`:(bot?'<div class="small" style="text-align:center">Make friends in Discover or 🎲 Random chat to play with real people.</div>':'<div class="empty">No friends yet. Start a chat from Discover or 🎲 Random chat first.</div>')}<div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
@@ -1918,7 +1918,7 @@ function vPlay(){const c=cardGet(),L=c?lvOf(c.xp):null,G=k=>GAMES.find(x=>x[0]==
  <button class="gzhero" data-gpick="ludo"><span class="gzboard"><i></i><i></i><i></i><i></i><b>🎲</b></span><span class="gzht"><em>🔥 ${ptT('Most played')}</em><strong>Ludo</strong><small>${ptT('Live with a friend or the computer')}</small><u>▶ ${ptT('Play now')}</u></span></button>
  <button class="gzlb" data-a="lb"><b>🏆</b><span><strong>Weekly leaderboard</strong><small>Top 3 win coins every Monday</small></span><i>›</i></button>
  <div class="gzsec">⚔️ ${ptT('Live 1 vs 1')}</div>
- <div class="gzrow">${card('snakes','c-sn','LIVE')}${card('cards','c-cd','LIVE')}</div>
+ <div class="gzrow">${card('snakes','c-sn w','LIVE')}</div>
  <button class="gzshoot" data-gpick="shoot"><span class="gzx"><i></i></span><span class="gzst"><em>🎯 ${ptT('Solo')}</em><strong>Sharp Shooter</strong><small>${ptT('7 guns · 20 missions · sniper')}</small></span><i>›</i></button>
  <button class="gzzap" data-gpick="zap"><span class="gzzi">⚡</span><span class="gzst"><em>🧩 ${ptT('New · Daily puzzle')}</em><strong>Zap Line</strong><small>${ptT('Join the numbers, fill every square')}</small></span><i>›</i></button>
  <div class="gzsec">💞 ${ptT('Games for two hearts')}</div>
@@ -3037,7 +3037,7 @@ function lvCard(){const c=cardGet();if(!c)return `<div class="card lvcard"><span
  <button class="btn" data-a="lb">🏆 Weekly leaderboard</button><span class="small lvhow">Earn XP: chat +1 · play a game +10 · win +40 · new friend +20 · Sharp Shooter rounds</span></div>`}
 function bdgInfo(k){const c=cardGet(),b=BADGES.find(x=>x[0]===k);if(!c||!b)return;const on=b[4](c);
  modal(`<div class="bdgbig ${on?'on':''}">${b[1]}</div><h2 style="text-align:center">${esc(ptT(b[2]))}</h2><p style="text-align:center">${esc(ptT(b[3]))}</p><p style="text-align:center"><b>${on?'✅ '+ptT('Unlocked!'):'🔒 '+(b[5]?b[5](c):ptT('Locked'))}</b></p><button class="btn" data-m="no">OK</button>`,'bot')}
-const LBG=[['month','📅','Month'],['shoot','🎯','Shooter'],['ludo','🎲','Ludo'],['snakes','🐍','Saamp-Seedhi'],['cards','🃏','Cards']];
+const LBG=[['month','📅','Month'],['shoot','🎯','Shooter'],['ludo','🎲','Ludo'],['snakes','🐍','Saamp-Seedhi']];
 var LB={g:'shoot',cc:false,d:null,k:''};
 async function lbLoad(){const k=LB.g+'|'+LB.cc;LB.k=k;LB.d=null;render();const r=LB.g==='month'?await sb.rpc('monthly_board'):await sb.rpc('leaderboard',{p_game:LB.g,p_cc:LB.cc&&ME.cc?ME.cc:null});if(LB.k!==k)return;LB.d=r&&!r.error?r.data:{err:1};render()}
 function vLb(){const d=LB.d,unit=LB.g==='shoot'?ptT('pts'):ptT('wins'),mo=LB.g==='month';
@@ -3397,7 +3397,7 @@ async function acceptCall(){const c=CALL;if(!c||c.pc)return;clearTimeout(c.timer
 function endCall(tell,msg){const c=CALL;if(!c)return;if(tell)toInbox(c.o,{t:'hangup',id:c.id});clearTimeout(c.timer);clearTimeout(c.tk);clearTimeout(c.rt);clearInterval(c.re);
  try{c.pc&&c.pc.close()}catch(_){}(c.stream?c.stream.getTracks():[]).forEach(t=>t.stop());$('rv').srcObject=null;$('lv').srcObject=null;$('lv').hidden=true;
  const dur=c.connected?Math.floor((Date.now()-c.t0)/1000):0;CALL=null;callUI();if(msg)toast((c.video?'🎥 ':'📞 ')+msg+(dur?' · '+Math.floor(dur/60)+'m '+dur%60+'s':''))}
-function callGames(){const c=CALL;if(!c)return;modal(`<h2>🎲 ${ptT('Play while you talk')}</h2><p class="small">${ptT('The call keeps going in a small window.')}</p><div class="menu"><button data-m="cgame:ludo">🎲 Ludo</button><button data-m="cgame:snakes">🐍 Saamp-Seedhi</button><button data-m="cgame:cards">🃏 Crazy Cards</button></div><div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
+function callGames(){const c=CALL;if(!c)return;modal(`<h2>🎲 ${ptT('Play while you talk')}</h2><p class="small">${ptT('The call keeps going in a small window.')}</p><div class="menu"><button data-m="cgame:ludo">🎲 Ludo</button><button data-m="cgame:snakes">🐍 Saamp-Seedhi</button></div><div class="dlg"><button data-m="no">Cancel</button></div>`,'bot')}
 async function callGameStart(k){const c=CALL;closeModal();if(!c||!c.connected)return;callMini(true);tick();const gid=await newGame(k,c.o);if(gid&&CALL===c)toInbox(c.o,{t:'game',id:c.id,gid})}
 {const el=$('call');let d=null,moved=false;
  el.addEventListener('pointerdown',e=>{if(!CALL||!CALL.mini||e.target.closest('button'))return;const r=el.getBoundingClientRect();d={x:e.clientX,y:e.clientY,l:r.left,t:r.top};moved=false;try{el.setPointerCapture(e.pointerId)}catch(_){}});
@@ -3764,7 +3764,7 @@ function act(m,b){const o=S.lp;
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 // Auto-update: check version.json; reload when safe (not in a call, not recording, not typing)
-const APP_VERSION='2026.12.25-1734';let updPending=false,lastHide=0;
+const APP_VERSION='2026.12.25-1738';let updPending=false,lastHide=0;
 function busy(){return !!(typeof CALL!=='undefined'&&CALL)||!!REC||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.value)}
 async function checkUpdate(reopened){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_VERSION)return;
  try{const reg=await navigator.serviceWorker?.getRegistration();reg&&reg.update()}catch(_){}
